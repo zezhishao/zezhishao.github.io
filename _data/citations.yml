@@ -1,217 +1,217 @@
 metadata:
-  last_updated: '2026-12-01 18:42:26'
+  last_updated: '2026-12-02 23:54:41'
 papers:
   spatio-temporal-graph-neural-networks-for-predictive-learning-in-urban-computing-a-survey:
     title: 'Spatio-temporal graph neural networks for predictive learning in urban
       computing: A survey'
     year: '2023'
     citations: 997
-    scholar_id: 87bMZUJgXBAC
+    scholar_id: -gyp0GYJ1WwC
   spatial-temporal-identity-a-simple-yet-effective-baseline-for-multivariate-time-series-forecasting:
     title: 'Spatial-temporal identity: A simple yet effective baseline for multivariate
       time series forecasting'
     year: '2022'
-    citations: 792
-    scholar_id: lz8o09xyl3YC
+    citations: 793
+    scholar_id: aX994SrUs_AC
   decoupled-dynamic-spatial-temporal-graph-neural-network-for-traffic-forecasting:
     title: Decoupled dynamic spatial-temporal graph neural network for traffic forecasting
     year: '2022'
     citations: 688
-    scholar_id: dEoS_iHvtpEC
+    scholar_id: Z6sJCY_snoUC
   pre-training-enhanced-spatial-temporal-graph-neural-network-for-multivariate-time-series-forecasting:
     title: Pre-training enhanced spatial-temporal graph neural network for multivariate
       time series forecasting
     year: '2022'
-    citations: 578
-    scholar_id: ELXbv_g87O8C
+    citations: 577
+    scholar_id: QD-SiC0j1g8C
   artificial-intelligence-for-geoscience-progress-challenges-and-perspectives:
     title: 'Artificial intelligence for geoscience: Progress, challenges, and perspectives'
     year: '2024'
     citations: 572
-    scholar_id: 5XmnnTorJuUC
+    scholar_id: MIRdOSOK3M0C
   exploring-progress-in-multivariate-time-series-forecasting-comprehensive-benchmarking-and-heterogeneity-analysis:
     title: 'Exploring progress in multivariate time series forecasting: Comprehensive
       benchmarking and heterogeneity analysis'
     year: '2024'
     citations: 440
-    scholar_id: v_FkV0n481sC
+    scholar_id: nva1KoxQSsgC
   dsformer-a-double-sampling-transformer-for-multivariate-time-series-long-term-prediction:
     title: 'Dsformer: A double sampling transformer for multivariate time series long-term
       prediction'
     year: '2023'
     citations: 222
-    scholar_id: RCxWpCfmCtUC
+    scholar_id: ys5VHli0eLIC
   foundation-models-and-intelligent-decision-making-progress-challenges-and-perspectives:
     title: 'Foundation models and intelligent decision-making: Progress, challenges,
       and perspectives'
     year: '2025'
     citations: 176
-    scholar_id: Zw6bp432IjcC
+    scholar_id: 8ETf1LOvnQIC
   mgsfformer-a-multi-granularity-spatiotemporal-fusion-transformer-for-air-quality-prediction:
     title: 'Mgsfformer: A multi-granularity spatiotemporal fusion transformer for
       air quality prediction'
     year: '2025'
     citations: 171
-    scholar_id: ktwD37sSiqIC
+    scholar_id: svHGgEBqPSUC
   efficient-large-scale-traffic-forecasting-with-transformers-a-spatial-data-management-perspective:
     title: 'Efficient large-scale traffic forecasting with transformers: A spatial
       data management perspective'
     year: '2025'
     citations: 142
-    scholar_id: oM9rj33-3hoC
+    scholar_id: XeyO_QnM_iEC
   ginar-a-robust-end-to-end-framework-for-multivariate-time-series-forecasting-with-missing-values:
     title: 'Ginar+: A robust end-to-end framework for multivariate time series forecasting
       with missing values'
     year: '2025'
     citations: 124
-    scholar_id: aOgtWGAEtoUC
+    scholar_id: NbXQt5dQYfAC
   ginar-an-end-to-end-multivariate-time-series-forecasting-model-suitable-for-variable-missing:
     title: 'Ginar: An end-to-end multivariate time series forecasting model suitable
       for variable missing'
     year: '2024'
     citations: 95
-    scholar_id: huaeK-hngbUC
+    scholar_id: WYjBsehLT-0C
   dynamic-frequency-domain-graph-convolutional-network-for-traffic-forecasting:
     title: Dynamic frequency domain graph convolutional network for traffic forecasting
     year: '2024'
     citations: 64
-    scholar_id: Ymzu4MlHY1YC
+    scholar_id: F2a-4B4e-pgC
   heterogeneous-graph-neural-network-with-multi-view-representation-learning:
     title: Heterogeneous graph neural network with multi-view representation learning
     year: '2022'
     citations: 63
-    scholar_id: uc6ANCUMB5EC
+    scholar_id: VtE3cOHX7jYC
   hutformer-hierarchical-u-net-transformer-for-long-term-traffic-forecasting:
     title: 'Hutformer: Hierarchical u-net transformer for long-term traffic forecasting'
     year: '2025'
     citations: 55
-    scholar_id: sWAldHABTL0C
+    scholar_id: Yea2hB8LYAgC
   basicts-an-open-source-fair-multivariate-time-series-prediction-benchmark:
     title: 'Basicts: An open source fair multivariate time series prediction benchmark'
     year: '2022'
     citations: 51
-    scholar_id: dHIvahb7IAIC
+    scholar_id: c52SNvrZdl4C
   merlin-multi-view-representation-learning-for-robust-multivariate-time-series-forecasting-with-unfixed-missing-rates:
     title: 'Merlin: Multi-view representation learning for robust multivariate time
       series forecasting with unfixed missing rates'
     year: '2025'
     citations: 46
-    scholar_id: XlwuXga91i8C
+    scholar_id: 8vPgVXqUyKgC
   blast-balanced-sampling-time-series-corpus-for-universal-forecasting-models:
     title: 'Blast: Balanced sampling time series corpus for universal forecasting
       models'
     year: '2025'
     citations: 31
-    scholar_id: 6RLdTYXss9kC
+    scholar_id: tBfr3w0bYzwC
   trajectory-user-linking-via-multi-scale-graph-attention-network:
     title: Trajectory-user linking via multi-scale graph attention network
     year: '2025'
     citations: 26
-    scholar_id: rl_pDxgcFBgC
+    scholar_id: Rfv4fJgFW-wC
   trajectory-user-link-with-attention-recurrent-networks:
     title: Trajectory-user link with attention recurrent networks
     year: '2021'
     citations: 24
-    scholar_id: dQkRmPOb44MC
+    scholar_id: Uk7zBnczGJ8C
   selective-learning-for-deep-time-series-forecasting:
     title: Selective learning for deep time series forecasting
     year: '2026'
     citations: 23
-    scholar_id: 0NjfygGRKBAC
+    scholar_id: alQDt-lNFfsC
   spatial-temporal-large-models-a-super-hub-linking-multiple-scientific-areas-with-artificial-intelligence:
     title: 'Spatial-temporal large models: A super hub linking multiple scientific
       areas with artificial intelligence'
     year: '2025'
     citations: 18
-    scholar_id: yQVn1LuZ3bMC
+    scholar_id: k7q84DbdwMkC
   multi-featured-spatial-temporal-and-dynamic-multi-graph-convolutional-network-for-metro-passenger-flow-prediction:
     title: Multi-featured spatial-temporal and dynamic multi-graph convolutional network
       for metro passenger flow prediction
     year: '2022'
     citations: 17
-    scholar_id: 9feStdD0LQ8C
+    scholar_id: Ov0tOPCVJJ4C
   ai-for-science-progress-challenges-and-perspectives:
     title: 'AI for science: Progress, challenges, and perspectives'
     year: '2026'
     citations: 14
-    scholar_id: govzCpNz0AkC
+    scholar_id: jadrQdTinU8C
   on-the-integration-of-spatial-temporal-knowledge-a-lightweight-approach-to-atmospheric-time-series-forecasting:
     title: 'On the integration of spatial-temporal knowledge: A lightweight approach
       to atmospheric time series forecasting'
     year: '2026'
     citations: 14
-    scholar_id: 931SYA3ZkTIC
+    scholar_id: b36FrtyzsGMC
   sta-gann-a-valid-and-generalizable-spatio-temporal-kriging-approach:
     title: 'Sta-gann: A valid and generalizable spatio-temporal kriging approach'
     year: '2025'
     citations: 14
-    scholar_id: pmkFy0c9SFEC
+    scholar_id: ic_3QcYvHh4C
   clustering-property-matters-a-cluster-aware-network-for-large-scale-multivariate-time-series-forecasting:
     title: 'Clustering-property matters: A cluster-aware network for large scale multivariate
       time series forecasting'
     year: '2023'
     citations: 13
-    scholar_id: 1aOn4xb1Yy4C
+    scholar_id: Yam5WlWkCKYC
   apt-affine-prototype-timestamp-for-time-series-forecasting-under-distribution-shift:
     title: 'APT: Affine prototype-timestamp for time series forecasting under distribution
       shift'
     year: '2026'
     citations: 10
-    scholar_id: 3WMdIS9jerUC
+    scholar_id: eR6iK5cjJ8UC
   aries-relation-assessment-and-model-recommendation-for-deep-time-series-forecasting:
     title: 'Aries: Relation assessment and model recommendation for deep time series
       forecasting'
     year: '2025'
     citations: 8
-    scholar_id: x8K8jMk1HKsC
+    scholar_id: zzWLTDFi3jUC
   lightweather-harnessing-absolute-positional-encoding-to-efficient-and-scalable-global-weather-forecasting:
     title: 'LightWeather: Harnessing Absolute Positional Encoding to Efficient and
       Scalable Global Weather Forecasting'
     year: '2024'
     citations: 5
-    scholar_id: ikt9xPlBqyoC
+    scholar_id: OnQ0iyPyVxgC
   zeus-towards-tuning-free-foundation-model-for-time-series-analysis:
     title: 'Zeus: Towards Tuning-Free Foundation Model for Time Series Analysis'
     year: '2026'
     citations: 3
-    scholar_id: H02WaCB1hl0C
+    scholar_id: wm5evJtYF3AC
   dropoutts-sample-adaptive-dropout-for-robust-time-series-forecasting:
     title: 'DropoutTS: Sample-Adaptive Dropout for Robust Time Series Forecasting'
     year: '2026'
     citations: 3
-    scholar_id: _DXyGQxYymYC
+    scholar_id: UKYkkKF0_BgC
   heterogeneity-in-multivariate-time-series-comprehensive-analysis-and-adaptive-modeling:
     title: 'Heterogeneity in Multivariate Time Series: Comprehensive Analysis and
       Adaptive Modeling'
     year: '2025'
     citations: 3
-    scholar_id: puil8WMg0aMC
+    scholar_id: m8fOzv4SouQC
   pulse-generative-phase-evolution-for-non-stationary-time-series-forecasting:
     title: 'PULSE: Generative Phase Evolution for Non-Stationary Time Series Forecasting'
     year: '2026'
     citations: 2
-    scholar_id: foh7Nj-Ytx4C
+    scholar_id: 9uvUmQZnaecC
   ? from-consistency-to-complementarity-aligned-and-disentangled-multi-modal-learning-for-time-series-understanding-and-reasoning
   : title: 'From Consistency to Complementarity: Aligned and Disentangled Multi-modal
       Learning for Time Series Understanding and Reasoning'
     year: '2026'
     citations: 2
-    scholar_id: YCcYkCo-LYMC
+    scholar_id: 0W_RdsIFBAIC
   quals-corpus-equilibrium-for-universal-forecasting-via-pattern-quantization-and-learnability-synchronization:
     title: 'QUALS: Corpus Equilibrium for Universal Forecasting via Pattern Quantization
       and Learnability Synchronization'
     year: '2026'
     citations: 1
-    scholar_id: 1leIBayAx6IC
+    scholar_id: awctw23wKMwC
   smartraj-a-stable-multi-city-adaptive-method-for-multi-view-spatio-temporal-trajectory-representation-learning:
     title: 'SMARTraj: A Stable Multi-City Adaptive Method for Multi-View Spatio-Temporal
       Trajectory Representation Learning'
     year: '2026'
     citations: 1
-    scholar_id: qqAmmosUdBMC
+    scholar_id: qkf3Gv5zyh0C
   hierantp-structured-risk-representations-for-time-series-anomaly-detection-via-hierarchical-next-token-prediction:
     title: 'HieraNTP: Structured Risk Representations for Time-Series Anomaly Detection
       via Hierarchical Next-Token Prediction'
     year: '2026'
     citations: 0
-    scholar_id: E327TtleLkAC
+    scholar_id: 1gSrWeNtq_cC
