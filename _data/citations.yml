@@ -1,28 +1,28 @@
 metadata:
-  last_updated: '2026-12-02 23:54:41'
+  last_updated: '2026-12-04 02:52:49'
 papers:
   spatio-temporal-graph-neural-networks-for-predictive-learning-in-urban-computing-a-survey:
     title: 'Spatio-temporal graph neural networks for predictive learning in urban
       computing: A survey'
     year: '2023'
-    citations: 997
+    citations: 1000
     scholar_id: -gyp0GYJ1WwC
   spatial-temporal-identity-a-simple-yet-effective-baseline-for-multivariate-time-series-forecasting:
     title: 'Spatial-temporal identity: A simple yet effective baseline for multivariate
       time series forecasting'
     year: '2022'
-    citations: 793
+    citations: 799
     scholar_id: aX994SrUs_AC
   decoupled-dynamic-spatial-temporal-graph-neural-network-for-traffic-forecasting:
     title: Decoupled dynamic spatial-temporal graph neural network for traffic forecasting
     year: '2022'
-    citations: 688
+    citations: 690
     scholar_id: Z6sJCY_snoUC
   pre-training-enhanced-spatial-temporal-graph-neural-network-for-multivariate-time-series-forecasting:
     title: Pre-training enhanced spatial-temporal graph neural network for multivariate
       time series forecasting
     year: '2022'
-    citations: 577
+    citations: 580
     scholar_id: QD-SiC0j1g8C
   artificial-intelligence-for-geoscience-progress-challenges-and-perspectives:
     title: 'Artificial intelligence for geoscience: Progress, challenges, and perspectives'
@@ -33,7 +33,7 @@ papers:
     title: 'Exploring progress in multivariate time series forecasting: Comprehensive
       benchmarking and heterogeneity analysis'
     year: '2024'
-    citations: 440
+    citations: 441
     scholar_id: nva1KoxQSsgC
   dsformer-a-double-sampling-transformer-for-multivariate-time-series-long-term-prediction:
     title: 'Dsformer: A double sampling transformer for multivariate time series long-term
@@ -45,31 +45,31 @@ papers:
     title: 'Foundation models and intelligent decision-making: Progress, challenges,
       and perspectives'
     year: '2025'
-    citations: 176
+    citations: 177
     scholar_id: 8ETf1LOvnQIC
   mgsfformer-a-multi-granularity-spatiotemporal-fusion-transformer-for-air-quality-prediction:
     title: 'Mgsfformer: A multi-granularity spatiotemporal fusion transformer for
       air quality prediction'
     year: '2025'
-    citations: 171
+    citations: 173
     scholar_id: svHGgEBqPSUC
   efficient-large-scale-traffic-forecasting-with-transformers-a-spatial-data-management-perspective:
     title: 'Efficient large-scale traffic forecasting with transformers: A spatial
       data management perspective'
     year: '2025'
-    citations: 142
+    citations: 145
     scholar_id: XeyO_QnM_iEC
   ginar-a-robust-end-to-end-framework-for-multivariate-time-series-forecasting-with-missing-values:
     title: 'Ginar+: A robust end-to-end framework for multivariate time series forecasting
       with missing values'
     year: '2025'
-    citations: 124
+    citations: 125
     scholar_id: NbXQt5dQYfAC
   ginar-an-end-to-end-multivariate-time-series-forecasting-model-suitable-for-variable-missing:
     title: 'Ginar: An end-to-end multivariate time series forecasting model suitable
       for variable missing'
     year: '2024'
-    citations: 95
+    citations: 96
     scholar_id: WYjBsehLT-0C
   dynamic-frequency-domain-graph-convolutional-network-for-traffic-forecasting:
     title: Dynamic frequency domain graph convolutional network for traffic forecasting
@@ -133,19 +133,19 @@ papers:
   ai-for-science-progress-challenges-and-perspectives:
     title: 'AI for science: Progress, challenges, and perspectives'
     year: '2026'
-    citations: 14
+    citations: 15
     scholar_id: jadrQdTinU8C
+  sta-gann-a-valid-and-generalizable-spatio-temporal-kriging-approach:
+    title: 'Sta-gann: A valid and generalizable spatio-temporal kriging approach'
+    year: '2025'
+    citations: 15
+    scholar_id: ic_3QcYvHh4C
   on-the-integration-of-spatial-temporal-knowledge-a-lightweight-approach-to-atmospheric-time-series-forecasting:
     title: 'On the integration of spatial-temporal knowledge: A lightweight approach
       to atmospheric time series forecasting'
     year: '2026'
     citations: 14
     scholar_id: b36FrtyzsGMC
-  sta-gann-a-valid-and-generalizable-spatio-temporal-kriging-approach:
-    title: 'Sta-gann: A valid and generalizable spatio-temporal kriging approach'
-    year: '2025'
-    citations: 14
-    scholar_id: ic_3QcYvHh4C
   clustering-property-matters-a-cluster-aware-network-for-large-scale-multivariate-time-series-forecasting:
     title: 'Clustering-property matters: A cluster-aware network for large scale multivariate
       time series forecasting'
@@ -180,6 +180,12 @@ papers:
     year: '2026'
     citations: 3
     scholar_id: UKYkkKF0_BgC
+  ? from-consistency-to-complementarity-aligned-and-disentangled-multi-modal-learning-for-time-series-understanding-and-reasoning
+  : title: 'From Consistency to Complementarity: Aligned and Disentangled Multi-modal
+      Learning for Time Series Understanding and Reasoning'
+    year: '2026'
+    citations: 3
+    scholar_id: 0W_RdsIFBAIC
   heterogeneity-in-multivariate-time-series-comprehensive-analysis-and-adaptive-modeling:
     title: 'Heterogeneity in Multivariate Time Series: Comprehensive Analysis and
       Adaptive Modeling'
@@ -191,12 +197,6 @@ papers:
     year: '2026'
     citations: 2
     scholar_id: 9uvUmQZnaecC
-  ? from-consistency-to-complementarity-aligned-and-disentangled-multi-modal-learning-for-time-series-understanding-and-reasoning
-  : title: 'From Consistency to Complementarity: Aligned and Disentangled Multi-modal
-      Learning for Time Series Understanding and Reasoning'
-    year: '2026'
-    citations: 2
-    scholar_id: 0W_RdsIFBAIC
   quals-corpus-equilibrium-for-universal-forecasting-via-pattern-quantization-and-learnability-synchronization:
     title: 'QUALS: Corpus Equilibrium for Universal Forecasting via Pattern Quantization
       and Learnability Synchronization'
