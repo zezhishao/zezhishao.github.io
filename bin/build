@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$PWD/.venv/bin:$PWD/.local/bin:$PATH"
+if [[ -d .local/tectonic-cache && -z "${TECTONIC_CACHE_DIR:-}" ]]; then
+  export TECTONIC_CACHE_DIR="$PWD/.local/tectonic-cache"
+fi
+exec python3 -B bin/build.py "$@"

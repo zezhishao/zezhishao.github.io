@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{cvstyle}
+
+% 本文件由 data/ 生成，使用 XeLaTeX 编译。
+\newcommand{\cvPhotoRound}{<< photo >>}
+\newcommand{\cvNameCN}{<< profile.name|tex >>}
+\newcommand{\cvNameEN}{<< profile.name_en|tex >>}
+\newcommand{\cvAffiliation}{<< profile.affiliation|tex >>}
+\newcommand{\cvPosition}{<< profile.position|tex >>}
+\newcommand{\cvEmail}{<< profile.email|tex >>}
+\newcommand{\cvAddress}{<< profile.address|tex >>}
+\newcommand{\cvHomepageURL}{<< profile.homepage|tex >>}
+\newcommand{\cvScholarURL}{<< profile.scholar_url|tex >>}
+\newcommand{\cvGithubURL}{<< profile.github_url|tex >>}
+\newcommand{\cvUpdateDate}{<< today.year >> 年 << today.month >> 月}
+\hypersetup{pdftitle={\cvNameCN{} - 学术简历},pdfauthor={\cvNameCN{} (\cvNameEN)}}
+\newcommand{\authorlegend}{（\textnormal{*} 通讯作者；\textnormal{\dag} 共同第一作者）}
+
+<% macro rows(section) -%>
+\cvsection{<< section.title|tex >>}{}
+<% for row in section.rows %>
+\cvrow{<< row.label|tex >>}
+  {<< row.body|inline >><% if row.subtitle is defined %>\quad << row.subtitle|inline >><% endif %>}
+  {<< row.get('detail', '')|inline >>}
+<% endfor %>
+<%- endmacro %>
+
+<% macro link(p) -%>
+<% if p.link is defined %>\href{<< p.link|tex >>}{[<< p.label|tex >>]}<% endif %>
+<%- endmacro %>
+
+\begin{document}
+\makecvheader
+
+\cvsection{个人简介}{}
+<< profile.bio|join('')|inline >>
+
+<< rows(sections.experience) >>
+
+<% if featured %>
+\cvsection{代表性学术成果}{\authorlegend}
+<% for p in featured %>
+<% set f = p.feature %>
+\repitem
+  {<< p.title|tex >>}
+  {<< f.get('ccf', '')|tex >> {\enfont\itshape << f.event|tex >><% if p.get("accepted") %> (Just Accepted)<% endif %>}，<% if f.award is defined %>\textbf{<< f.award|tex >>}，<% endif %><< f.role|tex >>}
+  {<< f.summary|inline >>}
+  {<< f.authors|authors >> “<< p.title|tex >>.” \textit{<< f.venue|tex >>}, << p.details|tex >> << link(p) >>}
+
+<% endfor %>
+<% endif %>
+\cvsection{论文列表}{\authorlegend}
+<% for group, papers in groups.items() if papers %>
+\cvsub{<< '期刊论文' if group == 'journal' else '会议论文' >>}
+<% for p in papers %>
+\<< 'jpub' if group == 'journal' else 'cpub' >>{%
+  {\enfont << p.authors|authors >> << p.title|tex >>.
+    \textit{<< p.venue|tex >>}, << p.details|tex >> << link(p) >>}%
+  <% if p.award is defined %>（\textbf{<< p.award|tex >>}）<% endif %>%
+}
+<% endfor %>
+<% endfor %>
+
+<< rows(sections.projects) >>
+
+<< rows(sections.opensource) >>
+
+<< rows(sections.honors) >>
+\end{document}

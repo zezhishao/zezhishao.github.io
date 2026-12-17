@@ -1,0 +1,85 @@
+{% set legend = tr('* 通讯作者，† 共同第一作者','* Corresponding author, † Equal contribution') %}
+{% macro external(url, label) -%}
+<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>
+{%- endmacro %}
+<section id="publications">
+  {% if featured %}
+  <div class="section-heading">
+    <h2 class="section-title">{{ tr('代表性学术成果','Selected research') }}</h2>
+    <a href="#papers">{{ tr('完整论文列表','Full publication list') }} <i class="ti ti-arrow-down" aria-hidden="true"></i></a>
+  </div>
+  <div class="publications">
+    <p class="publication-legend">{{ legend }}</p>
+    <ol class="bibliography">
+      {% for p in featured %}
+      {% set f = p.feature %}
+      <li><div class="paper" id="{{ p.key }}">
+        <h3 class="title" lang="en">{{ p.title }}</h3>
+        <p class="paper-meta">
+          {% if f.ccf is defined %}<span>{{ f.ccf }}</span>{% endif %}
+          <em>{{ f.event }}{% if p.get("accepted") %} (Just Accepted){% endif %}</em>
+          {% if local(f, 'award') %}<strong>{{ local(f, 'award') }}</strong>{% endif %}
+          <span>{{ local(f, 'role') }}</span>
+        </p>
+        <div class="paper-summary"><p>{{ local(f, 'summary')|inline }}</p></div>
+        <p class="reference" lang="en">
+          {{ f.authors|authors }} “{{ p.title }}.” <em>{{ f.venue }}</em>, {{ p.details }}
+        </p>
+        <div class="links">
+          {% if p.get('abstract') %}
+          <button type="button" aria-controls="abstract-{{ p.key }}" aria-expanded="false">{{ tr('摘要','Abstract') }}</button>
+          {% endif %}
+          {% if p.get('bib', {}).get('doi') %}{{ external('https://doi.org/' ~ p.bib.doi,'DOI') }}{% endif %}
+          {% if p.get('label') in ('DOI','arXiv') %}{{ external(p.link,p.label) }}{% endif %}
+          <button type="button" aria-controls="bibtex-{{ p.key }}" aria-expanded="false">{{ tr('引用','BibTeX') }}</button>
+          {% if p.get('link') and p.label not in ('DOI','arXiv','Code') %}{{ external(p.link,p.label) }}{% endif %}
+          {% if p.get('pdf') %}{{ external(p.pdf,'PDF') }}{% endif %}
+          {% if p.get('code') %}{{ external(p.code,tr('代码','Code')) }}{% endif %}
+          {{ external(p.scholar,'Google Scholar') }}
+        </div>
+        {% if p.get('abstract') %}
+        <div class="paper-detail" id="abstract-{{ p.key }}" hidden><p lang="en">{{ p.abstract }}</p></div>
+        {% endif %}
+        <div class="paper-detail" id="bibtex-{{ p.key }}" hidden>
+          <figure class="highlight code-display-wrapper">
+            <pre><code class="language-bibtex">{{ p|bibtex }}</code></pre>
+            <button type="button" class="copy" aria-label="{{ tr('复制引用','Copy citation') }}">
+              <i class="fa-solid fa-clipboard" aria-hidden="true"></i>
+            </button>
+          </figure>
+        </div>
+      </div></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</section>
+<section id="papers">
+  <h2 class="section-title">{{ tr('论文列表','Publications') }}</h2>
+  <div class="list-tools">
+    <p class="publication-legend">{{ legend }}</p>
+    <div class="paper-search" role="search">
+      <label for="bibsearch"><i class="ti ti-search" aria-hidden="true"></i></label>
+      <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" class="bibsearch-form-input"
+        placeholder="{{ tr('检索论文','Search papers') }}" aria-label="{{ tr('按标题、作者、刊会或关键词检索论文','Search by title, author, venue or keyword') }}">
+      <span role="status" hidden>{{ tr('没有匹配的论文，请尝试其他关键词。','No publications match your search.') }}</span>
+    </div>
+  </div>
+  {% for kind, papers in groups.items() if papers %}
+  {% set journal = kind == 'journal' %}
+  <h3 class="list-heading">{{ tr('期刊论文','Journal articles') if journal else tr('会议论文','Conference papers') }} <span>{{ papers|length }}</span></h3>
+  <ol class="paper-list" lang="en">
+    {% for p in papers %}
+    {% set number = ('J' if journal else 'C') ~ loop.index %}
+    <li id="{{ number }}" data-keywords="{{ p|keywords }}">
+      <span class="ref-number">[{{ number }}]</span>
+      <div>
+        {{ p.authors|authors }} {{ p.title }}. <em>{{ p.venue }}</em>, {{ p.details }}
+        {% if p.get('link') %}{{ external(p.link, '[' ~ p.label ~ ']') }}{% endif %}
+        {% if local(p,'award') %}<strong class="distinction">{{ tr('（','(') }}{{ local(p,'award') }}{{ tr('）',')') }}</strong>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endfor %}
+</section>

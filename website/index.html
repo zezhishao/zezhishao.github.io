@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{ 'zh-CN' if zh else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ profile.name_en }} {{ profile.name }}</title>
+  <meta name="author" content="{{ profile.name_en }}">
+  <meta name="description" content="{{ local(profile, 'description') }}">
+  <link rel="canonical" href="{{ profile.homepage }}/{{ '' if zh else 'en/' }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ profile.homepage }}/">
+  <link rel="alternate" hreflang="en" href="{{ profile.homepage }}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{ profile.homepage }}/">
+  <link rel="icon" href="{{ asset('img/s22_logo.png') }}">
+  <link rel="preload" href="{{ asset('fonts/zh/belleza-regular-full.woff2') }}" as="font" type="font/woff2" crossorigin>
+  {% for css in ['bootstrap.min', 'chinese-fonts', 'icons', 'home'] %}
+  <link rel="stylesheet" href="{{ asset('css/' ~ css ~ '.css') }}">
+  {% endfor %}
+  <link rel="stylesheet" id="highlight_theme_light" href="{{ asset('css/jekyll-pygments-themes-github.css') }}">
+  <link rel="stylesheet" id="highlight_theme_dark" href="{{ asset('css/jekyll-pygments-themes-native.css') }}" media="none">
+  <script src="{{ asset('js/theme.js') }}"></script>
+  <script>initTheme();</script>
+</head>
+<body>
+<header class="site-bar sticky-top">
+  <nav class="container" id="navbar" aria-label="{{ tr('主导航','Main') }}">
+    <ul class="site-links">
+      {% for id, label in [('top', tr('首页','Home')), ('publications', tr('论文','Papers')), ('projects', tr('项目','Projects')), ('honors', tr('荣誉','Honors'))] %}
+      <li><a href="#{{ id }}" {% if loop.first %}aria-current="location"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+    <div class="site-tools">
+      <a class="language-switch" href="{{ tr('/en/', '/') }}" lang="{{ tr('en','zh-CN') }}" hreflang="{{ tr('en','zh-CN') }}"><i class="ti ti-world" aria-hidden="true"></i>{{ tr('English','中文') }}</a>
+      <button id="light-toggle" type="button" title="{{ tr('切换明暗主题','Change theme') }}" aria-label="{{ tr('切换明暗主题','Change theme') }}">
+        {% for mode, icon in [('system','sun-moon'), ('dark','sun'), ('light','moon')] %}
+        <i class="ti ti-{{ icon }}" id="light-toggle-{{ mode }}" aria-hidden="true"></i>
+        {% endfor %}
+      </button>
+    </div>
+  </nav>
+  <progress id="progress" value="0" max="1" aria-label="{{ tr('阅读进度','Reading progress') }}"></progress>
+</header>
+
+{% macro rows(id) %}
+{% set section = sections[id] %}
+<section id="{{ id }}">
+  <h2 class="section-title">{{ local(section, 'title') }}</h2>
+  <dl class="cv-rows">
+    {% for row in section.rows %}
+    <dt>{{ local(row, 'label') }}</dt>
+    <dd>{{ local(row, 'body')|inline }}{% if local(row, 'subtitle') %} <span>{{ local(row, 'subtitle') }}</span>{% endif %}
+      {% if local(row, 'detail') %}<p>{{ local(row, 'detail')|inline }}</p>{% endif %}
+    </dd>
+    {% endfor %}
+  </dl>
+</section>
+{% endmacro %}
+
+<main class="container site-content">
+<article class="home" id="top">
+  <header class="identity">
+    <img class="portrait" src="{{ asset(profile.photo.removeprefix('assets/')) }}" width="750" height="900" alt="{{ local(profile,'name') }}" fetchpriority="high">
+    <div class="identity-name">
+      {% if zh %}
+      <h1>{{ profile.name }} <span lang="en">(<i>{{ profile.name_en }}</i>)</span></h1>
+      <p class="affiliation"><a href="{{ profile.institution_url }}">{{ profile.affiliation }}</a> <span>{{ profile.position }}</span></p>
+      {% else %}
+      <h1>{{ profile.name_en }} <span lang="zh-CN">{{ profile.name }}</span></h1>
+      <p class="affiliation">{{ local(profile,'position') }}, <a href="{{ profile.institution_url }}">{{ profile.get('affiliation_short_en', local(profile,'affiliation')) }}</a></p>
+      {% endif %}
+    </div>
+    <div class="identity-contact">
+      <div class="contact-line">
+        <a href="mailto:{{ profile.email }}"><i class="ti ti-mail" aria-hidden="true"></i>{{ profile.email }}</a>
+        <span><i class="ti ti-map-pin" aria-hidden="true"></i>{{ local(profile,'address') }}</span>
+      </div>
+      <div class="academic-links">
+        {% for title, icon, url in [('Google Scholar','ai ai-google-scholar',profile.scholar_url),
+          ('GitHub','fa-brands fa-github',profile.github_url), ('DBLP','ai ai-dblp',profile.dblp_url),
+          ('ORCID','ai ai-orcid','https://orcid.org/' ~ profile.orcid_id),
+          ('Semantic Scholar','ai ai-semantic-scholar','https://www.semanticscholar.org/author/' ~ profile.semanticscholar_id)] %}
+        <a href="{{ url }}" target="_blank" rel="noopener"><i class="{{ icon }}" aria-hidden="true"></i>{{ title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <button class="attractor" type="button" hidden aria-label="{{ tr('洛伦兹吸引子粒子动画','Lorenz attractor animation') }}">
+      <canvas aria-hidden="true"></canvas>
+    </button>
+  </header>
+
+  <section class="biography">
+    <h2 class="section-title">{{ tr('个人简介','About me') }}</h2>
+    {% for paragraph in local(profile, 'bio') %}
+    <p>{{ paragraph|inline }}</p>
+    {% endfor %}
+    {% if local(profile, 'welcome') %}<p>{{ local(profile, 'welcome')|inline }}</p>{% endif %}
+  </section>
+  {% if events %}
+  <section id="news">
+    <h2 class="section-title">{{ tr('近期动态','Recent news') }}</h2>
+    <ul class="news acceptances">
+      {% for name, papers in events %}
+      <li><span lang="en">{{ name }}</span><div>
+        {%- for p in papers -%}
+          {% if not loop.first %}{{ tr('和',' and ') if loop.last else tr('、',', ') }}{% endif -%}
+          <a href="{{ p.get('link','#papers') }}" title="{{ p.title }}" lang="en">{{ p.news_label }}</a>
+          {%- set topic = p.get(tr('topic_zh','topic_en')) -%}
+          {%- if topic %}{{ tr('（',' (') }}{{ topic }}{{ tr('）',')') }}{% endif -%}
+        {%- endfor -%}
+        {{ tr('获接收。', ' were accepted.' if papers|length > 1 else ' was accepted.') }}
+      </div></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {{ rows('experience') }}
+  {% include 'papers.html' %}
+  {% for id in ['projects', 'opensource', 'honors'] %}
+  {{ rows(id) }}
+  {% endfor %}
+  <aside class="site-visitors" aria-label="{{ tr('访客统计','Visitors') }}">
+    <div class="visitor-map">
+      <script async id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=Hd9S-0zexBCPPEBu1KrgPWc7WTvBOTc44nSdFm_qHOY&amp;w=156"></script>
+    </div>
+    <div class="visitor-count">
+      <a href="https://www.hitwebcounter.com"><img loading="lazy" onerror="this.closest('.visitor-count').hidden=true" src="https://hitwebcounter.com/counter/counter.php?page=21364986&amp;style=0032&amp;nbdigits=6&amp;type=page&amp;initCount=0" alt="{{ tr('访问计数','Visits') }}"></a>
+      {{ tr('位访客（自 2025 年 8 月 11 日起）','visitors since August 11, 2025') }}
+    </div>
+  </aside>
+</article>
+</main>
+<footer class="sticky-bottom mt-5">
+  <div class="container footer-line">
+    <div>&copy; {{ today.year }} {{ profile.name ~ ' · ' if zh else '' }}{{ profile.name_en }}</div>
+    <div class="footer-profiles"><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></div>
+  </div>
+</footer>
+<script type="module" src="{{ asset('js/bibsearch.js') }}"></script>
+{% for js in ['lorenz','visitors','publications','progress-bar','vanilla-back-to-top.min'] %}
+<script src="{{ asset('js/' ~ js ~ '.js') }}"></script>
+{% endfor %}
+<script>addBackToTop();</script>
+</body>
+</html>

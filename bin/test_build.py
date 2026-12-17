@@ -1,0 +1,77 @@
+"""Regression tests use private copies; no fixture enters the published site."""
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import academic
+import resume
+import sitegen
+
+
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.data = self.root / "data"
+        shutil.copytree(academic.ROOT / "data", self.data)
+
+    def test_one_edit_reaches_both_templates(self):
+        # Insert a new paper with LaTeX special characters and no sidecar BibTeX.
+        path = self.data / "publications.yml"
+        path.write_text("""- key: demo_2099
+  title: "Study of A&B_1 at 50%"
+  authors: "Alex Example*, Lee Example"
+  group: conference
+  venue: Example
+  year: 2099
+  link: https://doi.org/10.0000/example_1
+  accepted: Example
+  feature:
+    order: 9999
+    role: 第一作者
+    summary: "**测试** 方法"
+""" + path.read_text())
+        data = academic.load(self.data)
+        paper = data["groups"]["conference"][0]
+        self.assertEqual(paper["accepted"], "Example 2099")
+        self.assertIn("doi = {10.0000/example_1}", sitegen.bibtex(paper))
+        self.assertIn("Alex Example and Lee Example", sitegen.bibtex(paper))
+        sitegen.render(data, self.root / "web")
+        resume.render(data, self.root / "tex")
+        tex = (self.root / "tex/main.tex").read_text()
+        self.assertIn(r"Study of A\&B\_1 at 50\%", tex)
+        self.assertIn(r"\textbf{测试}", tex)
+        self.assertNotIn(data["profile"]["welcome"], tex)
+        for file in ("index.html", "en/index.html"):
+            html = (self.root / "web" / file).read_text()
+            self.assertIn("Study of A&amp;B_1 at 50%", html)
+            self.assertIn("Example 2099", html)
+            self.assertIn("<strong>测试</strong>", html)
+            self.assertEqual(html.count('class="ref-number"'), sum(map(len, data["groups"].values())))
+        self.assertFalse((self.root / "web/cv").exists())
+        self.assertFalse((self.root / "web/Resume.pdf").exists())
+
+    def test_reject_duplicate_keys(self):
+        path = self.data / "publications.yml"
+        path.write_text(path.read_text() + "\n" + path.read_text())
+        with self.assertRaisesRegex(ValueError, "论文 key 重复"):
+            academic.load(self.data)
+
+    def test_reject_unresolved_reference(self):
+        path = self.data / "profile.yml"
+        path.write_text(path.read_text() + '\nunknown: "{missing_field}"\n')
+        with self.assertRaisesRegex(ValueError, "missing_field"):
+            academic.load(self.data)
+
+    def test_inline_formatting_escapes_text(self):
+        self.assertEqual(academic.inline("**A&B**"), "<strong>A&amp;B</strong>")
+        self.assertEqual(academic.inline("**A&B**", True), r"\textbf{A\&B}")
+        self.assertEqual(academic.inline("<script>"), "&lt;script&gt;")
+        with self.assertRaises(ValueError):
+            academic.inline("[bad](javascript:alert)")
+
+
+if __name__ == "__main__":
+    unittest.main()

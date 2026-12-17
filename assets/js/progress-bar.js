@@ -1,73 +1,54 @@
-/*
- * This JavaScript code has been adapted from the article
- * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar,
- * published on the website https://css-tricks.com on the 7th of May, 2014.
- * Couple of changes were made to the original code to make it compatible
- * with the `al-foio` theme.
- */
-const progressBar = $("#progress");
-/*
- * We set up the bar after all elements are done loading.
- * In some cases, if the images in the page are larger than the intended
- * size they'll have on the page, they'll be resized via CSS to accomodate
- * the desired size. This mistake, however, breaks the computations as the
- * scroll size is computed as soon as the elements finish loading.
- * To account for this, a minimal delay was introduced before computing the
- * values.
- */
-window.onload = function () {
-  setTimeout(progressBarSetup, 50);
-};
-/*
- * We set up the bar according to the browser.
- * If the browser supports the progress element we use that.
- * Otherwise, we resize the bar thru CSS styling
- */
-function progressBarSetup() {
-  if ("max" in document.createElement("progress")) {
-    initializeProgressElement();
-    $(document).on("scroll", function () {
-      progressBar.attr({ value: getCurrentScrollPosition() });
+(() => {
+  const progress = document.getElementById("progress");
+  if (!progress) return;
+  const links = [...document.querySelectorAll('.site-links a[href^="#"]')];
+  const language = document.querySelector(".language-switch");
+  const sections = [...document.querySelectorAll(".home[id], .home > section[id]")];
+  let pending = false;
+  let current;
+
+  function update() {
+    pending = false;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const fraction = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+    progress.value = fraction;
+    if (!links.length) return;
+
+    const offset = Math.max(95, innerHeight * 0.3);
+    let section = sections.findLast(el => el.getBoundingClientRect().top <= offset) || sections[0];
+    if (fraction >= 0.9999) {
+      // The last few targets can share a single viewport on large screens.
+      const target = sections.find(el => "#" + el.id === location.hash);
+      section = target && target.getBoundingClientRect().top >= 48 ? target : sections.at(-1);
+    }
+    if (current === section) return;
+    current = section;
+    const parent = { papers: "publications", opensource: "projects", news: "top", experience: "top" };
+    const destination = "#" + (parent[section.id] || section.id);
+    links.forEach(link => {
+      if (link.hash === destination) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
-    $(window).on("resize", initializeProgressElement);
-  } else {
-    resizeProgressBar();
-    $(document).on("scroll", resizeProgressBar);
-    $(window).on("resize", resizeProgressBar);
+    language.hash = section.id === "top" ? "" : section.id;
   }
-}
-/*
- * The vertical scroll position is the same as the number of pixels that
- * are hidden from view above the scrollable area. Thus, a value > 0 is
- * how much the user has scrolled from the top
- */
-function getCurrentScrollPosition() {
-  return $(window).scrollTop();
-}
 
-function initializeProgressElement() {
-  let navbarHeight = $("#navbar").outerHeight(true);
-  $("body").css({ "padding-top": navbarHeight });
-  $("progress-container").css({ "padding-top": navbarHeight });
-  progressBar.css({ top: navbarHeight });
-  progressBar.attr({
-    max: getDistanceToScroll(),
-    value: getCurrentScrollPosition(),
+  function queueUpdate() {
+    if (!pending) requestAnimationFrame(update);
+    pending = true;
+  }
+  window.addEventListener("scroll", queueUpdate, { passive: true });
+  window.addEventListener("resize", queueUpdate);
+  window.addEventListener("hashchange", queueUpdate);
+  new ResizeObserver(queueUpdate).observe(document.body);
+
+  // A deep link should open at its destination, even if web fonts change the page height.
+  const initial = location.hash;
+  document.fonts.ready.then(() => {
+    if (links.length && initial && location.hash === initial && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+      document.getElementById(initial.slice(1))?.scrollIntoView({ behavior: "instant" });
+    }
+    document.documentElement.classList.add("navigation-ready");
+    update();
   });
-}
-/*
- * The offset between the html document height and the browser viewport
- * height will be greater than zero if vertical scroll is possible.
- * This is the distance the user can scroll
- */
-function getDistanceToScroll() {
-  return $(document).height() - $(window).height();
-}
-
-function resizeProgressBar() {
-  progressBar.css({ width: getWidthPercentage() + "%" });
-}
-// The scroll ratio equals the percentage to resize the bar
-function getWidthPercentage() {
-  return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
-}
+  update();
+})();

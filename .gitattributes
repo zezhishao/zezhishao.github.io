@@ -1,2 +1,2 @@
-# Force LF line endings, needed for Docker to work on Windows
-*.sh text eol=lf
+# Keep the shell entry point runnable on Unix.
+bin/build text eol=lf

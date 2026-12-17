@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "生成个人网站和 PDF 简历",
+      "type": "process",
+      "command": "${workspaceFolder}/bin/build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
