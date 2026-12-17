@@ -5,6 +5,14 @@ dist/
 __pycache__/
 *.py[cod]
 
+# Local layout checks written to the repository root
+/title-zh-[0-9]*.png
+/title-en-[0-9]*.png
+/featured-zh-[0-9]*.png
+/featured-en-[0-9]*.png
+/intro-zh-dark.png
+/intro-en-dark.png
+
 # Editor and OS state
 .DS_Store
 .idea/
