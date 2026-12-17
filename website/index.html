@@ -96,17 +96,22 @@
   </section>
   {% if events %}
   <section id="news">
-    <h2 class="section-title">{{ tr('近期动态','Recent news') }}</h2>
-    <ul class="news acceptances">
+    <h2 class="section-title" id="news-title">{{ tr('近期动态','Recent news') }}</h2>
+    <ul class="news acceptances" tabindex="0" aria-labelledby="news-title">
       {% for name, papers in events %}
+      {% set accepted = papers|map(attribute='accepted', default=false)|select|list|length %}
       <li><span lang="en">{{ name }}</span><div>
         {%- for p in papers -%}
-          {% if not loop.first %}{{ tr('和',' and ') if loop.last else tr('、',', ') }}{% endif -%}
+          {% if not loop.first %}{{ tr('和 ',' and ') if loop.last else tr('、',', ') }}{% endif -%}
           <a href="{{ p.get('link','#papers') }}" title="{{ p.title }}" lang="en">{{ p.news_label }}</a>
           {%- set topic = p.get(tr('topic_zh','topic_en')) -%}
           {%- if topic %}{{ tr('（',' (') }}{{ topic }}{{ tr('）',')') }}{% endif -%}
         {%- endfor -%}
-        {{ tr('获接收。', ' were accepted.' if papers|length > 1 else ' was accepted.') }}
+        {%- if accepted == papers|length -%}
+          {{ tr('获接收。', ' were accepted.' if papers|length > 1 else ' was accepted.') }}
+        {%- elif not accepted -%}
+          {{ tr('已发表。', ' were published.' if papers|length > 1 else ' was published.') }}
+        {%- endif %}
       </div></li>
       {% endfor %}
     </ul>
@@ -123,7 +128,8 @@
     </div>
     <div class="visitor-count">
       <a href="https://www.hitwebcounter.com"><img loading="lazy" onerror="this.closest('.visitor-count').hidden=true" src="https://hitwebcounter.com/counter/counter.php?page=21364986&amp;style=0032&amp;nbdigits=6&amp;type=page&amp;initCount=0" alt="{{ tr('访问计数','Visits') }}"></a>
-      {{ tr('位访客（自 2025 年 8 月 11 日起）','visitors since August 11, 2025') }}
+      {{ tr('位访客','visitors') }}<br>
+      {{ tr('（自 2025 年 8 月 11 日起）','since August 11, 2025') }}
     </div>
   </aside>
 </article>

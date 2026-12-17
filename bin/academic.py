@@ -11,6 +11,17 @@ from markupsafe import Markup
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ("journal", "conference")
 SECTIONS = ("experience", "projects", "opensource", "honors")
+# Keep the full citation in the paper list and the CV.
+NEWS_VENUES = {
+    "IEEE Trans. Pattern Anal. Mach. Intell. (TPAMI)": "TPAMI",
+    "IEEE Trans. Knowl. Data Eng. (TKDE)": "TKDE",
+    "Communications in Transportation Research (COMMTR)": "COMMTR",
+    "ACM SIGKDD": "KDD",
+    "ACM SIGKDD (ADS Track)": "KDD",
+    "Proc. VLDB Endow.": "PVLDB",
+    "ACM CIKM": "CIKM",
+    "IEEE ICASSP": "ICASSP",
+}
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -96,11 +107,13 @@ def normalize_paper(p, profile):
             p["pdf"] = "/assets/pdf/" + p["pdf"]
     if p.get("code"):
         web_url(p["code"])
+    if not isinstance(p.get("show_in_news", True), bool):
+        raise ValueError(f"{p['key']} 的 show_in_news 需为 true 或 false")
     if p.get("accepted"):
         if not isinstance(p["accepted"], str) or re.search(r" \d{4}$", p["accepted"]):
             raise ValueError(f"{p['key']} 的 accepted 只需填写刊会名称，年份由 year 提供")
         p["accepted"] = f"{p['accepted']} {p['year']}"
-        p.setdefault("news_label", p["title"].split(": ")[0])
+    p.setdefault("news_label", p.get("feature", {}).get("alias") or p["title"].split(": ")[0])
 
     if "feature" not in p:
         return
@@ -171,13 +184,15 @@ def load(folder=ROOT / "data"):
             if order in orders:
                 raise ValueError(f"代表作序号重复 {order}")
             orders.add(order)
-        if p.get("accepted"):
-            news.setdefault(p["accepted"], []).append(p)
+        if p.get("show_in_news", True):
+            venue = NEWS_VENUES.get(p["venue"], p["venue"])
+            event = p.get("accepted") or f"{venue} {p['year']}"
+            news.setdefault(event, []).append(p)
     featured = sorted((p for p in papers if "feature" in p), key=lambda p: p["feature"]["order"])
     events = sorted(news.items(), key=lambda item: item[0][-4:], reverse=True)
     groups = {key: [p for p in papers if p["group"] == key] for key in GROUPS}
     return dict(profile=profile, sections=sections, featured=featured, groups=groups,
-                events=events[:7], today=date.today())
+                events=events, today=date.today())
 
 
 TEX = {"\\": r"\textbackslash{}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",

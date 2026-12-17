@@ -2,6 +2,7 @@
 import shutil
 import tempfile
 import unittest
+from html import unescape
 from pathlib import Path
 
 import academic
@@ -58,6 +59,35 @@ class BuildTest(unittest.TestCase):
         path.write_text(path.read_text() + "\n" + path.read_text())
         with self.assertRaisesRegex(ValueError, "论文 key 重复"):
             academic.load(self.data)
+
+    def test_news_groups_visible_papers_once_by_year_and_venue(self):
+        data = academic.load(self.data)
+        papers = [p for group in data["groups"].values() for p in group]
+        visible = [p for p in papers if p.get("show_in_news", True)]
+        hidden = [p for p in papers if not p.get("show_in_news", True)]
+        self.assertTrue({"zhao2022metro", "liang2022basicts"} <= {p["key"] for p in hidden})
+        events = data["events"]
+        self.assertCountEqual([p["key"] for _, group in events for p in group],
+                              [p["key"] for p in visible])
+        years = [int(group[0]["year"]) for _, group in events]
+        self.assertEqual(years, sorted(years, reverse=True))
+        self.assertEqual(len(dict(events)), len(events))
+        for name, group in events:
+            for p in group:
+                venue = academic.NEWS_VENUES.get(p["venue"], p["venue"])
+                self.assertEqual(name, p.get("accepted") or f"{venue} {p['year']}")
+        sitegen.render(data, self.root / "web")
+        for file in ("index.html", "en/index.html"):
+            html = (self.root / "web" / file).read_text()
+            news = html.split('<section id="news">')[1].split("</section>")[0]
+            self.assertEqual(news.count("<li>"), len(events))
+            self.assertEqual(news.count("<a "), len(visible))
+            paper_list = html.split('<section id="papers">')[1].split("</section>")[0]
+            for paper in hidden:
+                if paper.get("link"):
+                    self.assertNotIn(paper["link"], unescape(news))
+                    self.assertIn(paper["link"], unescape(paper_list))
+            self.assertIn('tabindex="0"', news)
 
     def test_reject_unresolved_reference(self):
         path = self.data / "profile.yml"

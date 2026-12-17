@@ -64,8 +64,9 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 
 1. 前六项是必填字段。`key` 是唯一且稳定的标识，`group` 填 `journal` 或 `conference`。两边都按文件中的先后顺序分别编号，最新论文可插到同类最前面。作者之间用英文逗号和空格分隔，`*` 表示通讯作者，`†` 表示共同第一作者。
 2. 补充 `volume`、`number`、`pages` 可生成卷期页码。`link` 支持 DOI、arXiv、OpenReview、GitHub、DBLP 等网址，`label` 可指定链接文字。
-3. 只有需要进入近期动态的论文才填 `accepted`。这里只写刊会名，年份来自 `year`。网页按年份倒序取最近 7 组，同年按文件顺序，同年同会合并。可用 `news_label` 指定简称。接收状态由本人填写，分组和展示自动完成。
-4. 移除 `accepted` 即可撤下动态，论文仍留在列表中。若论文同时是代表作，网页和 PDF 的 `Just Accepted` 标记也会随之撤下。
+3. **近期动态**默认收录新增的会议和期刊论文。网页按年份倒序排列，同年按文件顺序，同年同刊会合并。滚动列表可查看往年记录。用 `topic_zh` 和 `topic_en` 写简短的中英文研究主题。链接文字依次取 `news_label`、`feature.alias` 或标题中英文冒号前的部分。
+4. 新录用时可填 `accepted`，只写刊会简称，年份取自 `year`。正式发表后移除该字段，动态仍保留，代表作在网页和 PDF 中的 `Just Accepted` 标记会随之撤下。常用刊会的简称在 [bin/academic.py](bin/academic.py) 的 `NEWS_VENUES` 中统一维护，其他刊会默认显示 `venue`。
+5. 若某篇论文只需从中英文近期动态中隐藏，在该条记录里与 `year` 同级写 `show_in_news: false`。后续构建会保留此设置，完整论文列表和 PDF 简历不受影响。
 
 ### 将论文列为代表作
 
@@ -117,7 +118,7 @@ assets/                   两个渲染器使用的图片、字体、论文及网
 4. **简历**从 [resume/main.tex](resume/main.tex) 查看栏目顺序，从 [resume/cvstyle.sty](resume/cvstyle.sty) 调整字体、颜色、页边距和行距。`main.tex` 含有 Jinja 占位符，`<< … >>` 输出值，`<% … %>` 控制循环和条件。[bin/resume.py](bin/resume.py) 先生成真正的 TeX，再调用编译器。需要手动编辑独立工程时，先运行 `./bin/build tex`。
 5. **网页交互**集中在 [assets/js/](assets/js/)。`lorenz.js` 绘制粒子动画，`progress-bar.js` 管理锚点和阅读进度，`bibsearch.js` 负责检索，`publications.js` 管理摘要和引用，`theme.js` 切换主题，`visitors.js` 处理访客地图回退。
 
-例如想知道一篇论文为何出现在近期动态，可以从其 `accepted` 字段开始，沿 `normalize_paper()` → `load()` 中的 `events` → `website/index.html` 中的 `id="news"` 依次查看。
+要核对动态的分组和显示文字，可从论文的 `venue`、`year` 和 `news_label` 开始，沿 `normalize_paper()` → `load()` 中的 `events` → `website/index.html` 中的 `id="news"` 依次查看。
 
 ## 安装环境
 

@@ -1,3 +1,15 @@
+// Hint at offscreen news even when the system hides its scrollbars.
+const news = document.querySelector("#news .news");
+if (news) {
+  function updateEdges() {
+    news.classList.toggle("can-scroll-up", news.scrollTop > 1);
+    news.classList.toggle("can-scroll-down", news.scrollTop + news.clientHeight < news.scrollHeight - 1);
+  }
+  news.addEventListener("scroll", updateEdges, { passive: true });
+  new ResizeObserver(updateEdges).observe(news);
+  document.fonts.ready.then(updateEdges);
+}
+
 // Each paper has its own mutually exclusive abstract and citation panels.
 document.querySelectorAll(".paper .links button[aria-controls]").forEach((button) => {
   button.addEventListener("click", () => {

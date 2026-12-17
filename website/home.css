@@ -99,7 +99,7 @@ a strong, a em {
   color: inherit;
 }
 
-a:focus-visible, button:focus-visible, summary:focus-visible, .bibsearch-form-input:focus-visible {
+a:focus-visible, button:focus-visible, summary:focus-visible, .bibsearch-form-input:focus-visible, .news:focus-visible {
   outline: 2px solid var(--global-theme-color);
   outline-offset: 3px;
 }
@@ -430,10 +430,40 @@ html[lang=zh-CN] :is(.section-title) {
   margin: 0;
   padding: 0;
 }
+@media screen {
+  .news {
+    max-height: 18rem;
+    max-height: clamp(10rem, 44svh, 18rem);
+    overflow-y: auto;
+    padding-inline-end: 0.6rem;
+    scroll-padding-block: 1.25rem;
+    scrollbar-width: thin;
+    --news-track: color-mix(in srgb, var(--global-divider-color) 40%, transparent);
+    --news-thumb: color-mix(in srgb, var(--global-theme-color) 52%, var(--global-bg-color));
+    scrollbar-color: var(--news-thumb) var(--news-track);
+  }
+  /* Keep a narrow, draggable track on desktops with auto-hiding scrollbars. */
+  @supports selector(::-webkit-scrollbar) {
+    .news { scrollbar-color: auto; scrollbar-width: auto; }
+    .news::-webkit-scrollbar { width: 5px; }
+    .news::-webkit-scrollbar-track { background: var(--news-track); border-radius: 1rem; }
+    .news::-webkit-scrollbar-thumb { background: var(--news-thumb); border-radius: 1rem; }
+    .news::-webkit-scrollbar-thumb:hover { background: var(--global-theme-color); }
+  }
+  .news:not(:focus-within) {
+    mask-image: linear-gradient(transparent, #000 var(--fade-top, 0px),
+                               #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+  }
+  .news.can-scroll-up { --fade-top: 1.2rem; }
+  .news.can-scroll-down { --fade-bottom: 1.2rem; }
+}
 .news li {
   display: grid;
   align-items: baseline;
-  grid-template-columns: 9rem 1fr;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
   font-size: 1.02rem;
   line-height: 1.7;
 }
@@ -690,6 +720,7 @@ html[lang=zh-CN] :is(.section-title) {
   .news li {
     grid-template-columns: 1fr;
     font-size: 0.98rem;
+    text-wrap: balance;
   }
   .news li + li {
     margin-top: 0.78rem;
@@ -867,9 +898,6 @@ html[lang=zh-CN] .biography a, html[lang=zh-CN] .biography p:first-of-type stron
   color: var(--global-text-color-light);
 }
 
-.acceptances li {
-  grid-template-columns: 9.75rem 1fr;
-}
 .acceptances li > span {
   font-weight: 700;
   font-size: 1rem;
@@ -1023,9 +1051,6 @@ html[lang=zh-CN] .list-heading {
   .cv-rows span {
     display: block;
     margin: 0;
-  }
-  .acceptances li {
-    grid-template-columns: 1fr;
   }
   .acceptances li > span {
     font-size: 0.95rem;
