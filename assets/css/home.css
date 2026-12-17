@@ -395,18 +395,18 @@ footer.sticky-bottom .footer-line > div {
   text-align: left;
   border: none;
 }
-.section-title::before, .section-title::after::before::after::before::after {
+.section-title::before {
   content: "";
-}
-.section-title::before::before::before {
-  flex: 0 0 3px;
+  flex: 0 0 4px;
   height: 0.9em;
   border-radius: 1px;
   background: currentColor;
 }
-.section-title::after::after::after {
+.section-title::after {
+  content: "";
   flex: 1;
   height: 1px;
+  min-width: 1rem;
   max-width: 26rem;
   background: linear-gradient(90deg, currentColor, transparent);
   opacity: 0.26;
