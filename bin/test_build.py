@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from html import unescape
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import academic
 import resume
@@ -53,6 +54,35 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(html.count('class="ref-number"'), sum(map(len, data["groups"].values())))
         self.assertFalse((self.root / "web/cv").exists())
         self.assertFalse((self.root / "web/Resume.pdf").exists())
+
+    def test_scholar_links_use_paper_clusters_or_title_search(self):
+        data = academic.load(self.data)
+        sitegen.render(data, self.root / "web")
+        for file, search_label in (("index.html", "Google Scholar 检索"),
+                                   ("en/index.html", "Search Google Scholar")):
+            html = (self.root / "web" / file).read_text()
+            self.assertNotIn("citation_for_view=", html)
+            self.assertIn(f'href="{data["profile"]["scholar_url"]}"', html)
+            for paper in data["featured"]:
+                url = urlsplit(paper["scholar"])
+                self.assertEqual((url.scheme, url.netloc, url.path),
+                                 ("https", "scholar.google.com", "/scholar"))
+                if "google_scholar_cluster" in paper:
+                    expected = {"cluster": [paper["google_scholar_cluster"]]}
+                    label = "Google Scholar"
+                else:
+                    expected = {"q": [f'"{paper["title"]}"']}
+                    label = search_label
+                self.assertEqual(parse_qs(url.query), expected)
+                links = html.split(f'class="paper" id="{paper["key"]}"')[1].split('class="links">')[1].split('</div>')[0]
+                self.assertIn(f'href="{paper["scholar"]}"', links)
+                self.assertIn(f'>{label}</a>', links)
+
+    def test_reject_profile_record_as_scholar_cluster(self):
+        with self.assertRaisesRegex(ValueError, "google_scholar_cluster"):
+            academic.normalize_paper(dict(key="example", group="conference", year=2026,
+                                          authors="Example", title="Sample", venue="Example",
+                                          google_scholar_cluster="QBXC_7Xd1GUC"), {})
 
     def test_chinese_citation_in_lists_and_search(self):
         path = self.data / "publications.yml"

@@ -3,7 +3,7 @@ import re
 from datetime import date
 from html import escape
 from pathlib import Path
-from urllib.parse import quote_plus, urlsplit
+from urllib.parse import urlencode, urlsplit
 
 import yaml
 from markupsafe import Markup
@@ -120,6 +120,13 @@ def normalize_paper(p, profile):
             p["pdf"] = "/assets/pdf/" + p["pdf"]
     if p.get("code"):
         web_url(p["code"])
+    # Profile-specific citation_for_view IDs can change. Use the paper's
+    # numeric "All versions" ID, independent of the author's profile.
+    if "google_scholar_cluster" in p:
+        cluster = str(p["google_scholar_cluster"])
+        if not re.fullmatch(r"[1-9][0-9]*", cluster):
+            raise ValueError(f"{p['key']} 的 google_scholar_cluster 需为论文的纯数字编号")
+        p["google_scholar_cluster"] = cluster
     if not isinstance(p.get("show_in_news", True), bool):
         raise ValueError(f"{p['key']} 的 show_in_news 需为 true 或 false")
     if p.get("accepted"):
@@ -146,11 +153,9 @@ def normalize_paper(p, profile):
     if p.get("award"):
         f.setdefault("award", p["award"])
         f.setdefault("award_en", p.get("award_en", f["award"]))
-    scholar = profile["scholar_url"]
-    if p.get("google_scholar_id"):
-        p["scholar"] = f"{scholar}&view_op=view_citation&citation_for_view={profile['scholar_userid']}:{p['google_scholar_id']}"
-    else:
-        p["scholar"] = "https://scholar.google.com/scholar?q=" + quote_plus(p["title"])
+    cluster = p.get("google_scholar_cluster")
+    query = {"cluster": cluster} if cluster else {"q": f'"{p["title"]}"'}
+    p["scholar"] = "https://scholar.google.com/scholar?" + urlencode(query)
 
 
 def load(folder=ROOT / "data"):

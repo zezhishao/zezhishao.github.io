@@ -86,7 +86,8 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 - 代表作在网站和简历中共用 `order`、`role` 和 `summary`。按想要的展示顺序调整 `order` 即可，完整论文列表的编号保持不变。
 - `feature.event` 可指定刊会简称，`feature.ccf` 可标注分区。若不再展示为代表作，移除整个 `feature` 块即可。
 - 期刊影响因子在 [data/profile.yml](data/profile.yml) 的 `journal_impact_factors` 中按 `venue` 全名维护。更新影响因子所属年度 `year` 和数值 `value` 时，可同时填入当年 JCR 分区 `quartile`（如 `Q1`）。代表作和完整列表共用同一个标注，BibTeX 保持原样。
-- `abstract` 是在网页上展开的完整摘要。`pdf` 可写外部网址，或把文件放入 [assets/pdf/](assets/pdf/) 并只写文件名。arXiv 和 OpenReview 链接可自动推导 PDF 地址。`code` 和 `google_scholar_id` 用于生成相应按钮。
+- `abstract` 是在网页上展开的完整摘要。`pdf` 可写外部网址，或把文件放入 [assets/pdf/](assets/pdf/) 并只写文件名。arXiv 和 OpenReview 链接可自动推导 PDF 地址。`code` 用于生成代码按钮。
+- 在 Google Scholar 中核对论文题名和作者，从“所有版本”链接复制 `cluster=` 后面的数字，填写为 `google_scholar_cluster: "8860540048115438117"`（以 STEP 为例）。作者档案中对应论文的“被引用次数”链接里，单个 `cites=` 编号也可用于定位同一篇论文。不要复制会变化的 `citation_for_view` 编号。暂无编号时省略该字段，网页会提供按完整题名检索的入口。
 - 网页的引用按钮自动生成 BibTeX。若展示作者使用了 `et al.`，可在 `bib.author` 中用 `and` 分隔完整作者。`bib.journal` 或 `bib.booktitle` 可补充正式刊会全称。
 - 所有记录中指定的本地 PDF 都会检查是否存在。当前构建只将代表作引用的本地论文 PDF 复制到网站，切换代表作时会自动调整。
 

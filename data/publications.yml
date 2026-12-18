@@ -6,6 +6,7 @@
   venue: "IEEE Trans. Pattern Anal. Mach. Intell. (TPAMI)"
   year: 2027
   link: "https://arxiv.org/abs/2509.06060"
+  google_scholar_cluster: "16777489985887918664"
   accepted: "TPAMI"
   topic_zh: "时间序列特性分析与预测模型推荐"
   topic_en: "Model recommendation for time series forecasting"
@@ -34,7 +35,7 @@
   news_label: "AI for Science"
   topic_zh: "人工智能驱动科学研究的进展、挑战与展望"
   topic_en: "Review of progress, challenges, and perspectives"
-  google_scholar_id: "lINrS2hOaZkC"
+  google_scholar_cluster: "13021506064148084606"
   bib:
     author: "Xu, Yongjun and Shao, Zezhi and Liu, Xin and Li, Yuquan and An, Zhulin and Fu, Chenguang and Huang, Changping and Zhang, Lin and Gao, Feng and Li, Jian and Li, Yuyang and Yao, Fanglong and Xia, Anquan and Chen, Kaihua and Zheng, Xiaolong and Yang, Chuanguang and Huang, Libo and Dong, Fengliang and Yao, Shanliang and Zhang, Zhao and Wang, Jue and Wang, Qi and Wang, Yuanzhuo and Li, Haisheng and Xiao, Nachuan and Wang, Yuyang and Feng, Guoshuang and Lai, Puxiang and Song, Yuxuan and Xu, Tao and Yang, Jie and Peng, Yun and Meng, Xiangbin and Peng, Xin and Li, Kunjie and Niu, Yupeng and Xu, Tiancheng and Xu, Huiyu and Huang, Tao and Han, Yong and Li, Min and Hou, Jiayun and Lu, Xiaoling and Yan, Fangrong and Zhao, Yang and Wei, Yongyue and Yin, Ming-Jie and Wang, Zongguo and Xiang, Leilei and Qiu, Yubao and Zeng, Jiangyuan and Liu, Yang and Chang, Yue and Grunwald, Sabine and Peijnenburg, Willie and Hofmann, Thilo and Roepman, Ronald and Li, Jun and Dercon, Gerd and Gao, Lianru and Vezzone, Mariana and Virta, Marko and Dietmann, Sabine and Yuan, Deshuai and Chen, Fei and Chen, Wei and Wu, Kai and Chen, Tao and Zhang, Haibo and Yuan, Zuoqiang and Han, Jifeng and Zhu, Xuetao and Zhang, Bin and Su, Wentao and Meng, Wei and Zhang, Ming and Zhang, Dachuan and Wu, Qingyan and Lin, Xiaojie and Peng, Xiayao and Yang, Tao and Wu, Wei and Gan, Lei and Wan, Meng and Ding, Ye and Wei, Zhongbao and Yang, Shaohua and Zhang, Yunfei and Yang, Lijun and Yu, Kun and Duan, Yuanyuan and Chen, Xingying and Jia, Peng and Luo, Ali and Lin, Jiaben and Wang, Cunshi and Zhang, Zhiting and Liu, Xinhe and Zhu, Dongchen and Hu, Peng and Li, Tong and Wu, Jinran and Dalal, Ram and Wu, Yang and Yu, Chengqing and Li, Zixuan and Zhu, Weijie and Lu, Tianyou and Yun, Lijun and Jelinek, Thorsten and Wang, Wenguan and Liu, Tiange and Wang, Fei and Li, Heyang and Di, Shimin and Diao, Boyu and Wang, Xiangfeng and Cao, Xin and Yin, Zhigang and Wang, Fang and Zhang, Dake and Luo, Ming and Qian, Sen and Yu, Ping and Liu, Xingchen and Shen, Jun and Li, Zhengyang and Dai, Ji and Lin, Yi and Wang, You-Gan and McLachlan, Geoffrey John and Missous, Mohamed and Rillig, Matthias C. and Naidu, Ravi and Amelung, Wulf and Tiedje, James M. and Shi, Chuang and Wang, Yanfen and Zhang, Bing and Zhang, Jiabao"
     month: "aug"
@@ -66,7 +67,7 @@
     summary_en: "BasicTS+ compares over 30 forecasting methods under one evaluation protocol. The results show how differences between datasets affect model choice. The framework has earned **{basicts_stars_en}+ GitHub stars**."
   code: "{basicts_url}"
   pdf: "2024_TKDE_BasicTS.pdf"
-  google_scholar_id: "Kr09a2QcR50C"
+  google_scholar_cluster: "17117023694970177589"
   abstract: "Multivariate Time Series (MTS) analysis is crucial to understanding and managing complex systems, such as trafﬁc and energy systems, and a variety of approaches to MTS forecasting have been proposed recently. However, we often observe inconsistent or seemingly contradictory performance ﬁndings across different studies. This hinders our understanding of the merits of different approaches and slows down progress. We address the need for means of assessing MTS forecasting proposals reliably and fairly, in turn enabling better exploitation of MTS as seen in different applications. Speciﬁcally, we ﬁrst propose BasicTS+, a benchmark designed to enable fair, comprehensive, and reproducible comparison of MTS forecasting solutions. BasicTS+ establishes a uniﬁed training pipeline and reasonable settings, enabling an unbiased evaluation. Second, we identify the heterogeneity across different MTS as an important consideration and enable classiﬁcation of MTS based on their temporal and spatial characteristics. Disregarding this heterogeneity is a prime reason for difﬁculties in selecting the most promising technical directions. Third, we apply BasicTS+ along with rich datasets to assess the capabilities of more than 30 MTS forecasting solutions. This provides readers with an overall picture of the cutting-edge research on MTS forecasting."
   bib:
     journal: "IEEE Transactions on Knowledge and Data Engineering"
@@ -90,7 +91,7 @@
     summary: "从地球科学、生物学和公共卫生等领域共同的时空建模需求出发，提出以**时空大模型**连接不同学科的研究思路，讨论如何学习可跨领域迁移的时空表示，以及如何将领域知识融入模型。"
     summary_en: "Drawing on common modeling problems in geoscience, biology, and public health, this commentary explores how **spatial-temporal large models** can transfer representations across disciplines and incorporate domain knowledge."
   pdf: "2025_Innovaton_STFM.pdf"
-  google_scholar_id: "Q5bjhRmoBfUC"
+  google_scholar_cluster: "6941066553672006386"
   bib:
     issn: "2666-6758"
     url: "https://www.sciencedirect.com/science/article/pii/S2666675824002017"
@@ -114,7 +115,7 @@
     summary: "面向未来一天的交通预测，提出分层 U-Net 模型 **HUTFormer**。编码器通过窗口自注意力和分段合并提取多尺度交通模式，解码器通过跨尺度注意力融合这些模式，在四个交通数据集上均提升了长期预测精度。"
     summary_en: "**HUTFormer** forecasts traffic a day ahead. Its hierarchical U-Net encoder uses windowed self-attention and segment merging to capture traffic patterns at different time scales. The decoder combines them through cross-scale attention, improving long-term forecasts on four traffic datasets."
   pdf: "2025_CommTR_HUTFormer.pdf"
-  google_scholar_id: "rq4rw-O2q6QC"
+  google_scholar_cluster: "12774824460772754374"
   abstract: "Traffic forecasting, which aims to predict traffic conditions based on historical observations, has been an enduring research topic and is widely recognized as an essential component of intelligent transportation. Recent proposals on Spatial-Temporal Graph Neural Networks (STGNNs) have made significant progress by combining sequential models with graph convolution networks. However, due to high complexity issues, STGNNs only focus on short-term traffic forecasting (e.g., 1-h ahead), while ignoring more practical long-term forecasting. In this paper, we make the first attempt to explore long-term traffic forecasting (e.g., 1-day ahead). To this end, we first reveal its unique challenges in exploiting multi-scale representations. Then, we propose a novel Hierarchical U-net TransFormer (HUTFormer) to address the issues of long-term traffic forecasting. HUTFormer consists of a hierarchical encoder and decoder to jointly generate and utilize multi-scale representations of traffic data. Specifically, for the encoder, we propose window self-attention and segment merging to extract multi-scale representations from long-term traffic data. For the decoder, we design a cross-scale attention mechanism to effectively incorporate multi-scale representations. In addition, HUTFormer employs an efficient input embedding strategy to address the complexity issues. Extensive experiments on four traffic datasets show that the proposed HUTFormer significantly outperforms state-of-the-art traffic forecasting and long time series forecasting baselines."
   bib:
     journal: "Communications in Transportation Research"
@@ -135,7 +136,7 @@
   topic_en: "Multivariate forecasting with missing values"
   award: "ESI 高被引"
   award_en: "ESI Highly Cited Paper"
-  google_scholar_id: "zGnLiCkldm4C"
+  google_scholar_cluster: "10116891207287946363"
   bib:
     journal: "IEEE Transactions on Knowledge and Data Engineering"
     month: "may"
@@ -153,7 +154,7 @@
   topic_en: "Multi-scale spatiotemporal fusion for air quality prediction"
   award: "ESI 高被引"
   award_en: "ESI Highly Cited Paper"
-  google_scholar_id: "ypg3kOuG8gIC"
+  google_scholar_cluster: "7358721024929692826"
   abstract: "Air quality spatiotemporal prediction can provide technical support for environmental governance and sustainable city development. As a classic multi-source spatiotemporal data, effective multi-source information fusion is key to achieving accurate air quality predictions. However, due to not fully fusing two pieces of information, classical deep learning models struggle to achieve satisfactory prediction results: (1) Multi-granularity: each air monitoring station collects air quality data at different sampling intervals, which show distinct time series patterns. (2) Spatiotemporal correlation: due to human activities and atmospheric diffusion, there exist correlations between air quality data from different air monitoring stations, necessitating the consideration of other air monitoring stations' influences when modeling each air quality time series. In this study, to achieve satisfactory prediction results, we propose the Multi-Granularity Spatiotemporal Fusion Transformer, comprised of the residual de-redundant block, spatiotemporal attention block, and dynamic fusion block. Specifically, the residual de-redundant block eliminates information redundancy between data with different granularities and prevents the model from being misled by redundant information. The spatiotemporal attention block captures the spatiotemporal correlation of air quality data and facilitates prediction modeling. The dynamic fusion block evaluates the importance of data with different granularities and integrates the prediction results. Experimental results demonstrate that the proposed model surpasses 11 baselines by 5% in performance on three real-world datasets."
   bib:
     issn: "1566-2535"
@@ -171,7 +172,7 @@
   news_label: "TULMGAT"
   topic_zh: "基于多尺度图注意力的轨迹用户关联"
   topic_en: "Trajectory–user linking with multi-scale graph attention"
-  google_scholar_id: "8v7czoltWYsC"
+  google_scholar_cluster: "8163396232661592919"
   abstract: "Trajectory-User Linking (TUL) aims to link anonymous trajectories to their owners, which is considered an essential task in discovering human mobility patterns. Although existing TUL studies have shown promising results, they still have specific defects in the perception of spatio-temporal properties of trajectories, which manifested in the following three problems: missing context of the original trajectory, ignorance of spatial information, and high computational complexity. To address those issues, we revisit the characteristics of the trajectory and propose a novel model called TULMGAT (TUL via Multi-Scale Graph Attention Network) based on masked self-attention graph neural networks. Specifically, TULMGAT consists of four components: construction of check-in oriented graphs, node embedding, trajectory embedding, and trajectory user linking. Sufficient experiments on two publicly available datasets have shown that TULMGAT is the state-of-the-art model in task TUL compared to the baselines with an improvement of about 8% in accuracy and only a quarter of the fastest baseline in runtime. Furthermore, model validity experiments have verified the role of each module."
   bib:
     issn: "0031-3203"
@@ -193,7 +194,7 @@
   award: "封面论文"
   award_en: "Cover paper"
   pdf: "2025_Innovation_IDM_Review.pdf"
-  google_scholar_id: "5jwsdJSnGWIC"
+  google_scholar_cluster: "9551083190424854816"
   abstract: "Intelligent decision-making (IDM) is a cornerstone of artificial intelligence (AI) designed to automate or augment decision processes. Modern IDM paradigms integrate advanced frameworks to enable intelligent agents to make effective and adaptive choices and decompose complex tasks into manageable steps, such as AI agents and high-level reinforcement learning. Recent advances in multimodal foundation-based approaches unify diverse input modalities—such as vision, language, and sensory data—into a cohesive decision-making process. Foundation models (FMs) have become pivotal in science and industry, transforming decision-making and research capabilities. Their large-scale, multimodal data-processing abilities foster adaptability and interdisciplinary breakthroughs across fields such as healthcare, life sciences, and education. This survey examines IDM’s evolution, advanced paradigms with FMs and their transformative impact on decision-making across diverse scientific and industrial domains, highlighting the challenges and opportunities in building efficient, adaptive, and ethical decision systems."
   bib:
     author: "Jincai Huang† and Yongjun Xu† and Qi Wang† and Qi (Cheems) Wang† and Xingxing Liang† and Fei Wang† and Zhao Zhang† and Wei Wei† and Boxuan Zhang† and Libo Huang† and Jingru Chang† and Liantao Ma† and Ting Ma† and Yuxuan Liang† and Jie Zhang† and Jian Guo† and Xuhui Jiang† and Xinxin Fan† and Zhulin An† and Tingting Li† and Xuefei Li and Zezhi Shao and Tangwen Qian and Tao Sun and Boyu Diao and Chuanguang Yang and Chenqing Yu and Yiqing Wu and Mengxian Li and Haifeng Zhang and Yongcheng Zeng and Zhicheng Zhang and Zhengqiu Zhu and Yiqin Lv and Aming Li and Xu Chen and Bo An and Wei Xiao and Chenguang Bai and Yuxing Mao and Zhigang Yin and Sheng Gui and Wentao Su and Yinghao Zhu and Junyi Gao and Xinyu He and Yizhou Li and Guangyin Jin and Xiang Ao and Xuehao Zhai and Haoran Tan and Lijun Yun and Hongquan Shi and Jun Li and Changjun Fan and Kuihua Huang and Ewen Harrison and Victor C.M. Leung and Sihang Qiu and Yanjie Dong and Xiaolong Zheng and Gang Wang and Yu Zheng and Yuanzhuo Wang and Jiafeng Guo and Lizhe Wang and Xueqi Cheng and Yaonan Wang and Shanlin Yang and Mengyin Fu and Aiguo Fei"
@@ -234,7 +235,7 @@
   award: "ESI 热点与高被引"
   award_en: "ESI Hot Paper and Highly Cited Paper"
   pdf: "2024_TKDE_STGNN_Survey.pdf"
-  google_scholar_id: "3utUx_xxzcoC"
+  google_scholar_cluster: "15724486469565641178"
   bib:
     journal: "IEEE Transactions on Knowledge and Data Engineering"
     month: "nov"
@@ -255,7 +256,7 @@
   award: "Best Paper Award"
   award_en: "Best Paper Award"
   pdf: "2024_Innovation_AI4Geo_Review.pdf"
-  google_scholar_id: "BN2gBF5gczIC"
+  google_scholar_cluster: "7955732030691120796"
   abstract: "This paper explores the evolution of geoscientific inquiry, tracing the progression from traditional physics-based models to modern data-driven approaches facilitated by significant advancements in artificial intelligence (AI) and data collection techniques. Traditional models, which are grounded in physical and numerical frameworks, provide robust explanations by explicitly reconstructing underlying physical processes. However, their limitations in comprehensively capturing Earth’s complexities and uncertainties pose challenges in optimization and real-world applicability. In contrast, contemporary data-driven models, particularly those utilizing machine learning (ML) and deep learning (DL), leverage extensive geoscience data to glean insights without requiring exhaustive theoretical knowledge. ML techniques have shown promise in addressing Earth science-related questions. Nevertheless, challenges such as data scarcity, computational demands, data privacy concerns, and the “black-box” nature of AI models hinder their seamless integration into geoscience. The integration of physics-based and data-driven methodologies into hybrid models presents an alternative paradigm. These models, which incorporate domain knowledge to guide AI methodologies, demonstrate enhanced efficiency and performance with reduced training data requirements. This review provides a comprehensive overview of geoscientific research paradigms, emphasizing untapped opportunities at the intersection of advanced AI techniques and geoscience. It examines major methodologies, showcases advances in large-scale models, and discusses the challenges and prospects that will shape the future landscape of AI in geoscience. The paper outlines a dynamic field ripe with possibilities, poised to unlock new understandings of Earth’s complexities and further advance geoscience exploration."
   bib:
     author: "Tianjie Zhao† and Sheng Wang† and Chaojun Ouyang† and Min Chen† and Chenying Liu† and Jin Zhang† and Long Yu† and Fei Wang† and Yong Xie† and Jun Li† and Fang Wang and Sabine Grunwald and Bryan M. Wong and Fan Zhang and Zhen Qian and Yongjun Xu and Chengqing Yu and Wei Han and Tao Sun and Zezhi Shao and Tangwen Qian and Zhao Chen and Jiangyuan Zeng and Huai Zhang and Husi Letu and Bing Zhang and Li Wang and Lei Luo and Chong Shi and Hongjun Su and Hongsheng Zhang and Shuai Yin and Ni Huang and Wei Zhao and Nan Li and Chaolei Zheng and Yang Zhou and Changping Huang and Defeng Feng and Qingsong Xu and Yan Wu and Danfeng Hong and Zhenyu Wang and Yinyi Lin and Tangtang Zhang and Prashant Kumar and Antonio Plaza and Jocelyn Chanussot and Jiabao Zhang and Jiancheng Shi and Lizhe Wang*"
@@ -284,7 +285,7 @@
     summary: "提出多视图异质图神经网络 **MV-HetGNN**，在不同语义视图下分别编码节点的局部结构，再自适应融合各视图的表示。在三个真实异质图数据集上，该方法提升了节点分类、节点聚类和链接预测的效果。"
     summary_en: "**MV-HetGNN** encodes each node’s neighborhood under multiple semantic views and adaptively combines the resulting representations. It improves node classification, clustering, and link prediction on three real-world heterogeneous graphs."
   pdf: "2022_TKDE_MVHetGNN.pdf"
-  google_scholar_id: "VaBbNeojGYwC"
+  google_scholar_cluster: "10395043815897117194"
   abstract: "In recent years, graph neural networks (GNNs)-based methods have been widely adopted for heterogeneous graph (HG) embedding, due to their power in effectively encoding rich information from a HG into the low-dimensional node embeddings. However, previous works usually easily fail to fully leverage the inherent heterogeneity and rich semantics contained in the complex local structures of HGs. On the one hand, most of the existing methods either inadequately model the local structure under specific semantics, or neglect the heterogeneity when aggregating information from the local structure. On the other hand, representations from multiple semantics are not comprehensively integrated to obtain node embeddings with versatility. To address the problem, we propose a Heterogeneous Graph Neural Network for HG embedding within a Multi-View representation learning framework (named MV-HetGNN), which consists of a view-specific ego graph encoder and auto multi-view fusion layer. MV-HetGNN thoroughly learns complex heterogeneity and semantics in the local structure to generate comprehensive and versatile node representations for HGs. Extensive experiments on three real-world HG datasets demonstrate the significant superiority of our proposed MV-HetGNN compared to the state-of-the-art baselines in various downstream tasks, e.g., node classification, node clustering, and link prediction."
   bib:
     journal: "IEEE Transactions on Knowledge and Data Engineering"
@@ -301,6 +302,7 @@
   number: "1"
   pages: "1252–1272"
   link: "https://doi.org/10.1080/09540091.2022.2061915"
+  google_scholar_cluster: "9561423955782607466"
   news_label: "Metro Flow Prediction"
   topic_zh: "基于动态多图卷积的地铁客流预测"
   topic_en: "Dynamic multi-graph convolution for passenger flow prediction"
@@ -394,7 +396,7 @@
     summary: "针对通用时序基础模型预训练中多源模式分布失衡与长尾模式淹没问题，提出基于多尺度模式量化与可学习性同步的语料均衡框架 QUALS，在固定计算预算下显著提升零样本通用预测性能与训练效率。"
     summary_en: "QUALS helps rare patterns survive pretraining on heterogeneous time series. It combines multiscale pattern quantization with learnability synchronization to improve zero-shot accuracy and training efficiency under a fixed compute budget."
   code: "https://github.com/GestaltCogTeam/QUALS"
-  google_scholar_id: "cqSrFCEPAw0C"
+  google_scholar_cluster: "17419935424580659945"
   abstract: "Ubiquitous time series data across diverse domains enables critical applications in areas such as transportation systems and power grids. Recently, training foundation models on massive datasets to achieve accurate zero-shot forecasting has emerged as a major research focus. However, current studies predominantly prioritize architectural innovations while insufficiently addressing data diversity, often relying on simple data sampling strategies that fail to manage complex data distributions effectively, leading to inefficient use of training data and suboptimal performance. To address this, we propose QUALS, a large-scale time series corpus equilibrium framework. QUALS significantly enhances data efficiency, i.e., enabling existing models to achieve superior performance using only a small fraction of the original training data. Specifically, QUALS operates through two core mechanisms. First, a pattern quantization framework systematically decodes heterogeneous patterns from mixed corpora via vector quantization and uniform binning. Second, a learnability synchronization framework calibrates sampling weights for heterogeneous patterns, bridging the optimization gap between simple and complex motifs to maximize overall training efficiency. Extensive benchmarks demonstrate that pre-training on QUALS consistently achieves superior zero-shot performance, even under substantially reduced training budgets."
   bib:
     type: "article"
@@ -411,7 +413,7 @@
   news_label: "MADI"
   topic_zh: "多模态时间序列理解与推理"
   topic_en: "Multimodal time series understanding and reasoning"
-  google_scholar_id: "4tZaOeB2SD8C"
+  google_scholar_cluster: "1929631905846374072"
   bib:
     booktitle: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
     doi: "10.48550/arXiv.2601.21436"
@@ -429,7 +431,7 @@
   topic_en: "Tuning-free foundation models"
   code: "https://github.com/GestaltCogTeam/Zeus"
   pdf: "2026_ICML_Zeus.pdf"
-  google_scholar_id: "MOUuoOoUJb4C"
+  google_scholar_cluster: "13080365876176675629"
   abstract: "We present Zeus, a unified tuning-free Time Series Foundation Model (TSFM) that delivers superior performance across diverse analysis tasks without any task-specific fine-tuning. Unlike prior studies that primarily focus on zero-shot forecasting but require task-specific tuning for other tasks, Zeus bridges this gap by addressing two fundamental challenges in multi-task generalization. First, to reconcile point-level granularity with long-sequence scalability, Zeus incorporates a multi-scale Transformer featuring point-wise tokenization and a U-shaped hierarchy, effectively balancing fine-grained fidelity with computational efficiency. Second, to accommodate varying inductive biases across different tasks, Zeus introduces Multi-Objective Temporal Masking (MOTM), a unified strategy that supports heterogeneous tasks (e.g., extrapolation, interpolation, and global abstraction) within a single framework. Extensive experiments across five representative tasks demonstrate that Zeus consistently achieves competitive results in tuning-free settings, underscoring its potential as a general-purpose TSFM."
   bib:
     booktitle: "The Forty-Third International Conference on Machine Learning"
@@ -448,7 +450,7 @@
   topic_en: "Non-stationary forecasting"
   code: "https://github.com/Gemost/PULSE"
   pdf: "2026_ICML_PULSE.pdf"
-  google_scholar_id: "9yKSN-GCB0IC"
+  google_scholar_cluster: "11284822822605534010"
   abstract: "Time series forecasting under non-stationarity faces a fundamental tension between capturing stable representations and adapting to distribution shifts. Existing methods implicitly rely on static historical assumptions, leading to a critical failure mode we term Phase Amnesia, where models become blind to the evolving global context. To resolve this, we formalize non-stationary dynamics through three physical hypotheses: wold decomposition, dynamical phase evolution, and heteroscedastic manifold generation. These principles inspire PULSE, a physics-informed, plug-and-play framework adopting a Disentangle--Evolve--Simulate design philosophy. Specifically, PULSE utilizes phase-anchored disentanglement to resolve optimization interference caused by dominant trends, employs a Phase Router to actively generate future trajectories, and introduces Statistic-Aware Mixup (SAM) to ensure robustness against out-of-distribution volatility. Empirically, PULSE enables a simple MLP backbone to achieve state-of-the-art or highly competitive performance across 12 real-world benchmarks. This validates that a correct physics-informed inductive bias is far more critical than raw architectural complexity for non-stationary forecasting. The code is available at: this https URL."
   bib:
     booktitle: "The Forty-Third International Conference on Machine Learning"
@@ -467,7 +469,7 @@
   topic_en: "Sample-adaptive dropout"
   code: "https://github.com/CityMind-Lab/DropoutTS"
   pdf: "2026_ICML_DropoutTS.pdf"
-  google_scholar_id: "JQG40wivBEIC"
+  google_scholar_cluster: "15383315305846763962"
   abstract: "Deep time series models are vulnerable to noisy data ubiquitous in real-world applications. Existing robustness strategies either prune data or rely on costly prior quantification, failing to balance effectiveness and efficiency. In this paper, we introduce DropoutTS, a model-agnostic plugin that shifts the paradigm from \"what\" to learn to \"how much\" to learn. DropoutTS employs a Sample-Adaptive Dropout mechanism: leveraging spectral sparsity to efficiently quantify instance-level noise via reconstruction residuals, it dynamically calibrates model learning capacity by mapping noise to adaptive dropout rates - selectively suppressing spurious fluctuations while preserving fine-grained fidelity. Extensive experiments across diverse noise regimes and open benchmarks show DropoutTS consistently boosts superior backbones' performance, delivering advanced robustness with negligible parameter overhead and no architectural modifications. Our code is available at this https URL."
   bib:
     booktitle: "The Forty-Third International Conference on Machine Learning"
@@ -484,7 +486,7 @@
   topic_zh: "分布偏移下的时序预测"
   topic_en: "Time series forecasting under distribution shift"
   pdf: "2025_AAAI_APT.pdf"
-  google_scholar_id: "mNm_27jwclsC"
+  google_scholar_cluster: "16963755418595943419"
   bib:
     url: "https://doi.org/10.48550/arXiv.2511.12945"
 
@@ -508,7 +510,7 @@
     summary_en: "BLAST uses multidimensional statistics and grid sampling to balance patterns across **321 billion observations**. With eight A100 GPUs and 78 billion tokens, it outperformed a model trained on 128 GPUs while reducing resource use by **65%**."
   code: "https://github.com/GestaltCogTeam/BLAST"
   pdf: "2025_2505.17871v2-BLAST.pdf"
-  google_scholar_id: "8Z0Dsp3hPRYC"
+  google_scholar_cluster: "6002478964874127245"
   abstract: "The advent of universal time series forecasting models has revolutionized zero-shot forecasting across diverse domains, yet the critical role of data diversity in training these models remains underexplored. Existing large-scale time series datasets often suffer from inherent biases and imbalanced distributions, leading to suboptimal model performance and generalization. To address this gap, we introduce BLAST, a novel pre-training corpus designed to enhance data diversity through a balanced sampling strategy. First, BLAST incorporates 321 billion observations from publicly available datasets and employs a comprehensive suite of statistical metrics to characterize time series patterns. Then, to facilitate pattern-oriented sampling, the data is implicitly clustered using grid-based partitioning. Furthermore, by integrating grid sampling and grid mixup techniques, BLAST ensures a balanced and representative coverage of diverse patterns. Experimental results demonstrate that models pre-trained on BLAST achieve state-of-the-art performance with a fraction of the computational resources and training tokens required by existing methods. Our findings highlight the pivotal role of data diversity in improving both training efficiency and model performance for the universal forecasting task."
   bib:
     booktitle: "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
@@ -532,7 +534,7 @@
   award_en: "PaperDigest Most Influential Paper at SIGKDD 2025"
   code: "https://github.com/LMissher/PatchSTG"
   pdf: "2025_KDD_PatchSTG.pdf"
-  google_scholar_id: "K6kyChav4UkC"
+  google_scholar_cluster: "2469983251844700129"
   abstract: "Road traffic forecasting is crucial in real-world intelligent transportation scenarios like traffic dispatching and path planning in city management and personal traveling. Spatio-temporal graph neural networks (STGNNs) stand out as the mainstream solution in this task. Nevertheless, the quadratic complexity of remarkable dynamic spatial modeling-based STGNNs has become the bottleneck over large-scale traffic data. From the spatial data management perspective, we present a novel Transformer framework called PatchSTG to efficiently and dynamically model spatial dependencies for large-scale traffic forecasting with interpretability and fidelity. Specifically, we design a novel irregular spatial patching to reduce the number of points involved in the dynamic calculation of Transformer. The irregular spatial patching first utilizes the leaf K-dimensional tree (KDTree) to recursively partition irregularly distributed traffic points into leaf nodes with a small capacity, and then merges leaf nodes belonging to the same subtree into occupancy-equaled and non-overlapped patches through padding and backtracking. Based on the patched data, depth and breadth attention are used interchangeably in the encoder to dynamically learn local and global spatial knowledge from points in a patch and points with the same index of patches. Experimental results on four real world large-scale traffic datasets show that our PatchSTG achieves train speed and memory utilization improvements up to 10x and 4x with the state-of-the-art performance."
   bib:
     booktitle: "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
@@ -549,6 +551,7 @@
   year: 2025
   pages: "3633–3644"
   link: "https://doi.org/10.1145/3711896.3737046"
+  google_scholar_cluster: "13738522583754053002"
   topic_zh: "缺失率变化下的鲁棒时序预测"
   topic_en: "Robust forecasting with varying missing rates"
 
@@ -564,7 +567,7 @@
   topic_en: "Selecting time steps for training forecasting models"
   code: "https://github.com/GestaltCogTeam/selective-learning"
   pdf: "2025_NeurIPS_Selective_Learning.pdf"
-  google_scholar_id: "vxVQT5kDUaMC"
+  google_scholar_cluster: "17484656787341715224"
   abstract: "Benefiting from high capacity for capturing complex temporal patterns, deep learning (DL) has significantly advanced time series forecasting (TSF). However, deep models tend to suffer from severe overfitting due to the inherent vulnerability of time series to noise and anomalies. The prevailing DL paradigm uniformly optimizes all timesteps through the MSE loss and learns those uncertain and anomalous timesteps without difference, ultimately resulting in overfitting. To address this, we propose a novel selective learning strategy for deep TSF. Specifically, selective learning screens a subset of the whole timesteps to calculate the MSE loss in optimization, guiding the model to focus on generalizable timesteps while disregarding non-generalizable ones. Our framework introduces a dual-mask mechanism to target timesteps: (1) an uncertainty mask leveraging residual entropy to filter uncertain timesteps, and (2) an anomaly mask employing residual lower bound estimation to exclude anomalous timesteps. Extensive experiments across eight real-world datasets demonstrate that selective learning can significantly improve the predictive performance for typical state-of-the-art deep models, including 37.4% MSE reduction for Informer, 8.4% for TimesNet, and 6.5% for iTransformer."
   bib:
     booktitle: "The Thirty-ninth Annual Conference on Neural Information Processing Systems"
@@ -580,7 +583,7 @@
   news_label: "STELLA"
   topic_zh: "融合时空知识的轻量级气象预测"
   topic_en: "Lightweight atmospheric forecasting"
-  google_scholar_id: "41b8sTJFDYwC"
+  google_scholar_cluster: "13228759454124452923"
   bib:
     booktitle: "The Thirty-ninth Annual Conference on Neural Information Processing Systems"
 
@@ -594,7 +597,7 @@
   topic_zh: "多城市轨迹表示学习"
   topic_en: "Multi-city trajectory representation learning"
   label: "Paper"
-  google_scholar_id: "Kmip3zU-C7YC"
+  google_scholar_cluster: "4441671803494541270"
   bib:
     booktitle: "The Thirty-ninth Annual Conference on Neural Information Processing Systems"
     url: "https://openreview.net/forum?id=JkVQmaE5pK"
@@ -607,6 +610,7 @@
   year: 2025
   pages: "1726–1736"
   link: "https://doi.org/10.1145/3746252.3761045"
+  google_scholar_cluster: "4448104179959434818"
   topic_zh: "可泛化的时空克里金插值"
   topic_en: "Generalizable spatiotemporal kriging"
 
@@ -623,7 +627,7 @@
   topic_en: "Tutorial on heterogeneity and adaptive modeling in multivariate time series"
   code: "{basicts_url}"
   pdf: "2025_SSTD_Heterogeneity_in_MTS.pdf"
-  google_scholar_id: "gDB6RRZydyMC"
+  google_scholar_cluster: "6399476415625217775"
   abstract: "Multivariate time series (MTS) data are ubiquitous in complex dynamic systems such as meteorology, transportation, and energy. However, data heterogeneity caused by cross-domain variations has become a central bottleneck restricting model generalization and consistency in comparative studies. This paper systematically reviews recent MTS forecasting research, revealing that inconsistencies in experimental conclusions primarily arise from neglecting substantial differences in data distributions and characteristics. To address this issue, we introduce BasicTS, an fair and scalable benchmark designed to fairly quantify the impact of heterogeneity on model performance. Subsequently, to tackle generalization challenges posed by heterogeneity, this tutorial proposes two adaptive solutions: (i) developing BLAST, a balanced and diversity-enhanced pre-training corpus that explicitly models heterogeneity, significantly improving zero-shot general forecasting; and (ii) introducing ARIES, a relational assessment and model recommendation framework that leverages a statistical pattern-to-model matching mechanism to automatically select optimal forecasting models for specific real-world sequences. Through comprehensive experiments and case studies, we demonstrate that precisely characterizing and leveraging data heterogeneity, beyond mere model design, is crucial for improving the robustness of MTS forecasting. This research provides methodological guidance and practical insights for academia and industry to fully exploit the value of time series data and make data-driven decisions."
   bib:
     booktitle: "Proceedings of the 19th International Symposium on Spatial and Temporal Data"
@@ -642,7 +646,7 @@
   topic_zh: "变量缺失条件下的多元时序预测"
   topic_en: "Multivariate forecasting with missing variables"
   code: "https://github.com/GestaltCogTeam/GinAR"
-  google_scholar_id: "clk6yq2jaZ8C"
+  google_scholar_cluster: "14184841795664530668"
   abstract: "Multivariate time series forecasting (MTSF) is crucial for decision-making to precisely forecast the future values/trends, based on the complex relationships identified from historical observations of multiple sequences. Recently, Spatial-Temporal Graph Neural Networks (STGNNs) have gradually become the theme of MTSF model as their powerful capability in mining spatial-temporal dependencies, but almost of them heavily rely on the assumption of historical data integrity. In reality, due to factors such as data collector failures and time-consuming repairment, it is extremely challenging to collect the whole historical observations without missing any variable. In this case, STGNNs can only utilize a subset of normal variables and easily suffer from the incorrect spatial-temporal dependency modeling issue, resulting in the degradation of their forecasting performance. To address the problem, in this paper, we propose a novel Graph Interpolation Attention Recursive Network (named GinAR) to precisely model the spatial-temporal dependencies over the limited collected data for forecasting. In GinAR, it consists of two key components, that is, interpolation attention and adaptive graph convolution to take place of the fully connected layer of simple recursive units, and thus are capable of recovering all missing variables and reconstructing the correct spatial-temporal dependencies for recursively modeling of multivariate time series data, respectively. Extensive experiments conducted on five real-world datasets demonstrate that GinAR outperforms 11 SOTA baselines, and even when 90\\% of variables are missing, it can still accurately predict the future values of all variables."
   bib:
     booktitle: "Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
@@ -665,7 +669,7 @@
   news_label: "DFDGCN"
   topic_zh: "基于动态频域图卷积的交通预测"
   topic_en: "Dynamic frequency-domain graph convolution for traffic forecasting"
-  google_scholar_id: "u76CbRzuV8AC"
+  google_scholar_cluster: "2166050625833610683"
   bib:
     booktitle: "ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
     month: "apr"
@@ -684,7 +688,7 @@
   award_en: "PaperDigest Most Influential Paper at CIKM 2023"
   code: "https://github.com/GestaltCogTeam/DSformer"
   pdf: "2023_CIKM_DSFormer.pdf"
-  google_scholar_id: "lxZgYf9FOvoC"
+  google_scholar_cluster: "16945805096433443625"
   abstract: "Multivariate time series long-term prediction, which aims to predict the change of data in a long time, can provide references for decision-making. Although transformer-based models have made progress in this field, they usually do not make full use of three features of multivariate time series: global information, local information, and variables correlation. To effectively mine the above three features and establish a high-precision prediction model, we propose a double sampling transformer (DSformer), which consists of the double sampling (DS) block and the temporal variable attention (TVA) block. Firstly, the DS block employs down sampling and piecewise sampling to transform the original series into feature vectors that focus on global information and local information respectively. Then, TVA block uses temporal attention and variable attention to mine these feature vectors from different dimensions and extract key information. Finally, based on a parallel structure, DSformer uses multiple TVA blocks to mine and integrate different features obtained from DS blocks respectively. The integrated feature information is passed to the generative decoder based on a multi-layer perceptron to realize multivariate time series long-term prediction. Experimental results on nine real-world datasets show that DSformer can outperform eight existing baselines."
   bib:
     booktitle: "Proceedings of the 32nd ACM International Conference on Information and Knowledge Management"
@@ -706,7 +710,7 @@
   news_label: "CANet"
   topic_zh: "聚类感知的大规模多元时序预测"
   topic_en: "Cluster-aware multivariate forecasting at scale"
-  google_scholar_id: "Lyl8M50Wyb0C"
+  google_scholar_cluster: "10506803192123850707"
   abstract: "Large-scale Multivariate Time Series(MTS) widely exist in various real-world systems, imposing significant demands on model efficiency. A recent work, STID, addressed the high complexity issue of popular Spatial-Temporal Graph Neural Networks(STGNNs). Despite its success, when applied to large-scale MTS data, the number of parameters of STID for modeling spatial dependencies increases substantially, leading to over-parameterization issues and suboptimal performance. These observations motivate us to explore new approaches for modeling spatial dependencies in a parameter-friendly manner. In this paper, we argue that the spatial properties of variables are essentially the superposition of multiple cluster centers. Accordingly, we propose a Cluster-Aware Network(CANet), which effectively captures spatial dependencies by mining the implicit cluster centers of variables. CANet solely optimizes the cluster centers instead of the spatial information of all nodes, thereby significantly reducing the parameter amount. Extensive experiments on two large-scale datasets validate our motivation and demonstrate the superiority of CANet."
   bib:
     booktitle: "Proceedings of the 32nd ACM International Conference on Information and Knowledge Management"
@@ -745,7 +749,7 @@
     summary_en: "D2STGNN separates traffic signals that diffuse through a network from signals intrinsic to individual locations. The model learns a dynamic graph and has become a benchmark for traffic forecasting."
   code: "https://github.com/GestaltCogTeam/D2STGNN"
   pdf: "2022_VLDB_D2STGNN.pdf"
-  google_scholar_id: "-Iwc2SO-hmoC"
+  google_scholar_cluster: "3455223916392475712"
   abstract: "We all depend on mobility, and vehicular transportation affects the daily lives of most of us. Thus, the ability to forecast the state of traffic in a road network is an important functionality and a challenging task. Traffic data is often obtained from sensors deployed in a road network. Recent proposals on spatial-temporal graph neural networks have achieved great progress at modeling complex spatial-temporal correlations in traffic data, by modeling traffic data as a diffusion process. However, intuitively, traffic data encompasses two different kinds of hidden time series signals, namely the diffusion signals and inherent signals. Unfortunately, nearly all previous works coarsely consider traffic signals entirely as the outcome of the diffusion, while neglecting the inherent signals, which impacts model performance negatively. To improve modeling performance, we propose a novel Decoupled Spatial-Temporal Framework (DSTF) that separates the diffusion and inherent traffic information in a data-driven manner, which encompasses a unique estimation gate and a residual decomposition mechanism. The separated signals can be handled subsequently by the diffusion and inherent modules separately. Further, we propose an instantiation of DSTF, Decoupled Dynamic Spatial-Temporal Graph Neural Network (D2STGNN), that captures spatial-temporal correlations and also features a dynamic graph learning module that targets the learning of the dynamic characteristics of traffic networks. Extensive experiments with four real-world traffic datasets demonstrate that the framework is capable of advancing the state-of-the-art."
   bib:
     type: "article"
@@ -779,7 +783,7 @@
     summary_en: "STEP uses a masked autoencoder, TSFormer, to learn several weeks of temporal context and guide sparse graph construction. Both help spatial-temporal graph networks make more accurate forecasts."
   code: "https://github.com/GestaltCogTeam/STEP"
   pdf: "2022_SIGKDD_STEP.pdf"
-  google_scholar_id: "QBXC_7Xd1GUC"
+  google_scholar_cluster: "8860540048115438117"
   abstract: "Multivariate Time Series (MTS) forecasting plays a vital role in a wide range of applications. Recently, Spatial-Temporal Graph Neural Networks (STGNNs) have become increasingly popular MTS forecasting methods. STGNNs jointly model the spatial and temporal patterns of MTS through graph neural networks and sequential models, significantly improving the prediction accuracy. But limited by model complexity, most STGNNs only consider short-term historical MTS data, such as data over the past one hour. However, the patterns of time series and the dependencies between them (i.e., the temporal and spatial patterns) need to be analyzed based on long-term historical MTS data. To address this issue, we propose a novel framework, in which STGNN is Enhanced by a scalable time series Pre-training model (STEP). Specifically, we design a pre-training model to efficiently learn temporal patterns from very long-term history time series (e.g., the past two weeks) and generate segment-level representations. These representations provide contextual information for short-term time series input to STGNNs and facilitate modeling dependencies between time series. Experiments on three public real-world datasets demonstrate that our framework is capable of significantly enhancing downstream STGNNs, and our pre-training model aptly captures temporal patterns."
   bib:
     booktitle: "Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
@@ -816,7 +820,7 @@
     summary_en: "STID shows how a simple MLP can distinguish samples across locations and times using spatial and temporal identity embeddings. It achieves leading accuracy at low computational cost."
   code: "https://github.com/GestaltCogTeam/STID"
   pdf: "2022_CIKM_STID.pdf"
-  google_scholar_id: "IK5eWejHrvwC"
+  google_scholar_cluster: "12188395350985317356"
   abstract: "Multivariate Time Series (MTS) forecasting plays a vital role in a wide range of applications. Recently, Spatial-Temporal Graph Neural Networks (STGNNs) have become increasingly popular MTS forecasting methods due to their state-of-the-art performance. However, recent works are becoming more sophisticated with limited performance improvements. This phenomenon motivates us to explore the critical factors of MTS forecasting and design a model that is as powerful as STGNNs, but more concise and efficient. In this paper, we identify the indistinguishability of samples in both spatial and temporal dimensions as a key bottleneck, and propose a simple yet effective baseline for MTS forecasting by attaching Spatial and Temporal IDentity information (STID), which achieves the best performance and efficiency simultaneously based on simple Multi-Layer Perceptrons (MLPs). These results suggest that we can design efficient and effective models as long as they solve the indistinguishability of samples, without being limited to STGNNs."
   bib:
     booktitle: "Proceedings of the 31st ACM International Conference on Information \\& Knowledge Management"
@@ -836,6 +840,7 @@
   year: 2022
   pages: "87–101"
   link: "https://doi.org/10.1007/978-3-031-31180-2_6"
+  google_scholar_cluster: "2193227983395419129"
   topic_zh: "开源多元时序预测评测基准"
   topic_en: "Open-source benchmarking for multivariate forecasting"
 
@@ -850,7 +855,7 @@
   news_label: "TULAR"
   topic_zh: "基于注意力循环网络的轨迹用户关联"
   topic_en: "Trajectory-user linking with attention recurrent networks"
-  google_scholar_id: "1KpZK2B-YNUC"
+  google_scholar_cluster: "6980339031050489172"
   code: "https://github.com/taos123/TULAR"
   bib:
     booktitle: "2020 25th International Conference on Pattern Recognition (ICPR)"
