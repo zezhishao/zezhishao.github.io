@@ -815,6 +815,31 @@ html[lang=zh-CN] :is(.section-title) {
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* Fade the entire new theme over the previous one, including the canvas. */
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-old(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: theme-in 340ms ease-in-out both;
+  }
+  @keyframes theme-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Older browsers can still fade colors without overriding row entrances. */
+  .theme-fade :where(body, .site-bar, #navbar a, #light-toggle, #progress,
+    p, a, span, strong, em, h1, h2, h3, .paper, .paper-summary, .reference,
+    .paper-search input, .links button, .footer-line, pre),
+  .theme-fade .identity::before, .theme-fade .identity::after {
+    transition: color .3s ease, background-color .3s ease, border-color .3s ease;
+  }
+
   html.navigation-ready:has(.home) {
     scroll-behavior: smooth;
   }
