@@ -814,7 +814,7 @@ html[lang=zh-CN] :is(.section-title) {
     break-inside: avoid;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   html.navigation-ready:has(.home) {
     scroll-behavior: smooth;
   }
@@ -828,7 +828,7 @@ html[lang=zh-CN] :is(.section-title) {
       transform: none;
     }
   }
-  .home .identity, .home .biography > *, .home #news > *, .home #experience > *, .home #publications > * {
+  .home .identity, .home .biography > * {
     animation: arrive 0.48s ease-out backwards;
   }
   .home .biography .section-title {
@@ -846,14 +846,17 @@ html[lang=zh-CN] :is(.section-title) {
   .home .biography p:nth-of-type(4) {
     animation-delay: 350ms;
   }
-  .home #news > * {
-    animation-delay: 410ms;
+  .reveal-pending:not(:focus-within) {
+    /* Keep the page visible during a fast jump to an offscreen section. */
+    opacity: 0.18;
+    transform: translateY(-0.6rem);
   }
-  .home #experience > * {
-    animation-delay: 480ms;
+  #news > .reveal-pending:not(:focus-within) {
+    opacity: 0;
   }
-  .home #publications > * {
-    animation-delay: 550ms;
+  .reveal-shown:not(:focus-within) {
+    transition: opacity 0.42s ease-out var(--reveal-delay),
+                transform 0.42s ease-out var(--reveal-delay);
   }
   @keyframes mark-heading {
     from {
@@ -1026,6 +1029,10 @@ html[lang=zh-CN] .list-heading {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+.paper-list .citation-tail {
+  display: inline-block;
+  max-width: 100%;
+}
 .paper-list .distinction {
   font-size: 0.94em;
   display: inline-block;
@@ -1064,6 +1071,7 @@ html[lang=zh-CN] .list-heading {
   #publications .paper-meta strong {
     order: 1;
     flex-basis: 100%;
+    text-wrap: balance;
     padding-inline-start: 0;
     border: 0;
   }

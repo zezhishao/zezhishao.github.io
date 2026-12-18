@@ -6,12 +6,15 @@
 \newcommand{\cvNameCN}{<< profile.name|tex >>}
 \newcommand{\cvNameEN}{<< profile.name_en|tex >>}
 \newcommand{\cvAffiliation}{<< profile.affiliation|tex >>}
+\newcommand{\cvInstitutionURL}{<< profile.institution_url|tex >>}
 \newcommand{\cvPosition}{<< profile.position|tex >>}
 \newcommand{\cvEmail}{<< profile.email|tex >>}
 \newcommand{\cvAddress}{<< profile.address|tex >>}
 \newcommand{\cvHomepageURL}{<< profile.homepage|tex >>}
 \newcommand{\cvScholarURL}{<< profile.scholar_url|tex >>}
 \newcommand{\cvGithubURL}{<< profile.github_url|tex >>}
+\newcommand{\cvDblpURL}{<< profile.dblp_url|tex >>}
+\newcommand{\cvOrcidURL}{https://orcid.org/<< profile.orcid_id|tex >>}
 \newcommand{\cvUpdateDate}{<< today.year >> 年 << today.month >> 月}
 \hypersetup{pdftitle={\cvNameCN{} - 学术简历},pdfauthor={\cvNameCN{} (\cvNameEN)}}
 \newcommand{\authorlegend}{（\textnormal{*} 通讯作者；\textnormal{\dag} 共同第一作者）}
@@ -19,7 +22,7 @@
 <% macro rows(section) -%>
 \cvsection{<< section.title|tex >>}{}
 <% for row in section.rows %>
-\cvrow{<< row.label|tex >>}
+\cvrow{<< row.label|tex|replace(' – ', '~--~') >>}
   {<< row.body|inline >><% if row.subtitle is defined %>\quad << row.subtitle|inline >><% endif %>}
   {<< row.get('detail', '')|inline >>}
 <% endfor %>
@@ -43,7 +46,7 @@
 <% set f = p.feature %>
 \repitem
   {<< p.title|tex >>}
-  {<< f.get('ccf', '')|tex >> {\enfont\itshape << f.event|tex >><% if p.get("accepted") %> (Just Accepted)<% endif %>}，<% if f.award is defined %>\textbf{<< f.award|tex >>}，<% endif %><< f.role|tex >>}
+  {<% if f.ccf is defined %><< f.ccf|tex >> <% endif %><% if p.impact_factor is defined %>{\enfont [<< p.impact_factor|tex >>]} <% endif %>{\enfont\itshape << f.event|tex >><% if p.get("accepted") %> (Just Accepted)<% endif %>}，<% if f.award is defined %>\textbf{<< f.award|tex >>}，<% endif %><< f.role|tex >>}
   {<< f.summary|inline >>}
   {<< f.authors|authors >> “<< p.title|tex >>.” \textit{<< f.venue|tex >>}, << p.details|tex >> << link(p) >>}
 
@@ -54,8 +57,13 @@
 \cvsub{<< '期刊论文' if group == 'journal' else '会议论文' >>}
 <% for p in papers %>
 \<< 'jpub' if group == 'journal' else 'cpub' >>{%
+  <% if p.title_zh is defined %>
+  {\xeCJKsetup{PunctStyle=banjiao}%
+    << p.authors_zh|authors(profile.name) >>．<< p.title_zh|tex >>．《<< p.venue_zh|tex >>》，<< p.details_zh|tex >> << link(p) >>}%
+  <% else %>
   {\enfont << p.authors|authors >> << p.title|tex >>.
-    \textit{<< p.venue|tex >>}, << p.details|tex >> << link(p) >>}%
+    \textit{<< p.venue|tex >>}, << p.details|tex >> <% if p.impact_factor is defined %>\mbox{\textbf{[<< p.impact_factor|tex >>]}} <% endif %><< link(p) >>}%
+  <% endif %>
   <% if p.award is defined %>（\textbf{<< p.award|tex >>}）<% endif %>%
 }
 <% endfor %>

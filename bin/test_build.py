@@ -54,6 +54,72 @@ class BuildTest(unittest.TestCase):
         self.assertFalse((self.root / "web/cv").exists())
         self.assertFalse((self.root / "web/Resume.pdf").exists())
 
+    def test_chinese_citation_in_lists_and_search(self):
+        path = self.data / "publications.yml"
+        path.write_text("""- key: bilingual
+  group: journal
+  title: Sample paper
+  authors: "{name_en}, Alex Example"
+  venue: Sample journal
+  title_zh: 中文论文示例
+  authors_zh: "{name}，某作者"
+  venue_zh: 示例学报
+  year: 2099
+  volume: 3
+  number: 2
+  pages: 11--18
+""" + path.read_text())
+        data = academic.load(self.data)
+        article = data["groups"]["journal"][0]
+        profile = data["profile"]
+        sitegen.render(data, self.root / "web")
+        resume.render(data, self.root / "tex")
+        tex = (self.root / "tex/main.tex").read_text()
+        self.assertIn(r"\underline{\textbf{" + profile["name"] + "}}，某作者．中文论文示例", tex)
+        self.assertIn(f"《示例学报》，{article['year']}，3(2): 11–18．", tex)
+        for file, title in (("index.html", article["title_zh"]), ("en/index.html", article["title"])):
+            html = (self.root / "web" / file).read_text()
+            row = html.split('<li id="J1" data-keywords="')[1].split("</li>")[0]
+            keywords, body = row.split('">', 1)
+            self.assertIn(title, unescape(body))
+            self.assertIn(article["title_zh"], unescape(keywords))
+            self.assertIn(article["title"], unescape(keywords))
+
+    def test_journal_impact_factor_in_both_lists_and_languages(self):
+        data = academic.load(self.data)
+        papers = data["groups"]["journal"]
+        sitegen.render(data, self.root / "web")
+        resume.render(data, self.root / "tex")
+        tex = (self.root / "tex/main.tex").read_text()
+        for venue, metric in data["profile"]["journal_impact_factors"].items():
+            quartile = f", {metric['quartile']}" if metric.get("quartile") else ""
+            label = f"[IF {metric['value']} ({metric['year']}){quartile}]"
+            articles = [p for p in papers if p["venue"] == venue]
+            featured = sum("feature" in p for p in articles)
+            self.assertEqual(tex.count(label), len(articles) + featured)
+            for paper in articles:
+                self.assertNotIn(label, sitegen.bibtex(paper))
+            for file in ("index.html", "en/index.html"):
+                html = (self.root / "web" / file).read_text()
+                selected, rest = html.split('<section id="papers">')
+                self.assertEqual(selected.count(label), featured)
+                self.assertEqual(rest.count(label), len(articles))
+
+    def test_cv_header_uses_profile_and_includes_artwork(self):
+        data = academic.load(self.data)
+        data["profile"]["homepage"] = "https://cv.example.org"
+        dest = self.root / "tex"
+        resume.render(data, dest)
+        tex = (dest / "main.tex").read_text()
+        self.assertIn(r"\cvHomepageURL}{https://cv.example.org}", tex)
+        self.assertNotIn("semanticscholar.org/author/", tex)
+        self.assertNotIn("Semantic Scholar", (dest / "cvstyle.sty").read_text())
+        self.assertIn("https://orcid.org/" + str(data["profile"]["orcid_id"]), tex)
+        for filename in ("header-art.pdf", "SiteSansSC-Bold.otf"):
+            self.assertEqual((dest / filename).read_bytes(),
+                             (academic.ROOT / "resume" / filename).read_bytes())
+        self.assertTrue((dest / "Source-Han-Sans-OFL.txt").is_file())
+
     def test_reject_duplicate_keys(self):
         path = self.data / "publications.yml"
         path.write_text(path.read_text() + "\n" + path.read_text())

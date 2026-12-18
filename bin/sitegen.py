@@ -41,8 +41,11 @@ def highlight_bibtex(p):
 
 def keywords(p):
     f = p.get("feature", {})
-    return " ".join([f.get("alias", ""), f.get("event", ""), p.get("news_label", ""),
-                     p.get("topic_zh", ""), p.get("topic_en", "")])
+    terms = [f.get("alias", ""), f.get("event", ""), p.get("news_label", ""),
+             p.get("topic_zh", ""), p.get("topic_en", "")]
+    if "title_zh" in p:
+        terms.extend(p[key] for key in ("title", "authors", "venue", "title_zh", "authors_zh", "venue_zh"))
+    return " ".join(terms)
 
 
 def render(data, dest):
@@ -77,7 +80,7 @@ def render(data, dest):
 
     env = Environment(loader=FileSystemLoader(ROOT / "website"), autoescape=True,
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(inline=inline, authors=lambda text: authors(text, profile["name_en"]),
+    env.filters.update(inline=inline, authors=lambda text, name=profile["name_en"]: authors(text, name),
                        bibtex=highlight_bibtex, keywords=keywords)
     template = env.get_template("index.html")
     for zh, folder in [(True, dest), (False, dest / "en")]:

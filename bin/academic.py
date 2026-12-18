@@ -21,6 +21,7 @@ NEWS_VENUES = {
     "Proc. VLDB Endow.": "PVLDB",
     "ACM CIKM": "CIKM",
     "IEEE ICASSP": "ICASSP",
+    "Journal of Command and Control": "JCC",
 }
 
 
@@ -67,12 +68,15 @@ def expand(value, variables):
     return value
 
 
-def citation_details(p):
+def citation_details(p, zh=False):
     year = str(p["year"])
     pages = str(p.get("pages", "")).replace("--", "–")
     if p.get("volume"):
         number = f"({p['number']})" if p.get("number") else ""
-        return f"{p['volume']}{number}" + (f": {pages}" if pages else "") + f", {year}."
+        issue = f"{p['volume']}{number}" + (f": {pages}" if pages else "")
+        return f"{year}，{issue}．" if zh else f"{issue}, {year}."
+    if zh:
+        return year + (f"：{pages}" if pages else "") + "．"
     if pages:
         return year + (", pp. " if p["group"] == "conference" else ", ") + pages + "."
     return year + "."
@@ -87,6 +91,15 @@ def normalize_paper(p, profile):
         raise ValueError(f"{p['key']} 的 year 需为四位年份")
     p["authors"] = p["authors"].strip().rstrip(".") + "."
     p["details"] = citation_details(p)
+    if "title_zh" in p:
+        required(p, "title_zh authors_zh venue_zh", p["key"] + " 中文引文")
+        p["details_zh"] = citation_details(p, zh=True)
+    if p["group"] == "journal" and p["venue"] in profile.get("journal_impact_factors", {}):
+        metric = profile["journal_impact_factors"][p["venue"]]
+        required(metric, "year value", p["venue"] + " 影响因子")
+        p["impact_factor"] = f"IF {metric['value']} ({metric['year']})"
+        if metric.get("quartile"):
+            p["impact_factor"] += f", {metric['quartile']}"
     link = p.get("link", "")
     if link:
         host = urlsplit(web_url(link)).hostname

@@ -41,7 +41,7 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 
 - **改邮箱**时只改 `email`。主页、简历抬头和欢迎语中的 `{email}` 会一起更新。
 - **换头像**可以直接替换 `assets/img/portrait.png`，建议保持 5∶6 的宽高比。也可以把新的 PNG 或 JPEG 放入 `assets/img/`，再更新 `photo` 的仓库相对路径。
-- **更新统计数字**时在 `profile.yml` 修改 `citations`、`basicts_stars`、`total_stars`。`{basicts_stars_en}` 会显示带千分位的数字。单篇论文的引用量写在该论文的 `paper_citations` 中，用 `{paper_citations}` 引用。引用量、Stars 和简介中的概括性数字由本人核实后更新。
+- **更新统计数字**时在 `profile.yml` 修改 `citations`、`basicts_stars`、`total_stars`。`{basicts_stars_en}` 会显示带千分位的数字。单篇论文的引用量写在该论文的 `paper_citations` 中，在 `feature.award` 和 `feature.award_en` 中用 `{paper_citations}` 引用，概述中不重复。引用量、Stars 和简介中的概括性数字由本人核实后更新。
 
 简介、项目正文与代表作概述支持 `**粗体**`、`*斜体*` 和 `[文字](https://example.org)`。直接输入普通文本即可，渲染器会处理 HTML 与 LaTeX 特殊字符。YAML 使用空格缩进，包含冒号、井号或星号的文本建议加引号。
 
@@ -67,6 +67,7 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 3. **近期动态**默认收录新增的会议和期刊论文。网页按年份倒序排列，同年按文件顺序，同年同刊会合并。滚动列表可查看往年记录。用 `topic_zh` 和 `topic_en` 写简短的中英文研究主题。链接文字依次取 `news_label`、`feature.alias` 或标题中英文冒号前的部分。
 4. 新录用时可填 `accepted`，只写刊会简称，年份取自 `year`。正式发表后移除该字段，动态仍保留，代表作在网页和 PDF 中的 `Just Accepted` 标记会随之撤下。常用刊会的简称在 [bin/academic.py](bin/academic.py) 的 `NEWS_VENUES` 中统一维护，其他刊会默认显示 `venue`。
 5. 若某篇论文只需从中英文近期动态中隐藏，在该条记录里与 `year` 同级写 `show_in_news: false`。后续构建会保留此设置，完整论文列表和 PDF 简历不受影响。
+6. 中文论文可在同一条记录中补充 `title_zh`、`authors_zh`、`venue_zh`，参见 `shao2025decision`。中文主页和简历的论文列表用中文引文，英文主页使用英文题录。中英文页面都可以按两种语言检索。
 
 ### 将论文列为代表作
 
@@ -74,7 +75,7 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 
 ```yaml
   feature:
-    order: 9
+    order: 13
     role: "通讯作者"
     summary: "用一两句话说明**方法和主要贡献**。"
     summary_en: "Describe the **method and contribution**."
@@ -82,7 +83,9 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
   code: "https://example.org/code"
 ```
 
-- 代表作在网站和简历中共用 `order`、`role` 和 `summary`。`feature.event` 可指定刊会简称，`feature.ccf` 可标注分区。若不再展示为代表作，移除整个 `feature` 块即可。
+- 代表作在网站和简历中共用 `order`、`role` 和 `summary`。按想要的展示顺序调整 `order` 即可，完整论文列表的编号保持不变。
+- `feature.event` 可指定刊会简称，`feature.ccf` 可标注分区。若不再展示为代表作，移除整个 `feature` 块即可。
+- 期刊影响因子在 [data/profile.yml](data/profile.yml) 的 `journal_impact_factors` 中按 `venue` 全名维护。更新影响因子所属年度 `year` 和数值 `value` 时，可同时填入当年 JCR 分区 `quartile`（如 `Q1`）。代表作和完整列表共用同一个标注，BibTeX 保持原样。
 - `abstract` 是在网页上展开的完整摘要。`pdf` 可写外部网址，或把文件放入 [assets/pdf/](assets/pdf/) 并只写文件名。arXiv 和 OpenReview 链接可自动推导 PDF 地址。`code` 和 `google_scholar_id` 用于生成相应按钮。
 - 网页的引用按钮自动生成 BibTeX。若展示作者使用了 `et al.`，可在 `bib.author` 中用 `and` 分隔完整作者。`bib.journal` 或 `bib.booktitle` 可补充正式刊会全称。
 - 所有记录中指定的本地 PDF 都会检查是否存在。当前构建只将代表作引用的本地论文 PDF 复制到网站，切换代表作时会自动调整。
@@ -116,7 +119,7 @@ assets/                   两个渲染器使用的图片、字体、论文及网
 2. 再看 [bin/academic.py](bin/academic.py) 的 `load()` 和 `normalize_paper()`。这里决定数据如何分组、缺省字段如何补全，以及动态、代表作和论文列表如何共享记录。修改两边都需要遵循的规则，从这里入手。
 3. **网站**从 [website/index.html](website/index.html) 读起，论文部分在 [website/papers.html](website/papers.html)。页面样式在 [website/home.css](website/home.css)，图标在 [website/icons.css](website/icons.css)。[bin/sitegen.py](bin/sitegen.py) 使用 Jinja 渲染两种语言，生成 BibTeX、站点地图和爬虫规则，并把 [website/static/](website/static/) 的 Google 验证文件放到站点根目录。
 4. **简历**从 [resume/main.tex](resume/main.tex) 查看栏目顺序，从 [resume/cvstyle.sty](resume/cvstyle.sty) 调整字体、颜色、页边距和行距。`main.tex` 含有 Jinja 占位符，`<< … >>` 输出值，`<% … %>` 控制循环和条件。[bin/resume.py](bin/resume.py) 先生成真正的 TeX，再调用编译器。需要手动编辑独立工程时，先运行 `./bin/build tex`。
-5. **网页交互**集中在 [assets/js/](assets/js/)。`lorenz.js` 绘制粒子动画，`progress-bar.js` 管理锚点和阅读进度，`bibsearch.js` 负责检索，`publications.js` 管理摘要和引用，`theme.js` 切换主题，`visitors.js` 处理访客地图回退。
+5. **网页交互**集中在 [assets/js/](assets/js/)。`lorenz.js` 绘制粒子动画，`reveal.js` 在栏目和论文首次进入视野时逐项显示内容，`progress-bar.js` 管理锚点和阅读进度，`bibsearch.js` 负责检索，`publications.js` 管理摘要和引用，`theme.js` 切换主题，`visitors.js` 处理访客地图回退。
 
 要核对动态的分组和显示文字，可从论文的 `venue`、`year` 和 `news_label` 开始，沿 `normalize_paper()` → `load()` 中的 `events` → `website/index.html` 中的 `id="news"` 依次查看。
 
@@ -136,6 +139,21 @@ python3 -m venv .venv
 - [requirements.txt](requirements.txt) 是日常构建的 Python 依赖清单。`bin/build` 依次查找 `.venv/bin/`、`.local/bin/` 和系统路径。
 - `.local/` 存放本机工具、TeX 缓存和构建临时文件。`.local/`、`.venv/`、`dist/` 都被 Git 忽略。保留本机的 `.local/` 可以继续离线编译。
 - [bin/test_build.py](bin/test_build.py) 使用临时数据测试两种输出、重复标识、变量解析和字符转义，不修改正式资料。
+
+<details>
+<summary>可选维护 · 更新简历标题字体、渐变线和页首图标</summary>
+
+页首的 Homepage 等链接来自 `data/profile.yml`。简历的栏目标题使用网站思源黑体粗体的子集 [SiteSansSC-Bold.otf](resume/SiteSansSC-Bold.otf)，新增用字缺失时自动回退到 Fandol 黑体。[header-art.pdf](resume/header-art.pdf) 的第 1 页是标题渐变线，第 2 至 9 页是网站使用的 Tabler、Academicons 和 Font Awesome 图标。导出 LaTeX 工程时会一并打包字体、许可和矢量图。
+
+日常编译无需重新制作这些文件。更改栏目名称后想补齐思源黑体字形，或更换图标和渐变线时，可在已安装项目依赖的环境中运行以下命令。
+
+```bash
+.venv/bin/python -m pip install fonttools brotli reportlab
+.venv/bin/python bin/build_cv_art.py
+./bin/build resume
+```
+
+</details>
 
 <details>
 <summary>可选维护 · 重新生成网页字体</summary>

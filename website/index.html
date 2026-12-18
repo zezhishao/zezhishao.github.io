@@ -103,7 +103,7 @@
       <li><span lang="en">{{ name }}</span><div>
         {%- for p in papers -%}
           {% if not loop.first %}{{ tr('和 ',' and ') if loop.last else tr('、',', ') }}{% endif -%}
-          <a href="{{ p.get('link','#papers') }}" title="{{ p.title }}" lang="en">{{ p.news_label }}</a>
+          <a href="{{ p.get('link','#papers') }}" title="{{ p.get('title_zh', p.title) if zh else p.title }}" lang="en">{{ p.news_label }}</a>
           {%- set topic = p.get(tr('topic_zh','topic_en')) -%}
           {%- if topic %}{{ tr('（',' (') }}{{ topic }}{{ tr('）',')') }}{% endif -%}
         {%- endfor -%}
@@ -141,7 +141,7 @@
   </div>
 </footer>
 <script type="module" src="{{ asset('js/bibsearch.js') }}"></script>
-{% for js in ['lorenz','visitors','publications','progress-bar','vanilla-back-to-top.min'] %}
+{% for js in ['reveal','lorenz','visitors','publications','progress-bar','vanilla-back-to-top.min'] %}
 <script src="{{ asset('js/' ~ js ~ '.js') }}"></script>
 {% endfor %}
 <script>addBackToTop();</script>

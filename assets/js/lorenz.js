@@ -1,7 +1,7 @@
 // Follow the same Lorenz orbit, projection and viewBox as the static engraving.
 (() => {
   const toggle = document.querySelector(".attractor");
-  if (!toggle) return;
+  if (!toggle || !("IntersectionObserver" in window)) return;
   const canvas = toggle.querySelector("canvas");
   const context = canvas.getContext("2d");
   if (!context) return;

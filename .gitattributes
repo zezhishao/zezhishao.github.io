@@ -1,2 +1,5 @@
 # Keep the shell entry point runnable on Unix.
 bin/build text eol=lf
+
+# PDF cross-reference offsets must survive checkout byte for byte.
+*.pdf binary

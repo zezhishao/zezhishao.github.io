@@ -15,14 +15,17 @@ def render(data, dest):
                       lstrip_blocks=True, keep_trailing_newline=True)
     profile = data["profile"]
     env.filters.update(tex=tex, inline=lambda s: inline(s, pdf=True),
-                       authors=lambda s: authors(s, profile["name_en"], pdf=True))
+                       authors=lambda s, name=profile["name_en"]: authors(s, name, pdf=True))
     source = asset(profile["photo"])
     if source.suffix.lower() not in (".jpg", ".jpeg", ".png"):
         raise ValueError("头像请使用 PNG 或 JPEG")
     dest.mkdir(parents=True, exist_ok=True)
     photo = "portrait" + source.suffix.lower()
     shutil.copyfile(source, dest / photo)
-    shutil.copyfile(ROOT / "resume/cvstyle.sty", dest / "cvstyle.sty")
+    for filename in ("cvstyle.sty", "header-art.pdf", "SiteSansSC-Bold.otf"):
+        shutil.copyfile(ROOT / "resume" / filename, dest / filename)
+    license_file = ROOT / "assets/fonts/zh/licenses/Source-Han-Sans-OFL.txt"
+    shutil.copyfile(license_file, dest / license_file.name)
     text = env.get_template("main.tex").render(**data, photo=photo)
     (dest / "main.tex").write_text(text, encoding="utf-8")
 

@@ -10,8 +10,8 @@
   topic_zh: "时间序列特性分析与预测模型推荐"
   topic_en: "Model recommendation for time series forecasting"
   feature:
-    order: 8
-    ccf: "[CCF-A, Q1]"
+    order: 7
+    ccf: "[CCF-A]"
     role: "通讯作者"
     authors: "Fei Wang, Yujie Li, Zezhi Shao*, et al."
     summary: "针对深度时间序列预测缺乏数据特性与建模策略关联分析、选型试错成本高的难题，提出框架 ARIES，基于高斯过程可控合成数据评测 50 余种主流模型，揭示七类时序属性与策略映射规律，实现首个免参数可解释模型推荐系统。"
@@ -27,9 +27,10 @@
   authors: "Yongjun Xu, Zezhi Shao†, Xin Liu, Yuquan Li, Zhulin An, et al."
   venue: "The Innovation"
   year: 2026
+  volume: "7"
+  number: "11"
   pages: "101530"
   link: "https://doi.org/10.1016/j.xinn.2026.101530"
-  accepted: "The Innovation"
   news_label: "AI for Science"
   topic_zh: "人工智能驱动科学研究的进展、挑战与展望"
   topic_en: "Review of progress, challenges, and perspectives"
@@ -52,17 +53,17 @@
   topic_en: "Benchmarking and heterogeneity in multivariate forecasting"
   award: "ESI 热点与高被引"
   award_en: "ESI Hot Paper and Highly Cited Paper"
-  paper_citations: 440
+  paper_citations: 450
   feature:
-    order: 4
-    ccf: "[CCF-A, Q1]"
+    order: 3
+    ccf: "[CCF-A]"
     event: "TKDE"
     alias: "BasicTS+"
     role: "第一作者"
-    award: "ESI 热点与高被引论文，首都前沿学术成果"
-    award_en: "ESI Hot Paper and Highly Cited Paper, Beijing Frontier Academic Achievement"
-    summary: "针对多元时间序列预测领域评测协议不统一、结论矛盾的痛点，提出公平可扩展的统一评测基准 BasicTS+，系统揭示时空数据异质性与模型适配规律并评测 30 余种主流方法。开源框架获 **{basicts_stars_en}+ GitHub Stars**，论文引用 **{paper_citations}+ 次**。"
-    summary_en: "BasicTS+ compares over 30 forecasting methods under one evaluation protocol. The results show how differences between datasets affect model choice. The framework has earned **{basicts_stars_en}+ GitHub stars** and the paper **{paper_citations}+ citations**."
+    award: "ESI 热点与高被引论文，首都前沿学术成果，引用{paper_citations}+"
+    award_en: "ESI Hot Paper and Highly Cited Paper, Beijing Frontier Academic Achievement, {paper_citations}+ citations"
+    summary: "针对多元时间序列预测领域评测协议不统一、结论矛盾的痛点，提出公平可扩展的统一评测基准 BasicTS+，系统揭示时空数据异质性与模型适配规律并评测 30 余种主流方法。开源框架获 **{basicts_stars_en}+ GitHub Stars**。"
+    summary_en: "BasicTS+ compares over 30 forecasting methods under one evaluation protocol. The results show how differences between datasets affect model choice. The framework has earned **{basicts_stars_en}+ GitHub stars**."
   code: "{basicts_url}"
   pdf: "2024_TKDE_BasicTS.pdf"
   google_scholar_id: "Kr09a2QcR50C"
@@ -83,6 +84,11 @@
   news_label: "Spatio-Temporal Large Models"
   topic_zh: "时空大模型与跨学科研究"
   topic_en: "Connecting AI with scientific disciplines"
+  feature:
+    order: 10
+    role: "第一作者"
+    summary: "从地球科学、生物学和公共卫生等领域共同的时空建模需求出发，提出以**时空大模型**连接不同学科的研究思路，讨论如何学习可跨领域迁移的时空表示，以及如何将领域知识融入模型。"
+    summary_en: "Drawing on common modeling problems in geoscience, biology, and public health, this commentary explores how **spatial-temporal large models** can transfer representations across disciplines and incorporate domain knowledge."
   pdf: "2025_Innovaton_STFM.pdf"
   google_scholar_id: "Q5bjhRmoBfUC"
   bib:
@@ -95,17 +101,24 @@
   authors: "Zezhi Shao, Fei Wang, Tao Sun, Chengqing Yu, Yuchen Fang, Guangyin Jin, Zhulin An, Yang Liu, Xiaobo Qu, Yongjun Xu."
   venue: "Communications in Transportation Research (COMMTR)"
   year: 2025
+  volume: "5"
+  pages: "100218"
   link: "https://doi.org/10.1016/j.commtr.2025.100218"
   topic_zh: "长期交通预测"
   topic_en: "Long-term traffic forecasting"
+  feature:
+    order: 12
+    event: "CommTR"
+    venue: "Communications in Transportation Research"
+    role: "第一作者"
+    summary: "面向未来一天的交通预测，提出分层 U-Net 模型 **HUTFormer**。编码器通过窗口自注意力和分段合并提取多尺度交通模式，解码器通过跨尺度注意力融合这些模式，在四个交通数据集上均提升了长期预测精度。"
+    summary_en: "**HUTFormer** forecasts traffic a day ahead. Its hierarchical U-Net encoder uses windowed self-attention and segment merging to capture traffic patterns at different time scales. The decoder combines them through cross-scale attention, improving long-term forecasts on four traffic datasets."
   pdf: "2025_CommTR_HUTFormer.pdf"
   google_scholar_id: "rq4rw-O2q6QC"
   abstract: "Traffic forecasting, which aims to predict traffic conditions based on historical observations, has been an enduring research topic and is widely recognized as an essential component of intelligent transportation. Recent proposals on Spatial-Temporal Graph Neural Networks (STGNNs) have made significant progress by combining sequential models with graph convolution networks. However, due to high complexity issues, STGNNs only focus on short-term traffic forecasting (e.g., 1-h ahead), while ignoring more practical long-term forecasting. In this paper, we make the first attempt to explore long-term traffic forecasting (e.g., 1-day ahead). To this end, we first reveal its unique challenges in exploiting multi-scale representations. Then, we propose a novel Hierarchical U-net TransFormer (HUTFormer) to address the issues of long-term traffic forecasting. HUTFormer consists of a hierarchical encoder and decoder to jointly generate and utilize multi-scale representations of traffic data. Specifically, for the encoder, we propose window self-attention and segment merging to extract multi-scale representations from long-term traffic data. For the decoder, we design a cross-scale attention mechanism to effectively incorporate multi-scale representations. In addition, HUTFormer employs an efficient input embedding strategy to address the complexity issues. Extensive experiments on four traffic datasets show that the proposed HUTFormer significantly outperforms state-of-the-art traffic forecasting and long time series forecasting baselines."
   bib:
     journal: "Communications in Transportation Research"
     issn: "2772-4247"
-    volume: "5"
-    pages: "100218"
     url: "https://www.sciencedirect.com/science/article/pii/S2772424725000587"
 
 - key: "11002729"
@@ -188,6 +201,23 @@
     month: "jun"
     url: "https://www.sciencedirect.com/science/article/pii/S2666675825001511"
 
+- key: "shao2025decision"
+  group: "journal"
+  title: "Large time series forecasting model in intelligent decision-making: a survey"
+  authors: "Zezhi Shao, Chengqing Yu, Yujie Li, Fei Wang, Yongjun Xu."
+  venue: "Journal of Command and Control"
+  title_zh: "决策智能中的时间序列预测大模型"
+  authors_zh: "邵泽志，余澄庆，李雨杰，王飞，徐勇军"
+  venue_zh: "指挥与控制学报"
+  year: 2025
+  volume: "11"
+  number: "2"
+  pages: "146–157"
+  link: "https://doi.org/10.20278/j.jc2.2096-0204.2024.0146"
+  news_label: "Time Series Forecasting Survey"
+  topic_zh: "决策智能中的时间序列预测大模型"
+  topic_en: "Large forecasting models for intelligent decision-making"
+
 - key: "DBLP:journals/tkde/JinLFSHZZ24"
   group: "journal"
   title: "Spatio-Temporal Graph Neural Networks for Predictive Learning in Urban Computing: A Survey"
@@ -246,8 +276,16 @@
   news_label: "MV-HetGNN"
   topic_zh: "异质图神经网络的多视图表示学习"
   topic_en: "Multi-view representation learning on heterogeneous graphs"
+  feature:
+    order: 6
+    ccf: "[CCF-A]"
+    event: "TKDE"
+    role: "第一作者"
+    summary: "提出多视图异质图神经网络 **MV-HetGNN**，在不同语义视图下分别编码节点的局部结构，再自适应融合各视图的表示。在三个真实异质图数据集上，该方法提升了节点分类、节点聚类和链接预测的效果。"
+    summary_en: "**MV-HetGNN** encodes each node’s neighborhood under multiple semantic views and adaptively combines the resulting representations. It improves node classification, clustering, and link prediction on three real-world heterogeneous graphs."
   pdf: "2022_TKDE_MVHetGNN.pdf"
   google_scholar_id: "VaBbNeojGYwC"
+  abstract: "In recent years, graph neural networks (GNNs)-based methods have been widely adopted for heterogeneous graph (HG) embedding, due to their power in effectively encoding rich information from a HG into the low-dimensional node embeddings. However, previous works usually easily fail to fully leverage the inherent heterogeneity and rich semantics contained in the complex local structures of HGs. On the one hand, most of the existing methods either inadequately model the local structure under specific semantics, or neglect the heterogeneity when aggregating information from the local structure. On the other hand, representations from multiple semantics are not comprehensively integrated to obtain node embeddings with versatility. To address the problem, we propose a Heterogeneous Graph Neural Network for HG embedding within a Multi-View representation learning framework (named MV-HetGNN), which consists of a view-specific ego graph encoder and auto multi-view fusion layer. MV-HetGNN thoroughly learns complex heterogeneity and semantics in the local structure to generate comprehensive and versatile node representations for HGs. Extensive experiments on three real-world HG datasets demonstrate the significant superiority of our proposed MV-HetGNN compared to the state-of-the-art baselines in various downstream tasks, e.g., node classification, node clustering, and link prediction."
   bib:
     journal: "IEEE Transactions on Knowledge and Data Engineering"
     month: "nov"
@@ -293,7 +331,7 @@
   topic_zh: "零样本时序状态检测"
   topic_en: "Zero-shot time series state detection"
   feature:
-    order: 7
+    order: 5
     ccf: "[CCF-A]"
     role: "第一作者"
     venue: "Proc. International Conference on Learning Representations (ICLR)"
@@ -328,6 +366,16 @@
   news_label: "ReForm"
   topic_zh: "融合天气与日历信息的区域电力负荷预测，ADS Track"
   topic_en: "Regional load forecasting with weather and calendar data, ADS Track"
+  feature:
+    order: 9
+    ccf: "[CCF-A]"
+    venue: "Proc. ACM SIGKDD (ADS Track)"
+    role: "通讯作者"
+    summary: "针对工作日与节假日切换时区域用电负荷预测误差增大的问题，提出 **ReForm**，融合格点气象数据与历史负荷，按日历类型选择专家模型校正偏差。该方法已部署于日前负荷预测平台。"
+    summary_en: "**ReForm** addresses spikes in regional load forecasting errors around holidays. It combines gridded weather data with historical demand and uses calendar information to select experts that correct forecast bias. The model is deployed on a day-ahead load forecasting platform."
+  abstract: "Day-ahead regional electricity load forecasting is critical to reliable and cost-effective power system operation, yet practical forecasting systems must remain accurate across heterogeneous weather conditions and irregular calendar regimes. Existing approaches often flatten spatial weather fields into station-level or pooled covariates and encode calendar effects as generic timestamp features, obscuring two forms of structured exogenous context that are directly relevant to regional demand. We identify regime-dependent forecast degradation (RDFD), a systematic increase in forecasting error under non-regular regimes, especially calendar transitions. To address this issue, we propose ReForm, a two-stage regime-aware forecasting framework. Its WeatherForm backbone uses cross-attention to fuse historical load with gridded meteorological fields, while a calendar-routed residual module uses observable regime context to combine specialized experts that correct regime-specific bias. We also construct SMART-Regime, a reproducible multimodal benchmark built from realistic synthetic load profiles and ERA5-Land weather across six U.S. regions, with spatial metadata and seven-class calendar-regime annotations. Experiments show that ReForm achieves the lowest overall MAPE in every region, reducing cross-region average MAPE by 20.01% over the strongest baseline and reducing non-regular-regime MAPE by 4.01%–17.46% across regions. In a deployed day-ahead forecasting platform, ReForm further reduces All-Day MAPE by 1.11% and 17.37% in two production regions, respectively. Our dataset and code are publicly released at https://github.com/Flower233pks/ReForm."
+  bib:
+    booktitle: "Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (ADS Track)"
 
 - key: "li2027quals"
   group: "conference"
@@ -340,7 +388,7 @@
   topic_zh: "通用时序预测中的预训练语料均衡"
   topic_en: "Balanced pretraining data for universal forecasting"
   feature:
-    order: 6
+    order: 8
     ccf: "[CCF-A]"
     role: "通讯作者"
     summary: "针对通用时序基础模型预训练中多源模式分布失衡与长尾模式淹没问题，提出基于多尺度模式量化与可学习性同步的语料均衡框架 QUALS，在固定计算预算下显著提升零样本通用预测性能与训练效率。"
@@ -451,7 +499,7 @@
   topic_zh: "通用时序预测的均衡采样语料库"
   topic_en: "Balanced sampling for universal forecasting"
   feature:
-    order: 5
+    order: 4
     ccf: "[CCF-A]"
     event: "SIGKDD"
     role: "第一作者"
@@ -573,6 +621,7 @@
   news_label: "Time Series Heterogeneity"
   topic_zh: "多元时序异质性分析与自适应建模教程"
   topic_en: "Tutorial on heterogeneity and adaptive modeling in multivariate time series"
+  code: "{basicts_url}"
   pdf: "2025_SSTD_Heterogeneity_in_MTS.pdf"
   google_scholar_id: "gDB6RRZydyMC"
   abstract: "Multivariate time series (MTS) data are ubiquitous in complex dynamic systems such as meteorology, transportation, and energy. However, data heterogeneity caused by cross-domain variations has become a central bottleneck restricting model generalization and consistency in comparative studies. This paper systematically reviews recent MTS forecasting research, revealing that inconsistencies in experimental conclusions primarily arise from neglecting substantial differences in data distributions and characteristics. To address this issue, we introduce BasicTS, an fair and scalable benchmark designed to fairly quantify the impact of heterogeneity on model performance. Subsequently, to tackle generalization challenges posed by heterogeneity, this tutorial proposes two adaptive solutions: (i) developing BLAST, a balanced and diversity-enhanced pre-training corpus that explicitly models heterogeneity, significantly improving zero-shot general forecasting; and (ii) introducing ARIES, a relational assessment and model recommendation framework that leverages a statistical pattern-to-model matching mechanism to automatically select optimal forecasting models for specific real-world sequences. Through comprehensive experiments and case studies, we demonstrate that precisely characterizing and leveraging data heterogeneity, beyond mere model design, is crucial for improving the robustness of MTS forecasting. This research provides methodological guidance and practical insights for academia and industry to fully exploit the value of time series data and make data-driven decisions."
@@ -683,16 +732,17 @@
   topic_en: "Decoupled spatiotemporal graph learning for traffic forecasting"
   award: "ESI 高被引、VLDB 2022 引用第 3"
   award_en: "ESI Highly Cited Paper, 3rd most cited at VLDB 2022"
-  paper_citations: 640
+  paper_citations: 700
   feature:
     order: 2
     ccf: "[CCF-A]"
     event: "PVLDB"
     alias: "D2STGNN"
     role: "第一作者"
-    award: "ESI 高被引论文、VLDB 2022 引用第 3"
-    summary: "揭示交通时空信号中扩散成分与固有成分的耦合干扰，提出数据驱动的解耦时空框架与动态图学习网络 D2STGNN，成为时空图预测领域代表性基准方法，论文**引用 {paper_citations}+ 次**。"
-    summary_en: "D2STGNN separates traffic signals that diffuse through a network from signals intrinsic to individual locations. The model learns a dynamic graph and has become a benchmark for traffic forecasting. The paper has received **{paper_citations}+ citations**."
+    award: "ESI 高被引论文，引用{paper_citations}+（VLDB'22 第 3）"
+    award_en: "ESI Highly Cited Paper, {paper_citations}+ citations (3rd most cited at VLDB'22)"
+    summary: "揭示交通时空信号中扩散成分与固有成分的耦合干扰，提出数据驱动的解耦时空框架与动态图学习网络 D2STGNN，成为时空图预测领域代表性基准方法。"
+    summary_en: "D2STGNN separates traffic signals that diffuse through a network from signals intrinsic to individual locations. The model learns a dynamic graph and has become a benchmark for traffic forecasting."
   code: "https://github.com/GestaltCogTeam/D2STGNN"
   pdf: "2022_VLDB_D2STGNN.pdf"
   google_scholar_id: "-Iwc2SO-hmoC"
@@ -715,7 +765,7 @@
   topic_en: "Pretraining for spatiotemporal graph neural networks"
   award: "PaperDigest SIGKDD 2022 最具影响力论文，KDD 2022 引用第 3"
   award_en: "PaperDigest Most Influential Paper at SIGKDD 2022, 3rd most cited at KDD 2022"
-  paper_citations: 550
+  paper_citations: 580
   feature:
     order: 1
     ccf: "[CCF-A]"
@@ -723,10 +773,10 @@
     alias: "STEP"
     role: "第一作者"
     venue: "Proc. 28th ACM SIGKDD"
-    award: "PaperDigest 最具影响力论文，KDD 2022 引用第 3"
-    award_en: "PaperDigest Most Influential Paper, 3rd most cited at KDD 2022"
-    summary: "针对时空图神经网络缺乏长程上下文与可靠依赖图的瓶颈，提出预训练增强框架 STEP，以高掩码自编码模型 TSFormer 提取数周长程段级表征并指导稀疏图结构学习，显著提升各类下游时空图模型精度，论文**引用 {paper_citations}+ 次**。"
-    summary_en: "STEP uses a masked autoencoder, TSFormer, to learn several weeks of temporal context and guide sparse graph construction. Both help spatial-temporal graph networks make more accurate forecasts. The paper has received **{paper_citations}+ citations**."
+    award: "PaperDigest 最具影响力论文，引用{paper_citations}+（KDD'22 第 3）"
+    award_en: "PaperDigest Most Influential Paper, {paper_citations}+ citations (3rd most cited at KDD'22)"
+    summary: "针对时空图神经网络缺乏长程上下文与可靠依赖图的瓶颈，提出预训练增强框架 STEP，以高掩码自编码模型 TSFormer 提取数周长程段级表征并指导稀疏图结构学习，显著提升各类下游时空图模型精度。"
+    summary_en: "STEP uses a masked autoencoder, TSFormer, to learn several weeks of temporal context and guide sparse graph construction. Both help spatial-temporal graph networks make more accurate forecasts."
   code: "https://github.com/GestaltCogTeam/STEP"
   pdf: "2022_SIGKDD_STEP.pdf"
   google_scholar_id: "QBXC_7Xd1GUC"
@@ -752,18 +802,18 @@
   topic_en: "Spatiotemporal identity for multivariate forecasting"
   award: "PaperDigest CIKM 2022 最具影响力论文，CIKM 2022 引用第 1"
   award_en: "PaperDigest Most Influential Paper at CIKM 2022, most cited at CIKM 2022"
-  paper_citations: 720
+  paper_citations: 710
   feature:
-    order: 3
+    order: 11
     ccf: "[CCF-B]"
     event: "CIKM"
     alias: "STID"
     role: "第一作者"
     venue: "Proc. 31st ACM CIKM"
-    award: "PaperDigest 最具影响力论文，CIKM 2022 引用第 1"
-    award_en: "PaperDigest Most Influential Paper, most cited at CIKM 2022"
-    summary: "指出现有复杂时空图网络性能提升受限于样本在时空维度的不可区分性，提出仅基于简洁 MLP 与时空身份编码的高效基线模型 STID，以极低计算开销达到领先预测精度，论文**引用 {paper_citations}+ 次**。"
-    summary_en: "STID shows how a simple MLP can distinguish samples across locations and times using spatial and temporal identity embeddings. It achieves leading accuracy at low computational cost. The paper has received **{paper_citations}+ citations**."
+    award: "PaperDigest 最具影响力论文，引用{paper_citations}+（CIKM'22 第 1）"
+    award_en: "PaperDigest Most Influential Paper, {paper_citations}+ citations (most cited at CIKM'22)"
+    summary: "指出现有复杂时空图网络性能提升受限于样本在时空维度的不可区分性，提出仅基于简洁 MLP 与时空身份编码的高效基线模型 STID，以极低计算开销达到领先预测精度。"
+    summary_en: "STID shows how a simple MLP can distinguish samples across locations and times using spatial and temporal identity embeddings. It achieves leading accuracy at low computational cost."
   code: "https://github.com/GestaltCogTeam/STID"
   pdf: "2022_CIKM_STID.pdf"
   google_scholar_id: "IK5eWejHrvwC"
@@ -788,3 +838,20 @@
   link: "https://doi.org/10.1007/978-3-031-31180-2_6"
   topic_zh: "开源多元时序预测评测基准"
   topic_en: "Open-source benchmarking for multivariate forecasting"
+
+- key: "9412453"
+  group: "conference"
+  title: "Trajectory-User Link with Attention Recurrent Networks"
+  authors: "Tao Sun, Yongjun Xu, Fei Wang, Lin Wu, Tangwen Qian, Zezhi Shao."
+  venue: "ICPR"
+  year: 2020
+  pages: "4589–4596"
+  link: "https://doi.org/10.1109/ICPR48806.2021.9412453"
+  news_label: "TULAR"
+  topic_zh: "基于注意力循环网络的轨迹用户关联"
+  topic_en: "Trajectory-user linking with attention recurrent networks"
+  google_scholar_id: "1KpZK2B-YNUC"
+  code: "https://github.com/taos123/TULAR"
+  bib:
+    booktitle: "2020 25th International Conference on Pattern Recognition (ICPR)"
+    year: 2021
