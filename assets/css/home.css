@@ -457,6 +457,28 @@ html[lang=zh-CN] :is(.section-title) {
   .news.can-scroll-up { --fade-top: 1.2rem; }
   .news.can-scroll-down { --fade-bottom: 1.2rem; }
 }
+/* Touch browsers can hide native scrollbars even when explicitly styled.
+   A background stays visible without intercepting swipes or link taps. */
+@media screen and (pointer: coarse), screen and (hover: none) {
+  .news {
+    --news-thumb: color-mix(in srgb, var(--global-theme-color) 70%, var(--global-bg-color));
+    --news-track: color-mix(in srgb, var(--global-divider-color) 65%, var(--global-bg-color));
+  }
+  @supports not (color: color-mix(in srgb, black, white)) {
+    .news {
+      --news-thumb: var(--global-theme-color);
+      --news-track: var(--global-divider-color);
+    }
+  }
+  .news:is(.can-scroll-up, .can-scroll-down) {
+    scrollbar-width: none;
+    background:
+      linear-gradient(var(--news-thumb) 0 0) right var(--news-position) / 4px max(1.75rem, var(--news-size)) no-repeat,
+      linear-gradient(var(--news-track) 0 0) right top / 4px 100% no-repeat;
+    border-radius: 0 2px 2px 0;
+  }
+  .news:is(.can-scroll-up, .can-scroll-down)::-webkit-scrollbar { display: none; }
+}
 .news li {
   display: grid;
   align-items: baseline;

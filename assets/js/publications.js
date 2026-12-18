@@ -1,9 +1,17 @@
-// Hint at offscreen news even when the system hides its scrollbars.
+// Keep the edge fades and touch scrollbar in sync with native scrolling.
 const news = document.querySelector("#news .news");
 if (news) {
   function updateEdges() {
-    news.classList.toggle("can-scroll-up", news.scrollTop > 1);
-    news.classList.toggle("can-scroll-down", news.scrollTop + news.clientHeight < news.scrollHeight - 1);
+    const { clientHeight, scrollHeight } = news;
+    const range = scrollHeight - clientHeight;
+    // Clamp rubber-band overscroll on iOS.
+    const offset = Math.max(0, Math.min(range, news.scrollTop));
+    news.classList.toggle("can-scroll-up", offset > 1);
+    news.classList.toggle("can-scroll-down", offset < range - 1);
+    if (range > 0) {
+      news.style.setProperty("--news-position", offset / range * 100 + "%");
+      news.style.setProperty("--news-size", clientHeight / scrollHeight * 100 + "%");
+    }
   }
   news.addEventListener("scroll", updateEdges, { passive: true });
   new ResizeObserver(updateEdges).observe(news);
