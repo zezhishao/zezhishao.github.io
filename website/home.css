@@ -172,17 +172,28 @@ html[lang=zh-CN] .site-links {
   letter-spacing: 0.05em;
 }
 
+/* Belleza only has a regular face. Reinforce the English navigation labels. */
+html[lang=en] .site-links a {
+  font-weight: 700;
+  -webkit-text-stroke: 0.035em currentColor;
+  letter-spacing: 0.015em;
+}
+
 .site-tools {
   gap: 1rem;
 }
 
 .language-switch {
   font-weight: 400;
-  gap: 0.38rem;
+  gap: 0.35rem;
   min-height: 2.5rem;
+  white-space: nowrap;
 }
-.language-switch i {
-  font-size: 1.12rem;
+.language-switch[lang=zh-CN] {
+  /* The bundled Site Sans SC only has a bold face. */
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
 }
 .language-switch::after {
   content: "";
@@ -241,6 +252,10 @@ footer.sticky-bottom .footer-line > div {
   font-size: 0.63em;
   font-weight: 400;
   white-space: nowrap;
+}
+.identity h1 span[lang=zh-CN] {
+  /* Align the bottom of the Chinese strokes with the Latin baseline. */
+  vertical-align: 0.13em;
 }
 
 .attractor {
@@ -665,11 +680,11 @@ html[lang=zh-CN] :is(.section-title) {
   html[lang=en] .site-tools {
     gap: 0.38rem;
   }
-  .language-switch i, .language-switch::after {
-    display: none;
-  }
   .language-switch {
-    white-space: nowrap;
+    gap: 0.3rem;
+  }
+  .language-switch::after {
+    display: none;
   }
   .site-tools {
     gap: 0.5rem;

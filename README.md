@@ -68,6 +68,7 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 4. 新录用时可填 `accepted`，只写刊会简称，年份取自 `year`。正式发表后移除该字段，动态仍保留，代表作在网页和 PDF 中的 `Just Accepted` 标记会随之撤下。常用刊会的简称在 [bin/academic.py](bin/academic.py) 的 `NEWS_VENUES` 中统一维护，其他刊会默认显示 `venue`。
 5. 若某篇论文只需从中英文近期动态中隐藏，在该条记录里与 `year` 同级写 `show_in_news: false`。后续构建会保留此设置，完整论文列表和 PDF 简历不受影响。
 6. 中文论文可在同一条记录中补充 `title_zh`、`authors_zh`、`venue_zh`，参见 `shao2025decision`。中文主页和简历的论文列表用中文引文，英文主页使用英文题录。中英文页面都可以按两种语言检索。
+7. 英文题名按原文填写在 `title` 中。构建时，网站和简历会自动将英文展示标题统一为 Title Case，保留 HUTFormer、U-Net 等名称的大小写。BibTeX 和 Google Scholar 题名检索仍使用原题，中文题名保持原样。
 
 ### 将论文列为代表作
 

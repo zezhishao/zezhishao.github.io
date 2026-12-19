@@ -55,6 +55,38 @@ class BuildTest(unittest.TestCase):
         self.assertFalse((self.root / "web/cv").exists())
         self.assertFalse((self.root / "web/Resume.pdf").exists())
 
+    def test_title_case_is_for_display_only(self):
+        original = "HUTFormer: a long-term study of U-Net With Next-x-Token prediction"
+        display = "HUTFormer: A Long-Term Study of U-Net with Next-x-Token Prediction"
+        path = self.data / "publications.yml"
+        path.write_text(f"""- key: mixedcase
+  group: conference
+  title: "{original}"
+  authors: Example Author
+  venue: Example
+  year: 2099
+  feature:
+    order: 9999
+    role: 第一作者
+    summary: 测试
+""" + path.read_text())
+        data = academic.load(self.data)
+        paper = data["groups"]["conference"][0]
+        self.assertEqual(paper["title"], original)
+        self.assertEqual(paper["display_title"], display)
+        self.assertIn("title = {" + original + "}", sitegen.bibtex(paper))
+        self.assertEqual(parse_qs(urlsplit(paper["scholar"]).query), {"q": [f'"{original}"']})
+        sitegen.render(data, self.root / "web")
+        resume.render(data, self.root / "tex")
+        for file in ("index.html", "en/index.html"):
+            html = (self.root / "web" / file).read_text()
+            self.assertIn(f'title="{display}"', html)
+            self.assertIn(f'<h3 class="title" lang="en">{display}</h3>', html)
+            self.assertIn(f'“{display}.”', html)
+            self.assertIn(f'Example Author. {display}.', html)
+        tex = (self.root / "tex/main.tex").read_text()
+        self.assertEqual(tex.count(display), 3)
+
     def test_scholar_links_use_paper_clusters_or_title_search(self):
         data = academic.load(self.data)
         sitegen.render(data, self.root / "web")
@@ -107,7 +139,7 @@ class BuildTest(unittest.TestCase):
         tex = (self.root / "tex/main.tex").read_text()
         self.assertIn(r"\underline{\textbf{" + profile["name"] + "}}，某作者．中文论文示例", tex)
         self.assertIn(f"《示例学报》，{article['year']}，3(2): 11–18．", tex)
-        for file, title in (("index.html", article["title_zh"]), ("en/index.html", article["title"])):
+        for file, title in (("index.html", article["title_zh"]), ("en/index.html", "Sample Paper")):
             html = (self.root / "web" / file).read_text()
             row = html.split('<li id="J1" data-keywords="')[1].split("</li>")[0]
             keywords, body = row.split('">', 1)

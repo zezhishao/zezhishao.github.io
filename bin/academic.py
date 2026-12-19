@@ -11,6 +11,10 @@ from markupsafe import Markup
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ("journal", "conference")
 SECTIONS = ("experience", "projects", "opensource", "honors")
+TITLE_MINOR_WORDS = frozenset(
+    "a an the and but for nor or so yet as at by from in into of on over through to "
+    "toward towards under via with without".split()
+)
 # Keep the full citation in the paper list and the CV.
 NEWS_VENUES = {
     "IEEE Trans. Pattern Anal. Mach. Intell. (TPAMI)": "TPAMI",
@@ -82,6 +86,23 @@ def citation_details(p, zh=False):
     return year + "."
 
 
+def display_title(title):
+    """Apply title case for display only, keeping the source title for lookups and BibTeX."""
+    def capitalize(match):
+        word = match[0]
+        # Leave model names, acronyms, variables and identifiers such as A&B_1 intact.
+        if not re.fullmatch(r"[A-Za-z][a-z]+|[Aa]", word):
+            return word
+        prefix = title[:match.start()].rstrip()
+        if (word.lower() in TITLE_MINOR_WORDS and prefix and not prefix.endswith((":", "?", "!", "—"))
+                and match.end() < len(title)):
+            return word.lower()
+        return word.capitalize()
+
+    # Treat the parts of hyphenated compounds separately, e.g. End-to-End.
+    return re.sub(r"[\w&]+", capitalize, title)
+
+
 def normalize_paper(p, profile):
     required(p, "key group authors title venue year", "论文 " + str(p.get("title", "")))
     p["key"] = str(p["key"])
@@ -90,6 +111,7 @@ def normalize_paper(p, profile):
     if not re.fullmatch(r"\d{4}", str(p["year"])):
         raise ValueError(f"{p['key']} 的 year 需为四位年份")
     p["authors"] = p["authors"].strip().rstrip(".") + "."
+    p["display_title"] = display_title(p["title"])
     p["details"] = citation_details(p)
     if "title_zh" in p:
         required(p, "title_zh authors_zh venue_zh", p["key"] + " 中文引文")
@@ -133,7 +155,7 @@ def normalize_paper(p, profile):
         if not isinstance(p["accepted"], str) or re.search(r" \d{4}$", p["accepted"]):
             raise ValueError(f"{p['key']} 的 accepted 只需填写刊会名称，年份由 year 提供")
         p["accepted"] = f"{p['accepted']} {p['year']}"
-    p.setdefault("news_label", p.get("feature", {}).get("alias") or p["title"].split(": ")[0])
+    p.setdefault("news_label", p.get("feature", {}).get("alias") or p["display_title"].split(": ")[0])
 
     if "feature" not in p:
         return

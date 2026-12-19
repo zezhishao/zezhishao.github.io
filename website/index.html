@@ -29,7 +29,16 @@
       {% endfor %}
     </ul>
     <div class="site-tools">
-      <a class="language-switch" href="{{ tr('/en/', '/') }}" lang="{{ tr('en','zh-CN') }}" hreflang="{{ tr('en','zh-CN') }}"><i class="ti ti-world" aria-hidden="true"></i>{{ tr('English','中文') }}</a>
+      <a class="language-switch" href="{{ tr('/en/', '/') }}" lang="{{ tr('en','zh-CN') }}" hreflang="{{ tr('en','zh-CN') }}">
+        <svg aria-hidden="true" width="1.5em" viewBox="0 0 28 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="11.5" y="8" width="15" height="14.5" rx="2.6"/>
+          <path d="M19.7 11v1.6m-3.3 0h7.1m-1.6 0c-.6 3.1-2.6 5.4-6.2 6.8m1.6-5c1 2.1 3.2 3.9 6 5" stroke-width="1.6"/>
+          <rect x=".5" y="1" width="14.5" height="15" rx="3" fill="currentColor" stroke="none"/>
+          <path d="M4.2 12.4 7.5 4.5H8l3.3 7.9M5.3 10h4.9" stroke="var(--global-bg-color)" stroke-width="1.9"/>
+        </svg>
+        {{ tr('English','中文') }}
+      </a>
       <button id="light-toggle" type="button" title="{{ tr('切换明暗主题','Change theme') }}" aria-label="{{ tr('切换明暗主题','Change theme') }}">
         {% for mode, icon in [('system','sun-moon'), ('dark','sun'), ('light','moon')] %}
         <i class="ti ti-{{ icon }}" id="light-toggle-{{ mode }}" aria-hidden="true"></i>
@@ -103,7 +112,7 @@
       <li><span lang="en">{{ name }}</span><div>
         {%- for p in papers -%}
           {% if not loop.first %}{{ tr('和 ',' and ') if loop.last else tr('、',', ') }}{% endif -%}
-          <a href="{{ p.get('link','#papers') }}" title="{{ p.get('title_zh', p.title) if zh else p.title }}" lang="en">{{ p.news_label }}</a>
+          <a href="{{ p.get('link','#papers') }}" title="{{ p.get('title_zh', p.display_title) if zh else p.display_title }}" lang="en">{{ p.news_label }}</a>
           {%- set topic = p.get(tr('topic_zh','topic_en')) -%}
           {%- if topic %}{{ tr('（',' (') }}{{ topic }}{{ tr('）',')') }}{% endif -%}
         {%- endfor -%}

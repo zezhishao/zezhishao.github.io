@@ -14,7 +14,7 @@
       {% for p in featured %}
       {% set f = p.feature %}
       <li><div class="paper" id="{{ p.key }}">
-        <h3 class="title" lang="en">{{ p.title }}</h3>
+        <h3 class="title" lang="en">{{ p.display_title }}</h3>
         <p class="paper-meta">
           {% if f.ccf is defined %}<span>{{ f.ccf }}</span>{% endif %}
           {% if p.impact_factor is defined %}<span lang="en">[{{ p.impact_factor }}]</span>{% endif %}
@@ -24,7 +24,7 @@
         </p>
         <div class="paper-summary"><p>{{ local(f, 'summary')|inline }}</p></div>
         <p class="reference" lang="en">
-          {{ f.authors|authors }} “{{ p.title }}.” <em>{{ f.venue }}</em>, {{ p.details }}
+          {{ f.authors|authors }} “{{ p.display_title }}.” <em>{{ f.venue }}</em>, {{ p.details }}
         </p>
         <div class="links">
           {% if p.get('abstract') %}
@@ -79,7 +79,7 @@
         {% if chinese %}
         <span lang="zh-CN">{{ p.authors_zh|authors(profile.name) }}．{{ p.title_zh }}．《{{ p.venue_zh }}》，</span>
         {% else %}
-        {{ p.authors|authors }} {{ p.title }}. <em>{{ p.venue }}</em>,
+        {{ p.authors|authors }} {{ p.display_title }}. <em>{{ p.venue }}</em>,
         {% endif %}
         <span class="citation-tail">{{ p.details_zh if chinese else p.details }}
           {% if p.impact_factor is defined %}<strong class="distinction">[{{ p.impact_factor }}]</strong> {% endif %}

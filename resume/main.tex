@@ -45,10 +45,10 @@
 <% for p in featured %>
 <% set f = p.feature %>
 \repitem
-  {<< p.title|tex >>}
+  {<< p.display_title|tex >>}
   {<% if f.ccf is defined %><< f.ccf|tex >> <% endif %><% if p.impact_factor is defined %>{\enfont [<< p.impact_factor|tex >>]} <% endif %>{\enfont\itshape << f.event|tex >><% if p.get("accepted") %> (Just Accepted)<% endif %>}，<% if f.award is defined %>\textbf{<< f.award|tex >>}，<% endif %><< f.role|tex >>}
   {<< f.summary|inline >>}
-  {<< f.authors|authors >> “<< p.title|tex >>.” \textit{<< f.venue|tex >>}, << p.details|tex >> << link(p) >>}
+  {<< f.authors|authors >> “<< p.display_title|tex >>.” \textit{<< f.venue|tex >>}, << p.details|tex >> << link(p) >>}
 
 <% endfor %>
 <% endif %>
@@ -61,10 +61,10 @@
   {\xeCJKsetup{PunctStyle=banjiao}%
     << p.authors_zh|authors(profile.name) >>．<< p.title_zh|tex >>．《<< p.venue_zh|tex >>》，<< p.details_zh|tex >> << link(p) >>}%
   <% else %>
-  {\enfont << p.authors|authors >> << p.title|tex >>.
+  {\enfont << p.authors|authors >> << p.display_title|tex >>.
     \textit{<< p.venue|tex >>}, << p.details|tex >> <% if p.impact_factor is defined %>\mbox{\textbf{[<< p.impact_factor|tex >>]}} <% endif %><< link(p) >>}%
   <% endif %>
-  <% if p.award is defined %>（\textbf{<< p.award|tex >>}）<% endif %>%
+  <% if p.award is defined %>\hspace{0.35em}\mbox{（\textbf{<< p.award|tex >>}）}<% endif %>%
 }
 <% endfor %>
 <% endfor %>
