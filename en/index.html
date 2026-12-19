@@ -14,8 +14,8 @@
   <link rel="preload" href="/assets/fonts/zh/belleza-regular-full.woff2?03ed2f5d67" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/bootstrap.min.css?1ab8decd26">
   <link rel="stylesheet" href="/assets/css/chinese-fonts.css?5f04178d8a">
-  <link rel="stylesheet" href="/assets/css/icons.css?8877441170">
-  <link rel="stylesheet" href="/assets/css/home.css?2a71c17274">
+  <link rel="stylesheet" href="/assets/css/icons.css?79c6270d93">
+  <link rel="stylesheet" href="/assets/css/home.css?e44964b30e">
   <link rel="stylesheet" id="highlight_theme_light" href="/assets/css/jekyll-pygments-themes-github.css?d40ec7e75a">
   <link rel="stylesheet" id="highlight_theme_dark" href="/assets/css/jekyll-pygments-themes-native.css?53cee24c69" media="none">
   <script src="/assets/js/theme.js?ac4bc11c5a"></script>
@@ -31,7 +31,16 @@
       <li><a href="#honors" >Honors</a></li>
     </ul>
     <div class="site-tools">
-      <a class="language-switch" href="/" lang="zh-CN" hreflang="zh-CN"><i class="ti ti-world" aria-hidden="true"></i>中文</a>
+      <a class="language-switch" href="/" lang="zh-CN" hreflang="zh-CN">
+        <svg aria-hidden="true" width="1.5em" viewBox="0 0 28 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="11.5" y="8" width="15" height="14.5" rx="2.6"/>
+          <path d="M19.7 11v1.6m-3.3 0h7.1m-1.6 0c-.6 3.1-2.6 5.4-6.2 6.8m1.6-5c1 2.1 3.2 3.9 6 5" stroke-width="1.6"/>
+          <rect x=".5" y="1" width="14.5" height="15" rx="3" fill="currentColor" stroke="none"/>
+          <path d="M4.2 12.4 7.5 4.5H8l3.3 7.9M5.3 10h4.9" stroke="var(--global-bg-color)" stroke-width="1.9"/>
+        </svg>
+        中文
+      </a>
       <button id="light-toggle" type="button" title="Change theme" aria-label="Change theme">
         <i class="ti ti-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
         <i class="ti ti-sun" id="light-toggle-dark" aria-hidden="true"></i>
@@ -83,28 +92,28 @@
       <li><span lang="en">ICLR 2027</span><div><a href="https://openreview.net/forum?id=shYu2hOIOg" title="ZEST: Zero-Shot End-to-End Time Series State Detection" lang="en">ZEST</a> (Zero-shot time series state detection) and <a href="https://openreview.net/forum?id=FnLrtORsmo" title="Rethinking Autoregressive Time Series Pretraining with Next-x-Token Prediction" lang="en">Next-x-Token Prediction</a> (Autoregressive time series pretraining) were accepted.      </div></li>
       <li><span lang="en">KDD 2027</span><div><a href="https://github.com/Flower233pks/ReForm" title="ReForm: Exploiting Structured Weather and Calendar Contexts for Regional Electricity Load Forecasting" lang="en">ReForm</a> (Regional load forecasting with weather and calendar data, ADS Track) was accepted.      </div></li>
       <li><span lang="en">PVLDB 2027</span><div><a href="https://arxiv.org/abs/2609.20156" title="QUALS: Corpus Equilibrium for Universal Forecasting via Pattern Quantization and Learnability Synchronization" lang="en">QUALS</a> (Balanced pretraining data for universal forecasting) was accepted.      </div></li>
-      <li><span lang="en">The Innovation 2026</span><div><a href="https://doi.org/10.1016/j.xinn.2026.101530" title="AI for science: Progress, challenges, and perspectives" lang="en">AI for Science</a> (Review of progress, challenges, and perspectives) was published.      </div></li>
-      <li><span lang="en">EMNLP 2026</span><div><a href="https://arxiv.org/abs/2601.21436" title="From Consistency to Complementarity: Aligned and Disentangled Multi-modal Learning for Time Series Understanding and Reasoning" lang="en">MADI</a> (Multimodal time series understanding and reasoning) was accepted.      </div></li>
+      <li><span lang="en">The Innovation 2026</span><div><a href="https://doi.org/10.1016/j.xinn.2026.101530" title="AI for Science: Progress, Challenges, and Perspectives" lang="en">AI for Science</a> (Review of progress, challenges, and perspectives) was published.      </div></li>
+      <li><span lang="en">EMNLP 2026</span><div><a href="https://arxiv.org/abs/2601.21436" title="From Consistency to Complementarity: Aligned and Disentangled Multi-Modal Learning for Time Series Understanding and Reasoning" lang="en">MADI</a> (Multimodal time series understanding and reasoning) was accepted.      </div></li>
       <li><span lang="en">ICML 2026</span><div><a href="https://arxiv.org/abs/2607.01918" title="Zeus: Towards Tuning-Free Foundation Model for Time Series Analysis" lang="en">Zeus</a> (Tuning-free foundation models), <a href="https://arxiv.org/abs/2605.16793" title="PULSE: Generative Phase Evolution for Non-Stationary Time Series Forecasting" lang="en">PULSE</a> (Non-stationary forecasting) and <a href="https://arxiv.org/abs/2601.21726" title="DropoutTS: Sample-Adaptive Dropout for Robust Time Series Forecasting" lang="en">DropoutTS</a> (Sample-adaptive dropout) were accepted.      </div></li>
-      <li><span lang="en">AAAI 2026</span><div><a href="https://doi.org/10.1609/aaai.v40i18.38542" title="APT: Affine Prototype-Timestamp for Time Series Forecasting Under Distribution Shift" lang="en">APT</a> (Time series forecasting under distribution shift) was published.      </div></li>
-      <li><span lang="en">TKDE 2025</span><div><a href="https://doi.org/10.1109/TKDE.2024.3484454" title="Exploring Progress in Multivariate Time Series Forecasting: Comprehensive Benchmarking and Heterogeneity Analysis" lang="en">BasicTS+</a> (Benchmarking and heterogeneity in multivariate forecasting) and <a href="https://doi.org/10.1109/TKDE.2025.3569649" title="GinAR+: A Robust End-to-End Framework for Multivariate Time Series Forecasting With Missing Values" lang="en">GinAR+</a> (Multivariate forecasting with missing values) were published.      </div></li>
-      <li><span lang="en">The Innovation 2025</span><div><a href="https://doi.org/10.1016/j.xinn.2024.100763" title="Spatial-temporal large models: A super hub linking multiple scientific areas with artificial intelligence" lang="en">Spatio-Temporal Large Models</a> (Connecting AI with scientific disciplines) and <a href="https://doi.org/10.1016/j.xinn.2025.100948" title="Foundation models and intelligent decision-making: Progress, challenges, and perspectives" lang="en">Foundation Models for Decision-Making</a> (Progress and challenges in intelligent decision-making) were published.      </div></li>
-      <li><span lang="en">COMMTR 2025</span><div><a href="https://doi.org/10.1016/j.commtr.2025.100218" title="HUTFormer: Hierarchical U-Net transformer for long-term traffic forecasting" lang="en">HUTFormer</a> (Long-term traffic forecasting) was published.      </div></li>
-      <li><span lang="en">Information Fusion 2025</span><div><a href="https://doi.org/10.1016/j.inffus.2024.102607" title="MGSFformer: A Multi-Granularity Spatiotemporal Fusion Transformer for air quality prediction" lang="en">MGSFformer</a> (Multi-scale spatiotemporal fusion for air quality prediction) was published.      </div></li>
+      <li><span lang="en">AAAI 2026</span><div><a href="https://doi.org/10.1609/aaai.v40i18.38542" title="APT: Affine Prototype-Timestamp for Time Series Forecasting under Distribution Shift" lang="en">APT</a> (Time series forecasting under distribution shift) was published.      </div></li>
+      <li><span lang="en">TKDE 2025</span><div><a href="https://doi.org/10.1109/TKDE.2024.3484454" title="Exploring Progress in Multivariate Time Series Forecasting: Comprehensive Benchmarking and Heterogeneity Analysis" lang="en">BasicTS+</a> (Benchmarking and heterogeneity in multivariate forecasting) and <a href="https://doi.org/10.1109/TKDE.2025.3569649" title="GinAR+: A Robust End-to-End Framework for Multivariate Time Series Forecasting with Missing Values" lang="en">GinAR+</a> (Multivariate forecasting with missing values) were published.      </div></li>
+      <li><span lang="en">The Innovation 2025</span><div><a href="https://doi.org/10.1016/j.xinn.2024.100763" title="Spatial-Temporal Large Models: A Super Hub Linking Multiple Scientific Areas with Artificial Intelligence" lang="en">Spatio-Temporal Large Models</a> (Connecting AI with scientific disciplines) and <a href="https://doi.org/10.1016/j.xinn.2025.100948" title="Foundation Models and Intelligent Decision-Making: Progress, Challenges, and Perspectives" lang="en">Foundation Models for Decision-Making</a> (Progress and challenges in intelligent decision-making) were published.      </div></li>
+      <li><span lang="en">COMMTR 2025</span><div><a href="https://doi.org/10.1016/j.commtr.2025.100218" title="HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting" lang="en">HUTFormer</a> (Long-term traffic forecasting) was published.      </div></li>
+      <li><span lang="en">Information Fusion 2025</span><div><a href="https://doi.org/10.1016/j.inffus.2024.102607" title="MGSFformer: A Multi-Granularity Spatiotemporal Fusion Transformer for Air Quality Prediction" lang="en">MGSFformer</a> (Multi-scale spatiotemporal fusion for air quality prediction) was published.      </div></li>
       <li><span lang="en">Pattern Recognition 2025</span><div><a href="https://doi.org/10.1016/j.patcog.2024.110978" title="Trajectory-User Linking via Multi-Scale Graph Attention Network" lang="en">TULMGAT</a> (Trajectory–user linking with multi-scale graph attention) was published.      </div></li>
-      <li><span lang="en">JCC 2025</span><div><a href="https://doi.org/10.20278/j.jc2.2096-0204.2024.0146" title="Large time series forecasting model in intelligent decision-making: a survey" lang="en">Time Series Forecasting Survey</a> (Large forecasting models for intelligent decision-making) was published.      </div></li>
+      <li><span lang="en">JCC 2025</span><div><a href="https://doi.org/10.20278/j.jc2.2096-0204.2024.0146" title="Large Time Series Forecasting Model in Intelligent Decision-Making: A Survey" lang="en">Time Series Forecasting Survey</a> (Large forecasting models for intelligent decision-making) was published.      </div></li>
       <li><span lang="en">KDD 2025</span><div><a href="https://doi.org/10.1145/3711896.3736860" title="BLAST: Balanced Sampling Time Series Corpus for Universal Forecasting Models" lang="en">BLAST</a> (Balanced sampling for universal forecasting), <a href="https://doi.org/10.1145/3690624.3709177" title="Efficient Large-Scale Traffic Forecasting with Transformers: A Spatial Data Management Perspective" lang="en">PatchSTG</a> (Efficient large-scale traffic forecasting) and <a href="https://doi.org/10.1145/3711896.3737046" title="Merlin: Multi-View Representation Learning for Robust Multivariate Time Series Forecasting with Unfixed Missing Rates" lang="en">Merlin</a> (Robust forecasting with varying missing rates) were published.      </div></li>
       <li><span lang="en">NeurIPS 2025</span><div><a href="https://openreview.net/forum?id=kgzRy6nD6D" title="Selective Learning for Deep Time Series Forecasting" lang="en">Selective Learning</a> (Selecting time steps for training forecasting models), <a href="https://openreview.net/forum?id=thHhKPlt8q" title="On the Integration of Spatial-Temporal Knowledge: A Lightweight Approach to Atmospheric Time Series Forecasting" lang="en">STELLA</a> (Lightweight atmospheric forecasting) and <a href="https://papers.nips.cc/paper_files/paper/2025/hash/ef9f16cd0cb8d7797ea35c0ee7964cdf-Abstract-Conference.html" title="SMARTraj²: A Stable Multi-City Adaptive Method for Multi-View Spatio-Temporal Trajectory Representation Learning" lang="en">SMARTraj²</a> (Multi-city trajectory representation learning) were published.      </div></li>
       <li><span lang="en">CIKM 2025</span><div><a href="https://doi.org/10.1145/3746252.3761045" title="STA-GANN: A Valid and Generalizable Spatio-Temporal Kriging Approach" lang="en">STA-GANN</a> (Generalizable spatiotemporal kriging) was published.      </div></li>
       <li><span lang="en">SSTD 2025</span><div><a href="https://doi.org/10.1145/3748777.3748814" title="Heterogeneity in Multivariate Time Series: Comprehensive Analysis and Adaptive Modeling (Tutorial)" lang="en">Time Series Heterogeneity</a> (Tutorial on heterogeneity and adaptive modeling in multivariate time series) was published.      </div></li>
       <li><span lang="en">TKDE 2024</span><div><a href="https://doi.org/10.1109/TKDE.2023.3333824" title="Spatio-Temporal Graph Neural Networks for Predictive Learning in Urban Computing: A Survey" lang="en">STGNN Survey</a> (Spatiotemporal graph neural networks for urban computing) was published.      </div></li>
-      <li><span lang="en">The Innovation 2024</span><div><a href="https://doi.org/10.1016/j.xinn.2024.100691" title="Artificial intelligence for geoscience: Progress, challenges, and perspectives" lang="en">AI for Geoscience</a> (Advances and challenges in AI for geoscience) was published.      </div></li>
-      <li><span lang="en">KDD 2024</span><div><a href="https://arxiv.org/abs/2405.11333" title="GinAR: An End-To-End Multivariate Time Series Forecasting Model Suitable for Variable Missing" lang="en">GinAR</a> (Multivariate forecasting with missing variables) was published.      </div></li>
+      <li><span lang="en">The Innovation 2024</span><div><a href="https://doi.org/10.1016/j.xinn.2024.100691" title="Artificial Intelligence for Geoscience: Progress, Challenges, and Perspectives" lang="en">AI for Geoscience</a> (Advances and challenges in AI for geoscience) was published.      </div></li>
+      <li><span lang="en">KDD 2024</span><div><a href="https://arxiv.org/abs/2405.11333" title="GinAR: An End-to-End Multivariate Time Series Forecasting Model Suitable for Variable Missing" lang="en">GinAR</a> (Multivariate forecasting with missing variables) was published.      </div></li>
       <li><span lang="en">ICASSP 2024</span><div><a href="https://doi.org/10.1109/ICASSP48485.2024.10446144" title="Dynamic Frequency Domain Graph Convolutional Network for Traffic Forecasting" lang="en">DFDGCN</a> (Dynamic frequency-domain graph convolution for traffic forecasting) was published.      </div></li>
-      <li><span lang="en">TKDE 2023</span><div><a href="https://doi.org/10.1109/TKDE.2022.3224193" title="Heterogeneous Graph Neural Network With Multi-View Representation Learning" lang="en">MV-HetGNN</a> (Multi-view representation learning on heterogeneous graphs) was published.      </div></li>
-      <li><span lang="en">CIKM 2023</span><div><a href="https://doi.org/10.1145/3583780.3614851" title="DSformer: A Double Sampling Transformer for Multivariate Time Series Long-term Prediction" lang="en">DSformer</a> (Double sampling for long-term forecasting) and <a href="https://dblp.org/rec/conf/cikm/WangSSYXW23" title="Clustering-property Matters: A Cluster-aware Network for Large Scale Multivariate Time Series Forecasting" lang="en">CANet</a> (Cluster-aware multivariate forecasting at scale) were published.      </div></li>
+      <li><span lang="en">TKDE 2023</span><div><a href="https://doi.org/10.1109/TKDE.2022.3224193" title="Heterogeneous Graph Neural Network with Multi-View Representation Learning" lang="en">MV-HetGNN</a> (Multi-view representation learning on heterogeneous graphs) was published.      </div></li>
+      <li><span lang="en">CIKM 2023</span><div><a href="https://doi.org/10.1145/3583780.3614851" title="DSformer: A Double Sampling Transformer for Multivariate Time Series Long-Term Prediction" lang="en">DSformer</a> (Double sampling for long-term forecasting) and <a href="https://dblp.org/rec/conf/cikm/WangSSYXW23" title="Clustering-Property Matters: A Cluster-Aware Network for Large Scale Multivariate Time Series Forecasting" lang="en">CANet</a> (Cluster-aware multivariate forecasting at scale) were published.      </div></li>
       <li><span lang="en">PVLDB 2022</span><div><a href="https://doi.org/10.14778/3551793.3551827" title="Decoupled Dynamic Spatial-Temporal Graph Neural Network for Traffic Forecasting" lang="en">D2STGNN</a> (Decoupled spatiotemporal graph learning for traffic forecasting) was published.      </div></li>
-      <li><span lang="en">KDD 2022</span><div><a href="https://doi.org/10.1145/3534678.3539396" title="Pre-training Enhanced Spatial-temporal Graph Neural Network for Multivariate Time Series Forecasting" lang="en">STEP</a> (Pretraining for spatiotemporal graph neural networks) was published.      </div></li>
+      <li><span lang="en">KDD 2022</span><div><a href="https://doi.org/10.1145/3534678.3539396" title="Pre-Training Enhanced Spatial-Temporal Graph Neural Network for Multivariate Time Series Forecasting" lang="en">STEP</a> (Pretraining for spatiotemporal graph neural networks) was published.      </div></li>
       <li><span lang="en">CIKM 2022</span><div><a href="https://doi.org/10.1145/3511808.3557702" title="Spatial-Temporal Identity: A Simple yet Effective Baseline for Multivariate Time Series Forecasting" lang="en">STID</a> (Spatiotemporal identity for multivariate forecasting) was published.      </div></li>
       <li><span lang="en">ICPR 2020</span><div><a href="https://doi.org/10.1109/ICPR48806.2021.9412453" title="Trajectory-User Link with Attention Recurrent Networks" lang="en">TULAR</a> (Trajectory-user linking with attention recurrent networks) was published.      </div></li>
     </ul>
@@ -130,14 +139,14 @@
     <p class="publication-legend">* Corresponding author, † Equal contribution</p>
     <ol class="bibliography">
       <li><div class="paper" id="10.1145/3534678.3539396">
-        <h3 class="title" lang="en">Pre-training Enhanced Spatial-temporal Graph Neural Network for Multivariate Time Series Forecasting</h3>
+        <h3 class="title" lang="en">Pre-Training Enhanced Spatial-Temporal Graph Neural Network for Multivariate Time Series Forecasting</h3>
         <p class="paper-meta">
 <span>[CCF-A]</span>          <em>SIGKDD 2022</em>
 <strong>PaperDigest Most Influential Paper, 580+ citations (3rd most cited at KDD&#39;22)</strong>          <span>First author</span>
         </p>
         <div class="paper-summary"><p>STEP uses a masked autoencoder, TSFormer, to learn several weeks of temporal context and guide sparse graph construction. Both help spatial-temporal graph networks make more accurate forecasts.</p></div>
         <p class="reference" lang="en">
-          <strong><u>Zezhi Shao</u></strong>, Zhao Zhang, Fei Wang<sup>*</sup>, et al. “Pre-training Enhanced Spatial-temporal Graph Neural Network for Multivariate Time Series Forecasting.” <em>Proc. 28th ACM SIGKDD</em>, 2022, pp. 1567–1577.
+          <strong><u>Zezhi Shao</u></strong>, Zhao Zhang, Fei Wang<sup>*</sup>, et al. “Pre-Training Enhanced Spatial-Temporal Graph Neural Network for Multivariate Time Series Forecasting.” <em>Proc. 28th ACM SIGKDD</em>, 2022, pp. 1567–1577.
         </p>
         <div class="links">
           <button type="button" aria-controls="abstract-10.1145/3534678.3539396" aria-expanded="false">Abstract</button>
@@ -311,14 +320,14 @@
         </div>
       </div></li>
       <li><div class="paper" id="9961953">
-        <h3 class="title" lang="en">Heterogeneous Graph Neural Network With Multi-View Representation Learning</h3>
+        <h3 class="title" lang="en">Heterogeneous Graph Neural Network with Multi-View Representation Learning</h3>
         <p class="paper-meta">
 <span>[CCF-A]</span><span lang="en">[IF 11.6 (2025), Q1]</span>          <em>TKDE 2023</em>
           <span>First author</span>
         </p>
         <div class="paper-summary"><p><strong>MV-HetGNN</strong> encodes each node’s neighborhood under multiple semantic views and adaptively combines the resulting representations. It improves node classification, clustering, and link prediction on three real-world heterogeneous graphs.</p></div>
         <p class="reference" lang="en">
-          <strong><u>Zezhi Shao</u></strong>, Yongjun Xu, Wei Wei, et al. “Heterogeneous Graph Neural Network With Multi-View Representation Learning.” <em>IEEE Trans. Knowl. Data Eng. (TKDE)</em>, 35(11): 11476–11488, 2023.
+          <strong><u>Zezhi Shao</u></strong>, Yongjun Xu, Wei Wei, et al. “Heterogeneous Graph Neural Network with Multi-View Representation Learning.” <em>IEEE Trans. Knowl. Data Eng. (TKDE)</em>, 35(11): 11476–11488, 2023.
         </p>
         <div class="links">
           <button type="button" aria-controls="abstract-9961953" aria-expanded="false">Abstract</button>
@@ -444,14 +453,14 @@
         </div>
       </div></li>
       <li><div class="paper" id="SHAO2025100763">
-        <h3 class="title" lang="en">Spatial-temporal large models: A super hub linking multiple scientific areas with artificial intelligence</h3>
+        <h3 class="title" lang="en">Spatial-Temporal Large Models: A Super Hub Linking Multiple Scientific Areas with Artificial Intelligence</h3>
         <p class="paper-meta">
 <span lang="en">[IF 39.5 (2025), Q1]</span>          <em>The Innovation 2025</em>
           <span>First author</span>
         </p>
         <div class="paper-summary"><p>Drawing on common modeling problems in geoscience, biology, and public health, this commentary explores how <strong>spatial-temporal large models</strong> can transfer representations across disciplines and incorporate domain knowledge.</p></div>
         <p class="reference" lang="en">
-          <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Tao Sun, et al. “Spatial-temporal large models: A super hub linking multiple scientific areas with artificial intelligence.” <em>The Innovation</em>, 6(2): 100763, 2025.
+          <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Tao Sun, et al. “Spatial-Temporal Large Models: A Super Hub Linking Multiple Scientific Areas with Artificial Intelligence.” <em>The Innovation</em>, 6(2): 100763, 2025.
         </p>
         <div class="links">
 <a href="https://doi.org/10.1016/j.xinn.2024.100763" target="_blank" rel="noopener">DOI</a>          <button type="button" aria-controls="bibtex-SHAO2025100763" aria-expanded="false">BibTeX</button>
@@ -518,14 +527,14 @@
         </div>
       </div></li>
       <li><div class="paper" id="SHAO2025100218">
-        <h3 class="title" lang="en">HUTFormer: Hierarchical U-Net transformer for long-term traffic forecasting</h3>
+        <h3 class="title" lang="en">HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting</h3>
         <p class="paper-meta">
 <span lang="en">[IF 12.7 (2025), Q1]</span>          <em>CommTR 2025</em>
           <span>First author</span>
         </p>
         <div class="paper-summary"><p><strong>HUTFormer</strong> forecasts traffic a day ahead. Its hierarchical U-Net encoder uses windowed self-attention and segment merging to capture traffic patterns at different time scales. The decoder combines them through cross-scale attention, improving long-term forecasts on four traffic datasets.</p></div>
         <p class="reference" lang="en">
-          <strong><u>Zezhi Shao</u></strong>, Fei Wang, Tao Sun, et al. “HUTFormer: Hierarchical U-Net transformer for long-term traffic forecasting.” <em>Communications in Transportation Research</em>, 5: 100218, 2025.
+          <strong><u>Zezhi Shao</u></strong>, Fei Wang, Tao Sun, et al. “HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting.” <em>Communications in Transportation Research</em>, 5: 100218, 2025.
         </p>
         <div class="links">
           <button type="button" aria-controls="abstract-SHAO2025100218" aria-expanded="false">Abstract</button>
@@ -580,7 +589,7 @@
     <li id="J2" data-keywords="  AI for Science 人工智能驱动科学研究的进展、挑战与展望 Review of progress, challenges, and perspectives">
       <span class="ref-number">[J2]</span>
       <div>
-        Yongjun Xu, <strong><u>Zezhi Shao</u></strong><sup>†</sup>, Xin Liu, Yuquan Li, Zhulin An, et al. AI for science: Progress, challenges, and perspectives. <em>The Innovation</em>,
+        Yongjun Xu, <strong><u>Zezhi Shao</u></strong><sup>†</sup>, Xin Liu, Yuquan Li, Zhulin An, et al. AI for Science: Progress, Challenges, and Perspectives. <em>The Innovation</em>,
         <span class="citation-tail">7(11): 101530, 2026.
 <strong class="distinction">[IF 39.5 (2025), Q1]</strong> <a href="https://doi.org/10.1016/j.xinn.2026.101530" target="_blank" rel="noopener">[DOI]</a>        </span>
       </div>
@@ -596,7 +605,7 @@
     <li id="J4" data-keywords=" The Innovation 2025 Spatio-Temporal Large Models 时空大模型与跨学科研究 Connecting AI with scientific disciplines">
       <span class="ref-number">[J4]</span>
       <div>
-        <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Tao Sun, Fei Wang, Yongjun Xu<sup>*</sup>. Spatial-temporal large models: A super hub linking multiple scientific areas with artificial intelligence. <em>The Innovation</em>,
+        <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Tao Sun, Fei Wang, Yongjun Xu<sup>*</sup>. Spatial-Temporal Large Models: A Super Hub Linking Multiple Scientific Areas with Artificial Intelligence. <em>The Innovation</em>,
         <span class="citation-tail">6(2): 100763, 2025.
 <strong class="distinction">[IF 39.5 (2025), Q1]</strong> <a href="https://doi.org/10.1016/j.xinn.2024.100763" target="_blank" rel="noopener">[DOI]</a>        </span>
       </div>
@@ -604,7 +613,7 @@
     <li id="J5" data-keywords=" CommTR 2025 HUTFormer 长期交通预测 Long-term traffic forecasting">
       <span class="ref-number">[J5]</span>
       <div>
-        <strong><u>Zezhi Shao</u></strong>, Fei Wang, Tao Sun, Chengqing Yu, Yuchen Fang, Guangyin Jin, Zhulin An, Yang Liu, Xiaobo Qu, Yongjun Xu. HUTFormer: Hierarchical U-Net transformer for long-term traffic forecasting. <em>Communications in Transportation Research (COMMTR)</em>,
+        <strong><u>Zezhi Shao</u></strong>, Fei Wang, Tao Sun, Chengqing Yu, Yuchen Fang, Guangyin Jin, Zhulin An, Yang Liu, Xiaobo Qu, Yongjun Xu. HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting. <em>Communications in Transportation Research (COMMTR)</em>,
         <span class="citation-tail">5: 100218, 2025.
 <strong class="distinction">[IF 12.7 (2025), Q1]</strong> <a href="https://doi.org/10.1016/j.commtr.2025.100218" target="_blank" rel="noopener">[DOI]</a>        </span>
       </div>
@@ -612,7 +621,7 @@
     <li id="J6" data-keywords="  GinAR+ 含缺失值的多元时序预测 Multivariate forecasting with missing values">
       <span class="ref-number">[J6]</span>
       <div>
-        Chengqing Yu, Fei Wang<sup>*</sup>, <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Zhao Zhang, Wei Wei, Zhulin An, Qi Wang, Yongjun Xu. GinAR+: A Robust End-to-End Framework for Multivariate Time Series Forecasting With Missing Values. <em>IEEE Trans. Knowl. Data Eng. (TKDE)</em>,
+        Chengqing Yu, Fei Wang<sup>*</sup>, <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Zhao Zhang, Wei Wei, Zhulin An, Qi Wang, Yongjun Xu. GinAR+: A Robust End-to-End Framework for Multivariate Time Series Forecasting with Missing Values. <em>IEEE Trans. Knowl. Data Eng. (TKDE)</em>,
         <span class="citation-tail">37(8): 4635–4648, 2025.
 <strong class="distinction">[IF 11.6 (2025), Q1]</strong> <a href="https://doi.org/10.1109/TKDE.2025.3569649" target="_blank" rel="noopener">[DOI]</a>        </span>
 <strong class="distinction">(ESI Highly Cited Paper)</strong>      </div>
@@ -620,7 +629,7 @@
     <li id="J7" data-keywords="  MGSFformer 多粒度时空融合与空气质量预测 Multi-scale spatiotemporal fusion for air quality prediction">
       <span class="ref-number">[J7]</span>
       <div>
-        Chengqing Yu, Fei Wang<sup>*</sup>, Yilun Wang, <strong><u>Zezhi Shao</u></strong>, Tao Sun, Di Yao, Yongjun Xu<sup>*</sup>. MGSFformer: A Multi-Granularity Spatiotemporal Fusion Transformer for air quality prediction. <em>Information Fusion</em>,
+        Chengqing Yu, Fei Wang<sup>*</sup>, Yilun Wang, <strong><u>Zezhi Shao</u></strong>, Tao Sun, Di Yao, Yongjun Xu<sup>*</sup>. MGSFformer: A Multi-Granularity Spatiotemporal Fusion Transformer for Air Quality Prediction. <em>Information Fusion</em>,
         <span class="citation-tail">113: 102607, 2025.
 <a href="https://doi.org/10.1016/j.inffus.2024.102607" target="_blank" rel="noopener">[DOI]</a>        </span>
 <strong class="distinction">(ESI Highly Cited Paper)</strong>      </div>
@@ -636,7 +645,7 @@
     <li id="J9" data-keywords="  Foundation Models for Decision-Making 基础模型与智能决策 Progress and challenges in intelligent decision-making">
       <span class="ref-number">[J9]</span>
       <div>
-        Jincai Huang, Yongjun Xu, Qi Wang, Qi Cheems Wang, Xingxing Liang, ..., <strong><u>Zezhi Shao</u></strong>, et al. Foundation models and intelligent decision-making: Progress, challenges, and perspectives. <em>The Innovation</em>,
+        Jincai Huang, Yongjun Xu, Qi Wang, Qi Cheems Wang, Xingxing Liang, ..., <strong><u>Zezhi Shao</u></strong>, et al. Foundation Models and Intelligent Decision-Making: Progress, Challenges, and Perspectives. <em>The Innovation</em>,
         <span class="citation-tail">6(6): 100948, 2025.
 <strong class="distinction">[IF 39.5 (2025), Q1]</strong> <a href="https://doi.org/10.1016/j.xinn.2025.100948" target="_blank" rel="noopener">[DOI]</a>        </span>
 <strong class="distinction">(Cover paper)</strong>      </div>
@@ -644,7 +653,7 @@
     <li id="J10" data-keywords="  Time Series Forecasting Survey 决策智能中的时间序列预测大模型 Large forecasting models for intelligent decision-making Large time series forecasting model in intelligent decision-making: a survey Zezhi Shao, Chengqing Yu, Yujie Li, Fei Wang, Yongjun Xu. Journal of Command and Control 决策智能中的时间序列预测大模型 邵泽志，余澄庆，李雨杰，王飞，徐勇军 指挥与控制学报">
       <span class="ref-number">[J10]</span>
       <div>
-        <strong><u>Zezhi Shao</u></strong>, Chengqing Yu, Yujie Li, Fei Wang, Yongjun Xu. Large time series forecasting model in intelligent decision-making: a survey. <em>Journal of Command and Control</em>,
+        <strong><u>Zezhi Shao</u></strong>, Chengqing Yu, Yujie Li, Fei Wang, Yongjun Xu. Large Time Series Forecasting Model in Intelligent Decision-Making: A Survey. <em>Journal of Command and Control</em>,
         <span class="citation-tail">11(2): 146–157, 2025.
 <a href="https://doi.org/10.20278/j.jc2.2096-0204.2024.0146" target="_blank" rel="noopener">[DOI]</a>        </span>
       </div>
@@ -660,7 +669,7 @@
     <li id="J12" data-keywords="  AI for Geoscience 人工智能在地球科学中的应用与展望 Advances and challenges in AI for geoscience">
       <span class="ref-number">[J12]</span>
       <div>
-        T. Zhao, S. Wang, C. Ouyang, ..., <strong><u>Zezhi Shao</u></strong>, et al. Artificial intelligence for geoscience: Progress, challenges, and perspectives. <em>The Innovation</em>,
+        T. Zhao, S. Wang, C. Ouyang, ..., <strong><u>Zezhi Shao</u></strong>, et al. Artificial Intelligence for Geoscience: Progress, Challenges, and Perspectives. <em>The Innovation</em>,
         <span class="citation-tail">5(5): 100691, 2024.
 <strong class="distinction">[IF 39.5 (2025), Q1]</strong> <a href="https://doi.org/10.1016/j.xinn.2024.100691" target="_blank" rel="noopener">[DOI]</a>        </span>
 <strong class="distinction">(Best Paper Award)</strong>      </div>
@@ -668,7 +677,7 @@
     <li id="J13" data-keywords=" TKDE 2023 MV-HetGNN 异质图神经网络的多视图表示学习 Multi-view representation learning on heterogeneous graphs">
       <span class="ref-number">[J13]</span>
       <div>
-        <strong><u>Zezhi Shao</u></strong>, Yongjun Xu, Wei Wei, Fei Wang, Zhao Zhang, Feida Zhu. Heterogeneous Graph Neural Network With Multi-View Representation Learning. <em>IEEE Trans. Knowl. Data Eng. (TKDE)</em>,
+        <strong><u>Zezhi Shao</u></strong>, Yongjun Xu, Wei Wei, Fei Wang, Zhao Zhang, Feida Zhu. Heterogeneous Graph Neural Network with Multi-View Representation Learning. <em>IEEE Trans. Knowl. Data Eng. (TKDE)</em>,
         <span class="citation-tail">35(11): 11476–11488, 2023.
 <strong class="distinction">[IF 11.6 (2025), Q1]</strong> <a href="https://doi.org/10.1109/TKDE.2022.3224193" target="_blank" rel="noopener">[DOI]</a>        </span>
       </div>
@@ -676,7 +685,7 @@
     <li id="J14" data-keywords="  Metro Flow Prediction 基于动态多图卷积的地铁客流预测 Dynamic multi-graph convolution for passenger flow prediction">
       <span class="ref-number">[J14]</span>
       <div>
-        Chuan Zhao, Xin Li, <strong><u>Zezhi Shao</u></strong>, Hongji Yang, Fei Wang. Multi-featured spatial-temporal and dynamic multi-graph convolutional network for metro passenger flow prediction. <em>Connection Science</em>,
+        Chuan Zhao, Xin Li, <strong><u>Zezhi Shao</u></strong>, Hongji Yang, Fei Wang. Multi-Featured Spatial-Temporal and Dynamic Multi-Graph Convolutional Network for Metro Passenger Flow Prediction. <em>Connection Science</em>,
         <span class="citation-tail">34(1): 1252–1272, 2022.
 <a href="https://doi.org/10.1080/09540091.2022.2061915" target="_blank" rel="noopener">[DOI]</a>        </span>
       </div>
@@ -727,7 +736,7 @@
     <li id="C6" data-keywords="  MADI 多模态时间序列理解与推理 Multimodal time series understanding and reasoning">
       <span class="ref-number">[C6]</span>
       <div>
-        Hang Ni, Weijia Zhang, Fei Wang, <strong><u>Zezhi Shao</u></strong>, Hao Liu. From Consistency to Complementarity: Aligned and Disentangled Multi-modal Learning for Time Series Understanding and Reasoning. <em>EMNLP</em>,
+        Hang Ni, Weijia Zhang, Fei Wang, <strong><u>Zezhi Shao</u></strong>, Hao Liu. From Consistency to Complementarity: Aligned and Disentangled Multi-Modal Learning for Time Series Understanding and Reasoning. <em>EMNLP</em>,
         <span class="citation-tail">2026.
 <a href="https://arxiv.org/abs/2601.21436" target="_blank" rel="noopener">[arXiv]</a>        </span>
       </div>
@@ -759,7 +768,7 @@
     <li id="C10" data-keywords="  APT 分布偏移下的时序预测 Time series forecasting under distribution shift">
       <span class="ref-number">[C10]</span>
       <div>
-        Yujie Li, <strong><u>Zezhi Shao</u></strong>, Chengqing Yu, Yisong Fu, Tao Sun, Yongjun Xu, Fei Wang. APT: Affine Prototype-Timestamp for Time Series Forecasting Under Distribution Shift. <em>AAAI</em>,
+        Yujie Li, <strong><u>Zezhi Shao</u></strong>, Chengqing Yu, Yisong Fu, Tao Sun, Yongjun Xu, Fei Wang. APT: Affine Prototype-Timestamp for Time Series Forecasting under Distribution Shift. <em>AAAI</em>,
         <span class="citation-tail">2026, pp. 15180–15188.
 <a href="https://doi.org/10.1609/aaai.v40i18.38542" target="_blank" rel="noopener">[DOI]</a>        </span>
       </div>
@@ -831,7 +840,7 @@
     <li id="C19" data-keywords="  GinAR 变量缺失条件下的多元时序预测 Multivariate forecasting with missing variables">
       <span class="ref-number">[C19]</span>
       <div>
-        Chengqing Yu, Fei Wang, <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Zhao Zhang, Wei Wei, Yongjun Xu. GinAR: An End-To-End Multivariate Time Series Forecasting Model Suitable for Variable Missing. <em>ACM SIGKDD</em>,
+        Chengqing Yu, Fei Wang, <strong><u>Zezhi Shao</u></strong>, Tangwen Qian, Zhao Zhang, Wei Wei, Yongjun Xu. GinAR: An End-to-End Multivariate Time Series Forecasting Model Suitable for Variable Missing. <em>ACM SIGKDD</em>,
         <span class="citation-tail">2024, pp. 3989–4000.
 <a href="https://arxiv.org/abs/2405.11333" target="_blank" rel="noopener">[arXiv]</a>        </span>
       </div>
@@ -847,7 +856,7 @@
     <li id="C21" data-keywords="  DSformer 基于双重采样的长期时序预测 Double sampling for long-term forecasting">
       <span class="ref-number">[C21]</span>
       <div>
-        Chengqing Yu, Fei Wang, <strong><u>Zezhi Shao</u></strong>, Tao Sun, Lin Wu, Yongjun Xu. DSformer: A Double Sampling Transformer for Multivariate Time Series Long-term Prediction. <em>ACM CIKM</em>,
+        Chengqing Yu, Fei Wang, <strong><u>Zezhi Shao</u></strong>, Tao Sun, Lin Wu, Yongjun Xu. DSformer: A Double Sampling Transformer for Multivariate Time Series Long-Term Prediction. <em>ACM CIKM</em>,
         <span class="citation-tail">2023, pp. 3062–3072.
 <a href="https://doi.org/10.1145/3583780.3614851" target="_blank" rel="noopener">[DOI]</a>        </span>
 <strong class="distinction">(PaperDigest Most Influential Paper at CIKM 2023)</strong>      </div>
@@ -855,7 +864,7 @@
     <li id="C22" data-keywords="  CANet 聚类感知的大规模多元时序预测 Cluster-aware multivariate forecasting at scale">
       <span class="ref-number">[C22]</span>
       <div>
-        Yuan Wang, <strong><u>Zezhi Shao</u></strong>, Tao Sun, Chengqing Yu, Yongjun Xu, Fei Wang. Clustering-property Matters: A Cluster-aware Network for Large Scale Multivariate Time Series Forecasting. <em>ACM CIKM</em>,
+        Yuan Wang, <strong><u>Zezhi Shao</u></strong>, Tao Sun, Chengqing Yu, Yongjun Xu, Fei Wang. Clustering-Property Matters: A Cluster-Aware Network for Large Scale Multivariate Time Series Forecasting. <em>ACM CIKM</em>,
         <span class="citation-tail">2023, pp. 4340–4344.
 <a href="https://dblp.org/rec/conf/cikm/WangSSYXW23" target="_blank" rel="noopener">[DBLP]</a>        </span>
       </div>
@@ -871,7 +880,7 @@
     <li id="C24" data-keywords="STEP SIGKDD 2022 STEP 预训练增强的时空图神经网络 Pretraining for spatiotemporal graph neural networks">
       <span class="ref-number">[C24]</span>
       <div>
-        <strong><u>Zezhi Shao</u></strong>, Zhao Zhang, Fei Wang<sup>*</sup>, Yongjun Xu. Pre-training Enhanced Spatial-temporal Graph Neural Network for Multivariate Time Series Forecasting. <em>ACM SIGKDD</em>,
+        <strong><u>Zezhi Shao</u></strong>, Zhao Zhang, Fei Wang<sup>*</sup>, Yongjun Xu. Pre-Training Enhanced Spatial-Temporal Graph Neural Network for Multivariate Time Series Forecasting. <em>ACM SIGKDD</em>,
         <span class="citation-tail">2022, pp. 1567–1577.
 <a href="https://doi.org/10.1145/3534678.3539396" target="_blank" rel="noopener">[DOI]</a>        </span>
 <strong class="distinction">(PaperDigest Most Influential Paper at SIGKDD 2022, 3rd most cited at KDD 2022)</strong>      </div>
