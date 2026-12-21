@@ -203,8 +203,9 @@ def normalize_paper(p, profile):
         if not re.fullmatch(r"[1-9][0-9]*", cluster):
             raise ValueError(f"{p['key']} 的 google_scholar_cluster 需为论文的纯数字编号")
         p["google_scholar_cluster"] = cluster
-    if not isinstance(p.get("show_in_news", True), bool):
-        raise ValueError(f"{p['key']} 的 show_in_news 需为 true 或 false")
+    for flag in ("show_in_news", "show_scholar_search"):
+        if not isinstance(p.get(flag, True), bool):
+            raise ValueError(f"{p['key']} 的 {flag} 需为 true 或 false")
     if p.get("accepted"):
         if not isinstance(p["accepted"], str) or re.search(r" \d{4}$", p["accepted"]):
             raise ValueError(f"{p['key']} 的 accepted 只需填写刊会名称，年份由 year 提供")
@@ -230,8 +231,9 @@ def normalize_paper(p, profile):
         f.setdefault("award", p["award"])
         f.setdefault("award_en", p.get("award_en", f["award"]))
     cluster = p.get("google_scholar_cluster")
-    query = {"cluster": cluster} if cluster else {"q": f'"{p["title"]}"'}
-    p["scholar"] = "https://scholar.google.com/scholar?" + urlencode(query)
+    if cluster or p.get("show_scholar_search", True):
+        query = {"cluster": cluster} if cluster else {"q": f'"{p["title"]}"'}
+        p["scholar"] = "https://scholar.google.com/scholar?" + urlencode(query)
 
 
 def load(folder=ROOT / "data"):

@@ -110,6 +110,7 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 - 期刊影响因子在 [data/profile.yml](data/profile.yml) 的 `journal_impact_factors` 中按 `venue` 全名维护。更新影响因子所属年度 `year` 和数值 `value` 时，可同时填入当年 JCR 分区 `quartile`（如 `Q1`）。代表作和完整列表共用同一个标注，BibTeX 保持原样。
 - `abstract` 是在网页上展开的完整摘要，`code` 用于生成代码按钮。
 - 在 Google Scholar 中核对论文题名和作者，从“所有版本”链接复制 `cluster=` 后面的数字，填写为 `google_scholar_cluster: "8860540048115438117"`（以 STEP 为例）。作者档案中对应论文的“被引用次数”链接里，单个 `cites=` 编号也可用于定位同一篇论文。不要复制会变化的 `citation_for_view` 编号。暂无编号时省略该字段，网页会提供按完整题名检索的入口。
+- 论文尚未公开时，可在 `year` 同级设置 `show_scholar_search: false`，隐藏中英文代表作的题名检索入口。日后填入 `google_scholar_cluster` 即可直接显示对应的 Google Scholar 链接。
 - 网页的引用按钮自动生成 BibTeX。若展示作者使用了 `et al.`，可在 `bib.author` 中用 `and` 分隔完整作者。`bib.journal` 或 `bib.booktitle` 可补充正式刊会全称。
 
 ### 添加项目或荣誉

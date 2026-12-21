@@ -41,7 +41,9 @@
           <button type="button" aria-controls="bibtex-{{ p.key }}" aria-expanded="false">{{ tr('引用','BibTeX') }}</button>
           {{ fulltext(p) }}
           {% if p.get('code') %}{{ external(p.code,tr('代码','Code')) }}{% endif %}
+          {% if p.get('scholar') %}
           {{ external(p.scholar, 'Google Scholar' if p.get('google_scholar_cluster') else tr('Google Scholar 检索', 'Search Google Scholar')) }}
+          {% endif %}
         </div>
         {% if p.get('abstract') %}
         <div class="paper-detail" id="abstract-{{ p.key }}" hidden><p lang="en">{{ p.abstract }}</p></div>

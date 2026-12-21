@@ -170,6 +170,11 @@ class BuildTest(unittest.TestCase):
             self.assertNotIn("citation_for_view=", html)
             self.assertIn(f'href="{data["profile"]["scholar_url"]}"', html)
             for paper in data["featured"]:
+                links = html.split(f'class="paper" id="{paper["key"]}"')[1].split('class="links">')[1].split('</div>')[0]
+                if not paper.get("show_scholar_search", True) and not paper.get("google_scholar_cluster"):
+                    self.assertNotIn("scholar.google.com", links)
+                    self.assertNotIn("Google Scholar", links)
+                    continue
                 url = urlsplit(paper["scholar"])
                 self.assertEqual((url.scheme, url.netloc, url.path),
                                  ("https", "scholar.google.com", "/scholar"))
@@ -180,7 +185,6 @@ class BuildTest(unittest.TestCase):
                     expected = {"q": [f'"{paper["title"]}"']}
                     label = search_label
                 self.assertEqual(parse_qs(url.query), expected)
-                links = html.split(f'class="paper" id="{paper["key"]}"')[1].split('class="links">')[1].split('</div>')[0]
                 self.assertIn(f'href="{paper["scholar"]}"', links)
                 self.assertIn(f'>{label}</a>', links)
 

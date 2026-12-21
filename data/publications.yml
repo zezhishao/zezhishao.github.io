@@ -111,7 +111,7 @@
   topic_en: "Long-term traffic forecasting"
   feature:
     order: 12
-    event: "CommTR"
+    event: "COMMTR"
     venue: "Communications in Transportation Research"
     role: "第一作者"
     summary: "面向未来一天的交通预测，提出分层 U-Net 模型 **HUTFormer**。编码器通过窗口自注意力和分段合并提取多尺度交通模式，解码器通过跨尺度注意力融合这些模式，在四个交通数据集上均提升了长期预测精度。"
@@ -334,6 +334,7 @@
   venue: "ICLR"
   year: 2027
   openreview: "shYu2hOIOg"
+  show_scholar_search: false
   accepted: "ICLR"
   topic_zh: "零样本时序状态检测"
   topic_en: "Zero-shot time series state detection"
@@ -369,6 +370,7 @@
   venue: "ACM SIGKDD (ADS Track)"
   year: 2027
   code: "https://github.com/Flower233pks/ReForm"
+  show_scholar_search: false
   accepted: "KDD"
   news_label: "ReForm"
   topic_zh: "融合天气与日历信息的区域电力负荷预测，ADS Track"
