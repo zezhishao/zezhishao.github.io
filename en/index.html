@@ -81,7 +81,7 @@
   <section class="biography">
     <h2 class="section-title">About me</h2>
     <p>I am an Assistant Professor at the Institute of Computing Technology, Chinese Academy of Sciences, where I earned my Ph.D. in 2024 under the supervision of <strong><a href="https://scholar.google.com/citations?user=l34KxTYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yongjun Xu</a></strong>. I study <strong>open dynamical systems</strong>, <strong>spatio-temporal data mining</strong>, and <strong>AI for Science</strong>, with applications in cities, energy systems, and brain–computer interfaces.</p>
-    <p>I have published over 30 papers in venues including TPAMI, <em>The Innovation</em>, TKDE, VLDB, KDD, and ICLR. My work has received <strong>over 5,500 citations</strong> on <a href="https://scholar.google.com/citations?user=-9_KI-wAAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Five journal papers are ESI Hot Papers or Highly Cited Papers. PaperDigest has recognized four conference papers among the most influential at their venues, and one paper was selected as a Beijing Frontier Academic Achievement.</p>
+    <p>I have published over 40 papers in venues including TPAMI, <em>The Innovation</em>, TKDE, VLDB, KDD, and ICLR. My work has received <strong>over 5,500 citations</strong> on <a href="https://scholar.google.com/citations?user=-9_KI-wAAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Five journal papers are ESI Hot Papers or Highly Cited Papers. PaperDigest has recognized four conference papers among the most influential at their venues, and one paper was selected as a Beijing Frontier Academic Achievement.</p>
     <p>I lead projects supported by the National Natural Science Foundation of China, national postdoctoral programs, and industry partners. I founded and maintain <strong><a href="https://github.com/GestaltCogTeam/BasicTS" target="_blank" rel="noopener">BasicTS</a></strong>, which has over 1,800 GitHub stars. My open-source projects have earned over 3,300 stars in total. My honors include the ACM SIGSPATIAL China Rising Star Award, the CAS Outstanding Doctoral Dissertation and President’s awards, the Xia Peisu Award, and a first prize from the Chinese Institute of Command and Control. I am also on Stanford’s list of the world’s top 2% of scientists.</p>
 <p>I’m eager to work closely with industry partners to explore scientific questions that arise in practice, tackle technical challenges, and put research findings to use. Please <a href="mailto:shaozezhi@ict.ac.cn" target="_blank" rel="noopener">get in touch</a> if you’d like to collaborate.</p>  </section>
   <section id="news">
@@ -310,7 +310,6 @@
 <a href="https://openreview.net/forum?id=shYu2hOIOg" target="_blank" rel="noopener">OpenReview</a>          <button type="button" aria-controls="bibtex-shao2027zest" aria-expanded="false">BibTeX</button>
           <a href="https://openreview.net/pdf?id=shYu2hOIOg" target="_blank" rel="noopener" title="PDF · OpenReview" aria-label="PDF · OpenReview · ZEST: Zero-Shot End-to-End Time Series State Detection">PDF</a>
 
-          <a href="https://scholar.google.com/scholar?q=%22ZEST%3A+Zero-Shot+End-to-End+Time+Series+State+Detection%22" target="_blank" rel="noopener">Search Google Scholar</a>
         </div>
         <div class="paper-detail" id="abstract-shao2027zest" hidden><p lang="en">Time series state detection (TSSD) identifies state boundaries and recurring states in multivariate sequences. Deep self-supervised TSSD methods typically combine target-specific representation learning with clustering, hindering direct transfer to unseen sequences. Our analyses identify persistent conflicts in temporal-proxy supervision and limited transfer gains from enlarging the pretraining corpus under the tested fixed-budget settings. We introduce ZEST, a zero-shot, end-to-end framework that recasts TSSD as hierarchical structured generation, adapting a pretrained vision-language model to predict state structure from global sequence images. To build scalable supervision without manual annotation, we use forecast consistency to guide state-prototype construction from large-scale unlabeled real-world time series. A controllable scheduler then recombines these prototypes into multivariate sequences with exact state labels. To capture state relations across granularities, we construct hierarchical supervision for joint generation of leaf segmentations and state-merge trees. The adapted model provides a default leaf partition and multiple coarser candidates on unseen sequences without target labels, parameter updates, hyperparameter tuning, or clustering. Experiments on six benchmarks demonstrate strong zero-shot leaf performance, while a separate targetlabel-assisted study shows the utility of selecting among the predicted granularities.</p></div>
         <div class="paper-detail" id="bibtex-shao2027zest" hidden>
@@ -449,8 +448,7 @@
           <button type="button" aria-controls="abstract-peng2027reform" aria-expanded="false">Abstract</button>
           <button type="button" aria-controls="bibtex-peng2027reform" aria-expanded="false">BibTeX</button>
           
-<a href="https://github.com/Flower233pks/ReForm" target="_blank" rel="noopener">Code</a>          <a href="https://scholar.google.com/scholar?q=%22ReForm%3A+Exploiting+Structured+Weather+and+Calendar+Contexts+for+Regional+Electricity+Load+Forecasting%22" target="_blank" rel="noopener">Search Google Scholar</a>
-        </div>
+<a href="https://github.com/Flower233pks/ReForm" target="_blank" rel="noopener">Code</a>        </div>
         <div class="paper-detail" id="abstract-peng2027reform" hidden><p lang="en">Day-ahead regional electricity load forecasting is critical to reliable and cost-effective power system operation, yet practical forecasting systems must remain accurate across heterogeneous weather conditions and irregular calendar regimes. Existing approaches often flatten spatial weather fields into station-level or pooled covariates and encode calendar effects as generic timestamp features, obscuring two forms of structured exogenous context that are directly relevant to regional demand. We identify regime-dependent forecast degradation (RDFD), a systematic increase in forecasting error under non-regular regimes, especially calendar transitions. To address this issue, we propose ReForm, a two-stage regime-aware forecasting framework. Its WeatherForm backbone uses cross-attention to fuse historical load with gridded meteorological fields, while a calendar-routed residual module uses observable regime context to combine specialized experts that correct regime-specific bias. We also construct SMART-Regime, a reproducible multimodal benchmark built from realistic synthetic load profiles and ERA5-Land weather across six U.S. regions, with spatial metadata and seven-class calendar-regime annotations. Experiments show that ReForm achieves the lowest overall MAPE in every region, reducing cross-region average MAPE by 20.01% over the strongest baseline and reducing non-regular-regime MAPE by 4.01%–17.46% across regions. In a deployed day-ahead forecasting platform, ReForm further reduces All-Day MAPE by 1.11% and 17.37% in two production regions, respectively. Our dataset and code are publicly released at https://github.com/Flower233pks/ReForm.</p></div>
         <div class="paper-detail" id="bibtex-peng2027reform" hidden>
           <figure class="highlight code-display-wrapper">
@@ -549,7 +547,7 @@
       <li><div class="paper" id="SHAO2025100218">
         <h3 class="title" lang="en">HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting</h3>
         <p class="paper-meta">
-<span lang="en">[IF 12.7 (2025), Q1]</span>          <em>CommTR 2025</em>
+<span lang="en">[IF 12.7 (2025), Q1]</span>          <em>COMMTR 2025</em>
           <span>First author</span>
         </p>
         <div class="paper-summary"><p><strong>HUTFormer</strong> forecasts traffic a day ahead. Its hierarchical U-Net encoder uses windowed self-attention and segment merging to capture traffic patterns at different time scales. The decoder combines them through cross-scale attention, improving long-term forecasts on four traffic datasets.</p></div>
@@ -648,7 +646,7 @@
         </span>
       </div>
     </li>
-    <li id="J5" data-keywords=" CommTR 2025 HUTFormer 长期交通预测 Long-term traffic forecasting">
+    <li id="J5" data-keywords=" COMMTR 2025 HUTFormer 长期交通预测 Long-term traffic forecasting">
       <span class="ref-number">[J5]</span>
       <div>
         <strong><u>Zezhi Shao</u></strong>, Fei Wang, Tao Sun, Chengqing Yu, Yuchen Fang, Guangyin Jin, Zhulin An, Yang Liu, Xiaobo Qu, Yongjun Xu. HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting. <em>Communications in Transportation Research (COMMTR)</em>,

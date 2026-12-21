@@ -81,7 +81,7 @@
   <section class="biography">
     <h2 class="section-title">个人简介</h2>
     <p>中国科学院计算技术研究所助理研究员，2024 年博士毕业于本所，导师为<strong><a href="https://scholar.google.com/citations?user=l34KxTYAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">徐勇军</a></strong>研究员。主要研究方向为<strong>时空/时序智能</strong>、<strong>开放动态系统分析</strong>与 <strong>AI for Science</strong>，致力于推动相关方法在城市、能源、脑机等复杂系统中的落地应用。</p>
-    <p>在 TPAMI、The Innovation、TKDE 等国际期刊及 VLDB、KDD、ICLR 等国际会议发表论文 30 余篇，<a href="https://scholar.google.com/citations?user=-9_KI-wAAAAJ" target="_blank" rel="noopener">谷歌引用</a> <strong>5500 余次</strong>，其中 <strong>5 篇期刊论文入选 ESI 热点/高被引论文</strong>、<strong>4 篇会议论文入选 PaperDigest 最具影响力论文</strong>、<strong>1 篇论文入选首都前沿学术成果</strong>。</p>
+    <p>在 TPAMI、The Innovation、TKDE 等国际期刊及 VLDB、KDD、ICLR 等国际会议发表论文 40 余篇，<a href="https://scholar.google.com/citations?user=-9_KI-wAAAAJ" target="_blank" rel="noopener">谷歌引用</a> <strong>5500 余次</strong>，其中 <strong>5 篇期刊论文入选 ESI 热点/高被引论文</strong>、<strong>4 篇会议论文入选 PaperDigest 最具影响力论文</strong>、<strong>1 篇论文入选首都前沿学术成果</strong>。</p>
     <p>主持国自然青年 C 类、博士后国资计划、博士后面上资助及校企合作项目，创建并维护开源时序框架 <strong><a href="https://github.com/GestaltCogTeam/BasicTS" target="_blank" rel="noopener">BasicTS</a></strong>（1800+ Stars，个人开源项目累计 3300+ Stars）。曾获 ACM SIGSPATIAL CHN “空间数据智能”新星学者、中国科学院优博、中国科学院院长奖、所长特别奖（夏培肃奖）、指控学会科技进步一等奖等荣誉，入选斯坦福全球前 2% 科学家榜单。</p>
 <p>期待与工业界开展深入合作，共同探索实际业务中的科学问题，攻克技术难题，推动研究成果落地。欢迎<a href="mailto:shaozezhi@ict.ac.cn" target="_blank" rel="noopener">来信交流</a>。</p>  </section>
   <section id="news">
@@ -310,7 +310,6 @@
 <a href="https://openreview.net/forum?id=shYu2hOIOg" target="_blank" rel="noopener">OpenReview</a>          <button type="button" aria-controls="bibtex-shao2027zest" aria-expanded="false">引用</button>
           <a href="https://openreview.net/pdf?id=shYu2hOIOg" target="_blank" rel="noopener" title="PDF · OpenReview" aria-label="PDF · OpenReview · ZEST: Zero-Shot End-to-End Time Series State Detection">PDF</a>
 
-          <a href="https://scholar.google.com/scholar?q=%22ZEST%3A+Zero-Shot+End-to-End+Time+Series+State+Detection%22" target="_blank" rel="noopener">Google Scholar 检索</a>
         </div>
         <div class="paper-detail" id="abstract-shao2027zest" hidden><p lang="en">Time series state detection (TSSD) identifies state boundaries and recurring states in multivariate sequences. Deep self-supervised TSSD methods typically combine target-specific representation learning with clustering, hindering direct transfer to unseen sequences. Our analyses identify persistent conflicts in temporal-proxy supervision and limited transfer gains from enlarging the pretraining corpus under the tested fixed-budget settings. We introduce ZEST, a zero-shot, end-to-end framework that recasts TSSD as hierarchical structured generation, adapting a pretrained vision-language model to predict state structure from global sequence images. To build scalable supervision without manual annotation, we use forecast consistency to guide state-prototype construction from large-scale unlabeled real-world time series. A controllable scheduler then recombines these prototypes into multivariate sequences with exact state labels. To capture state relations across granularities, we construct hierarchical supervision for joint generation of leaf segmentations and state-merge trees. The adapted model provides a default leaf partition and multiple coarser candidates on unseen sequences without target labels, parameter updates, hyperparameter tuning, or clustering. Experiments on six benchmarks demonstrate strong zero-shot leaf performance, while a separate targetlabel-assisted study shows the utility of selecting among the predicted granularities.</p></div>
         <div class="paper-detail" id="bibtex-shao2027zest" hidden>
@@ -449,8 +448,7 @@
           <button type="button" aria-controls="abstract-peng2027reform" aria-expanded="false">摘要</button>
           <button type="button" aria-controls="bibtex-peng2027reform" aria-expanded="false">引用</button>
           
-<a href="https://github.com/Flower233pks/ReForm" target="_blank" rel="noopener">代码</a>          <a href="https://scholar.google.com/scholar?q=%22ReForm%3A+Exploiting+Structured+Weather+and+Calendar+Contexts+for+Regional+Electricity+Load+Forecasting%22" target="_blank" rel="noopener">Google Scholar 检索</a>
-        </div>
+<a href="https://github.com/Flower233pks/ReForm" target="_blank" rel="noopener">代码</a>        </div>
         <div class="paper-detail" id="abstract-peng2027reform" hidden><p lang="en">Day-ahead regional electricity load forecasting is critical to reliable and cost-effective power system operation, yet practical forecasting systems must remain accurate across heterogeneous weather conditions and irregular calendar regimes. Existing approaches often flatten spatial weather fields into station-level or pooled covariates and encode calendar effects as generic timestamp features, obscuring two forms of structured exogenous context that are directly relevant to regional demand. We identify regime-dependent forecast degradation (RDFD), a systematic increase in forecasting error under non-regular regimes, especially calendar transitions. To address this issue, we propose ReForm, a two-stage regime-aware forecasting framework. Its WeatherForm backbone uses cross-attention to fuse historical load with gridded meteorological fields, while a calendar-routed residual module uses observable regime context to combine specialized experts that correct regime-specific bias. We also construct SMART-Regime, a reproducible multimodal benchmark built from realistic synthetic load profiles and ERA5-Land weather across six U.S. regions, with spatial metadata and seven-class calendar-regime annotations. Experiments show that ReForm achieves the lowest overall MAPE in every region, reducing cross-region average MAPE by 20.01% over the strongest baseline and reducing non-regular-regime MAPE by 4.01%–17.46% across regions. In a deployed day-ahead forecasting platform, ReForm further reduces All-Day MAPE by 1.11% and 17.37% in two production regions, respectively. Our dataset and code are publicly released at https://github.com/Flower233pks/ReForm.</p></div>
         <div class="paper-detail" id="bibtex-peng2027reform" hidden>
           <figure class="highlight code-display-wrapper">
@@ -549,7 +547,7 @@
       <li><div class="paper" id="SHAO2025100218">
         <h3 class="title" lang="en">HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting</h3>
         <p class="paper-meta">
-<span lang="en">[IF 12.7 (2025), Q1]</span>          <em>CommTR 2025</em>
+<span lang="en">[IF 12.7 (2025), Q1]</span>          <em>COMMTR 2025</em>
           <span>第一作者</span>
         </p>
         <div class="paper-summary"><p>面向未来一天的交通预测，提出分层 U-Net 模型 <strong>HUTFormer</strong>。编码器通过窗口自注意力和分段合并提取多尺度交通模式，解码器通过跨尺度注意力融合这些模式，在四个交通数据集上均提升了长期预测精度。</p></div>
@@ -648,7 +646,7 @@
         </span>
       </div>
     </li>
-    <li id="J5" data-keywords=" CommTR 2025 HUTFormer 长期交通预测 Long-term traffic forecasting">
+    <li id="J5" data-keywords=" COMMTR 2025 HUTFormer 长期交通预测 Long-term traffic forecasting">
       <span class="ref-number">[J5]</span>
       <div>
         <strong><u>Zezhi Shao</u></strong>, Fei Wang, Tao Sun, Chengqing Yu, Yuchen Fang, Guangyin Jin, Zhulin An, Yang Liu, Xiaobo Qu, Yongjun Xu. HUTFormer: Hierarchical U-Net Transformer for Long-Term Traffic Forecasting. <em>Communications in Transportation Research (COMMTR)</em>,
