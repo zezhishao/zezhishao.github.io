@@ -1099,7 +1099,7 @@ html[lang=zh-CN] .list-heading {
   font-size: 0.94em;
   display: inline-block;
 }
-.paper-list a {
+.paper-list .paper-links {
   white-space: nowrap;
 }
 
@@ -1151,8 +1151,14 @@ html[lang=zh-CN] .list-heading {
   .paper-list li {
     grid-template-columns: 2.65rem minmax(0, 1fr);
   }
+  .paper-list .citation-tail {
+    display: inline;
+  }
   .list-tools .paper-search {
     width: clamp(6.2rem, 33vw, 10rem);
+  }
+  html[lang=en] .list-tools .paper-search {
+    min-width: 9rem;
   }
   .list-tools .bibsearch-form-input {
     font-size: 1rem;
