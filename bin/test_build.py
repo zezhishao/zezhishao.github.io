@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from html import unescape
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 import academic
@@ -54,6 +55,79 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(html.count('class="ref-number"'), sum(map(len, data["groups"].values())))
         self.assertFalse((self.root / "web/cv").exists())
         self.assertFalse((self.root / "web/Resume.pdf").exists())
+
+    def test_citation_and_full_text_are_independent(self):
+        fields = dict(key="links", group="conference", year=2026, authors="A. Author",
+                      title="Sample paper", venue="Conference")
+        cases = [
+            ({"doi": "10.1000/demo", "arxiv": "2401.12340", "openreview": "X-1",
+              "pdf": "https://example.org/demo.pdf"}, "DOI", "https://example.org/demo.pdf"),
+            ({"doi": "10.1000/demo", "arxiv": "2401.12340"}, "DOI", "https://arxiv.org/pdf/2401.12340"),
+            ({"arxiv": "2401.12340v2", "openreview": "X-1"}, "arXiv", "https://arxiv.org/pdf/2401.12340v2"),
+            ({"openreview": "X-1"}, "OpenReview", "https://openreview.net/pdf?id=X-1"),
+            ({"link": "https://arxiv.org/abs/2401.12340"}, "arXiv", "https://arxiv.org/pdf/2401.12340"),
+            ({"code": "https://github.com/example/demo"}, "Code", None),
+        ]
+        for resources, label, pdf in cases:
+            with self.subTest(resources=resources):
+                paper = dict(fields, **resources)
+                academic.normalize_paper(paper, {})
+                self.assertEqual(paper["label"], label)
+                self.assertEqual(paper.get("pdf"), pdf)
+                if label == "DOI":
+                    self.assertEqual(paper["link"], "https://doi.org/10.1000/demo")
+                    self.assertIn("doi = {10.1000/demo}", sitegen.bibtex(paper))
+
+    def test_paper_link_validation(self):
+        for resources in ({"arxiv": 2301.0123}, {"openreview": "id=test&x=y"},
+                          {"doi": "https://doi.org/10.1000/demo"}, {"pdf": "../other.pdf"},
+                          {"fulltext": "javascript:void(0)"},
+                          {"doi": "10.1000/demo", "bib": {"doi": "10.1000/other"}}):
+            with self.subTest(resources=resources), self.assertRaises(ValueError):
+                academic.paper_links(dict(key="example", **resources))
+
+    def test_unfeatured_pdfs_are_published_and_html_is_labeled(self):
+        path = self.data / "publications.yml"
+        path.write_text("""- key: localonly
+  group: journal
+  title: Local paper
+  authors: Example
+  venue: Example
+  year: 2099
+  doi: "10.1000/demo"
+  pdf: local.pdf
+- key: readonly
+  group: journal
+  title: Web article
+  authors: Example
+  venue: Example
+  year: 2099
+  fulltext: https://example.org/read
+""" + path.read_text())
+        pdf = self.root / "assets/pdf/local.pdf"
+        pdf.parent.mkdir(parents=True)
+        pdf.write_bytes(b"%PDF-test")
+        # Resolve just the test PDF from the fixture without writing to project assets.
+        def asset(name):
+            return pdf if name == "assets/pdf/local.pdf" else site_asset(name)
+
+        site_asset = academic.asset
+        with patch.object(academic, "asset", asset), patch.object(sitegen, "asset", asset):
+            data = academic.load(self.data)
+            sitegen.render(data, self.root / "web")
+        resume.render(data, self.root / "tex")
+        self.assertEqual((self.root / "web/assets/pdf/local.pdf").read_bytes(), pdf.read_bytes())
+        tex = (self.root / "tex/main.tex").read_text()
+        self.assertIn("https://doi.org/10.1000/demo", tex)
+        self.assertNotIn("local.pdf", tex)
+        for filename, label in (("index.html", "全文"), ("en/index.html", "Full text")):
+            html = (self.root / "web" / filename).read_text()
+            row = html.split('<li id="J1"')[1].split("</li>")[0]
+            self.assertIn('href="/assets/pdf/local.pdf"', row)
+            self.assertIn('>[PDF]</a>', row)
+            web = html.split('<li id="J2"')[1].split("</li>")[0]
+            self.assertIn(f'>[{label}]</a>', web)
+            self.assertNotIn('[PDF]', web)
 
     def test_title_case_is_for_display_only(self):
         original = "HUTFormer: a long-term study of U-Net With Next-x-Token prediction"

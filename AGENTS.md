@@ -19,7 +19,8 @@
 - 代表作按用户指定的 `feature.order` 排列，保留手动选择和顺序，不按作者身份自动增补或重排。期刊影响因子在 `data/profile.yml` 的 `journal_impact_factors` 中按年度维护。
 - 近期动态可上下滚动，默认收录新增期刊和会议论文，按年份倒序，同年同刊会合并。保留单篇论文的 `show_in_news: false` 设置，尤其是 `liang2022basicts` 和 `zhao2022metro`，两篇均保留在完整论文列表和简历中。
 - 新增论文时补全双语主题，必要时填 `news_label`。新录用的 `accepted` 只写已确认的刊会简称，正式发表后移除该字段仍保留动态。引用量、Stars、获奖和接收状态按用户提供或已核实的资料更新。
-- 区分代表作概述 `feature.summary` 和可展开的论文原文摘要 `abstract`。论文 PDF 在 `assets/pdf/`，本地文件名须与数据一致。开源项目统一称 BasicTS，保留论文中的正式模型名称。
+- 区分代表作概述 `feature.summary` 和可展开的论文原文摘要 `abstract`。开源项目统一称 BasicTS，保留论文中的正式模型名称。
+- 论文的正式出版编号写 `doi`，预印本和评审页分别用带引号的 `arxiv`、`openreview` 编号。网站全文优先使用已核实的官方 `pdf` 直链，其次由 arXiv、OpenReview 自动生成。仅有网页版全文时用 `fulltext`。无可靠外链且允许公开时才使用 `assets/pdf/` 内的本地文件。替换前核对题名、作者和文件内容。简历只保留主链接。
 
 ## 延续当前设计
 

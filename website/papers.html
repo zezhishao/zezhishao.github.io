@@ -2,6 +2,13 @@
 {% macro external(url, label) -%}
 <a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>
 {%- endmacro %}
+{% macro fulltext(p, compact=false) -%}
+{% if p.get('pdf') or p.get('fulltext') %}
+{% set label = 'PDF' if p.get('pdf') else tr('全文', 'Full text') %}
+{% set source = (p.pdf_source or tr('本站', 'This site')) if p.get('pdf') else 'HTML' %}
+<a href="{{ p.get('pdf') or p.fulltext }}" target="_blank" rel="noopener" title="{{ label }} · {{ source }}" aria-label="{{ label }} · {{ source }} · {{ p.display_title }}">{{ '[' ~ label ~ ']' if compact else label }}</a>
+{% endif %}
+{%- endmacro %}
 <section id="publications">
   {% if featured %}
   <div class="section-heading">
@@ -30,11 +37,9 @@
           {% if p.get('abstract') %}
           <button type="button" aria-controls="abstract-{{ p.key }}" aria-expanded="false">{{ tr('摘要','Abstract') }}</button>
           {% endif %}
-          {% if p.get('bib', {}).get('doi') %}{{ external('https://doi.org/' ~ p.bib.doi,'DOI') }}{% endif %}
-          {% if p.get('label') in ('DOI','arXiv') %}{{ external(p.link,p.label) }}{% endif %}
+          {% if p.get('link') and p.label != 'Code' %}{{ external(p.link,p.label) }}{% endif %}
           <button type="button" aria-controls="bibtex-{{ p.key }}" aria-expanded="false">{{ tr('引用','BibTeX') }}</button>
-          {% if p.get('link') and p.label not in ('DOI','arXiv','Code') %}{{ external(p.link,p.label) }}{% endif %}
-          {% if p.get('pdf') %}{{ external(p.pdf,'PDF') }}{% endif %}
+          {{ fulltext(p) }}
           {% if p.get('code') %}{{ external(p.code,tr('代码','Code')) }}{% endif %}
           {{ external(p.scholar, 'Google Scholar' if p.get('google_scholar_cluster') else tr('Google Scholar 检索', 'Search Google Scholar')) }}
         </div>
@@ -83,7 +88,10 @@
         {% endif %}
         <span class="citation-tail">{{ p.details_zh if chinese else p.details }}
           {% if p.impact_factor is defined %}<strong class="distinction">[{{ p.impact_factor }}]</strong> {% endif %}
-          {% if p.get('link') %}{{ external(p.link, '[' ~ p.label ~ ']') }}{% endif %}
+          <span class="paper-links">
+            {% if p.get('link') %}{{ external(p.link, '[' ~ p.label ~ ']') }}{% endif %}
+            {{ fulltext(p, compact=true) }}
+          </span>
         </span>
         {% if local(p,'award') %}<strong class="distinction">{{ tr('（','(') }}{{ local(p,'award') }}{{ tr('）',')') }}</strong>{% endif %}
       </div>

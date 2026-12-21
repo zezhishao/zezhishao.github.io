@@ -69,9 +69,10 @@ def render(data, dest):
     for path in ("fonts/academicons.woff", "fonts/tabler-icons-outline.woff2", "img/lorenz.svg",
                  "js/highlight-search-term.js", "fonts/fa-solid-900.woff2", "fonts/fa-brands-400.woff2"):
         copy(path)
-    for p in data["featured"]:
-        if p.get("pdf", "").startswith("/assets/"):
-            copy(p["pdf"].removeprefix("/assets/"))
+    for papers in data["groups"].values():
+        for p in papers:
+            if p.get("pdf", "").startswith("/assets/"):
+                copy(p["pdf"].removeprefix("/assets/"))
 
     def url(path):
         file = copy(path)

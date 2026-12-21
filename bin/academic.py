@@ -27,6 +27,15 @@ NEWS_VENUES = {
     "IEEE ICASSP": "ICASSP",
     "Journal of Command and Control": "JCC",
 }
+PDF_SOURCES = {
+    "arxiv.org": "arXiv",
+    "openreview.net": "OpenReview",
+    "proceedings.neurips.cc": "NeurIPS",
+    "www.vldb.org": "VLDB",
+    "aclanthology.org": "ACL Anthology",
+    "ojs.aaai.org": "AAAI",
+    "pmc-oa-opendata.s3.amazonaws.com": "PubMed Central",
+}
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -103,6 +112,70 @@ def display_title(title):
     return re.sub(r"[\w&]+", capitalize, title)
 
 
+def paper_links(p):
+    """Choose one citation link and one full text, without network access at build time."""
+    link = p.get("link", "")
+    if link:
+        host = urlsplit(web_url(link)).hostname
+        labels = {"doi.org": "DOI", "arxiv.org": "arXiv", "openreview.net": "OpenReview",
+                  "github.com": "Code", "dblp.org": "DBLP"}
+        p.setdefault("label", labels.get(host, "Paper"))
+        if host == "github.com":
+            p.setdefault("code", link)
+
+    # Also accept the previous single-link format.
+    arxiv = p.get("arxiv")
+    review = p.get("openreview")
+    if link.startswith("https://arxiv.org/abs/"):
+        arxiv = link.split("/abs/", 1)[1]
+    if link.startswith("https://openreview.net/forum?id="):
+        review = link.split("?id=", 1)[1]
+    if arxiv is not None and (not isinstance(arxiv, str) or not re.fullmatch(r"\d{4}\.\d{4,5}(?:v\d+)?", arxiv)):
+        raise ValueError(f"{p['key']} 的 arxiv 需填写带引号的论文编号")
+    if review is not None and (not isinstance(review, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", review)):
+        raise ValueError(f"{p['key']} 的 openreview 需填写论文的 forum id")
+    for field in ("code", "fulltext"):
+        if p.get(field):
+            web_url(p[field])
+
+    doi = p.get("doi")
+    if doi is not None:
+        if not isinstance(doi, str) or not re.fullmatch(r"10\.\d{4,9}/[^\s?#{}\\]+", doi):
+            raise ValueError(f"{p['key']} 的 doi 需填写 10. 开头的 DOI 编号")
+        if p.get("bib", {}).get("doi", doi) != doi:
+            raise ValueError(f"{p['key']} 的 doi 与 bib.doi 不一致")
+        p["link"], p["label"] = "https://doi.org/" + doi, "DOI"
+    elif not link:
+        if arxiv:
+            p["link"], p["label"] = "https://arxiv.org/abs/" + arxiv, "arXiv"
+        elif review:
+            p["link"], p["label"] = "https://openreview.net/forum?id=" + review, "OpenReview"
+        elif p.get("code"):
+            p["link"], p["label"] = p["code"], "Code"
+
+    pdf = p.get("pdf")
+    if pdf and not isinstance(pdf, str):
+        raise ValueError(f"{p['key']} 的 pdf 需填写网址或本地文件名")
+    if pdf and "://" in pdf:
+        p["pdf"] = web_url(pdf)
+    elif arxiv:
+        p["pdf"] = "https://arxiv.org/pdf/" + arxiv
+    elif review:
+        p["pdf"] = "https://openreview.net/pdf?id=" + review
+    elif pdf:
+        if not pdf.lower().endswith(".pdf") or Path(pdf).name != pdf:
+            raise ValueError(f"{p['key']} 的本地 pdf 需填写 assets/pdf/ 下的 PDF 文件名")
+        asset("assets/pdf/" + pdf)
+        p["pdf"] = "/assets/pdf/" + pdf
+    else:
+        return
+    host = urlsplit(p["pdf"]).hostname
+    if p["pdf"].startswith("https://raw.githubusercontent.com/mlresearch/"):
+        p["pdf_source"] = "PMLR"
+    else:
+        p["pdf_source"] = PDF_SOURCES.get(host, host)
+
+
 def normalize_paper(p, profile):
     required(p, "key group authors title venue year", "论文 " + str(p.get("title", "")))
     p["key"] = str(p["key"])
@@ -122,26 +195,7 @@ def normalize_paper(p, profile):
         p["impact_factor"] = f"IF {metric['value']} ({metric['year']})"
         if metric.get("quartile"):
             p["impact_factor"] += f", {metric['quartile']}"
-    link = p.get("link", "")
-    if link:
-        host = urlsplit(web_url(link)).hostname
-        labels = {"doi.org": "DOI", "arxiv.org": "arXiv", "openreview.net": "OpenReview",
-                  "github.com": "Code", "dblp.org": "DBLP"}
-        p.setdefault("label", labels.get(host, "Paper"))
-        if host == "arxiv.org":
-            p.setdefault("pdf", link.replace("/abs/", "/pdf/"))
-        elif host == "openreview.net":
-            p.setdefault("pdf", link.replace("/forum?", "/pdf?"))
-        elif host == "github.com":
-            p.setdefault("code", link)
-    if p.get("pdf"):
-        if "://" in p["pdf"]:
-            web_url(p["pdf"])
-        else:
-            asset("assets/pdf/" + p["pdf"])
-            p["pdf"] = "/assets/pdf/" + p["pdf"]
-    if p.get("code"):
-        web_url(p["code"])
+    paper_links(p)
     # Profile-specific citation_for_view IDs can change. Use the paper's
     # numeric "All versions" ID, independent of the author's profile.
     if "google_scholar_cluster" in p:

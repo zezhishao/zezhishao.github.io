@@ -63,12 +63,33 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 ```
 
 1. 前六项是必填字段。`key` 是唯一且稳定的标识，`group` 填 `journal` 或 `conference`。两边都按文件中的先后顺序分别编号，最新论文可插到同类最前面。作者之间用英文逗号和空格分隔，`*` 表示通讯作者，`†` 表示共同第一作者。
-2. 补充 `volume`、`number`、`pages` 可生成卷期页码。`link` 支持 DOI、arXiv、OpenReview、GitHub、DBLP 等网址，`label` 可指定链接文字。
+2. 补充 `volume`、`number`、`pages` 可生成卷期页码。论文链接按下方规则填写，暂时没有的字段可以省略。
 3. **近期动态**默认收录新增的会议和期刊论文。网页按年份倒序排列，同年按文件顺序，同年同刊会合并。滚动列表可查看往年记录。用 `topic_zh` 和 `topic_en` 写简短的中英文研究主题。链接文字依次取 `news_label`、`feature.alias` 或标题中英文冒号前的部分。
 4. 新录用时可填 `accepted`，只写刊会简称，年份取自 `year`。正式发表后移除该字段，动态仍保留，代表作在网页和 PDF 中的 `Just Accepted` 标记会随之撤下。常用刊会的简称在 [bin/academic.py](bin/academic.py) 的 `NEWS_VENUES` 中统一维护，其他刊会默认显示 `venue`。
 5. 若某篇论文只需从中英文近期动态中隐藏，在该条记录里与 `year` 同级写 `show_in_news: false`。后续构建会保留此设置，完整论文列表和 PDF 简历不受影响。
 6. 中文论文可在同一条记录中补充 `title_zh`、`authors_zh`、`venue_zh`，参见 `shao2025decision`。中文主页和简历的论文列表用中文引文，英文主页使用英文题录。中英文页面都可以按两种语言检索。
 7. 英文题名按原文填写在 `title` 中。构建时，网站和简历会自动将英文展示标题统一为 Title Case，保留 HUTFormer、U-Net 等名称的大小写。BibTeX 和 Google Scholar 题名检索仍使用原题，中文题名保持原样。
+
+### 维护论文链接与全文
+
+在论文的 `year` 下方填写资源。以 STID 为例，下面三行就能生成 DOI、PDF 和代码入口。
+
+```yaml
+  doi: "10.1145/3511808.3557702"
+  arxiv: "2208.05233"
+  code: "https://github.com/GestaltCogTeam/STID"
+```
+
+| 位置 | 选择规则 |
+| --- | --- |
+| 近期动态、论文列表和简历的主链接 | 依次使用正式 `doi`、指定的出版页 `link`、`arxiv`、`openreview`、`code`。可用 `label` 指定出版页名称，如 PMLR。 |
+| 网站代表作与完整列表的 PDF | 依次使用 `pdf` 外部直链、arXiv、OpenReview、本地文件。悬停可查看来源。简历只显示主链接。 |
+| 仅有网页版全文 | 用 `fulltext` 填写网页地址。没有 PDF 时显示“全文”或“Full text”。 |
+
+- `doi` 填出版方的 DOI 编号，BibTeX 会自动引用它。预印本用 `arxiv` 填编号并加引号，保留末尾的零。`openreview` 填论坛网址中 `id=` 后的编号，保留大小写。例如 `openreview: "shYu2hOIOg"`。已有的单个 `link` 网址也能继续使用。
+- 优先填写已核对的官方公开 PDF 直链。有 arXiv 或 OpenReview 编号时，系统能自动生成 PDF 链接。缺少这些来源时，可用公开档案库或作者主页的可靠全文链接。
+- 只有在没有合适外链且确认允许公开时，才将文件放到 `assets/pdf/`（如不存在可新建），例如 `pdf: "2026_Venue_Model.pdf"`。构建时会检查并复制完整论文列表实际使用的本地文件。
+- 新增或替换链接时，打开全文核对题名和作者，再删除冗余文件。构建和测试可离线运行，只校验字段格式和本地文件，不会检查外部网站的可用性。
 
 ### 将论文列为代表作
 
@@ -87,10 +108,9 @@ python3 -m http.server 4000 --bind 127.0.0.1 --directory dist/website
 - 代表作在网站和简历中共用 `order`、`role` 和 `summary`。按想要的展示顺序调整 `order` 即可，完整论文列表的编号保持不变。
 - `feature.event` 可指定刊会简称，`feature.ccf` 可标注分区。若不再展示为代表作，移除整个 `feature` 块即可。
 - 期刊影响因子在 [data/profile.yml](data/profile.yml) 的 `journal_impact_factors` 中按 `venue` 全名维护。更新影响因子所属年度 `year` 和数值 `value` 时，可同时填入当年 JCR 分区 `quartile`（如 `Q1`）。代表作和完整列表共用同一个标注，BibTeX 保持原样。
-- `abstract` 是在网页上展开的完整摘要。`pdf` 可写外部网址，或把文件放入 [assets/pdf/](assets/pdf/) 并只写文件名。arXiv 和 OpenReview 链接可自动推导 PDF 地址。`code` 用于生成代码按钮。
+- `abstract` 是在网页上展开的完整摘要，`code` 用于生成代码按钮。
 - 在 Google Scholar 中核对论文题名和作者，从“所有版本”链接复制 `cluster=` 后面的数字，填写为 `google_scholar_cluster: "8860540048115438117"`（以 STEP 为例）。作者档案中对应论文的“被引用次数”链接里，单个 `cites=` 编号也可用于定位同一篇论文。不要复制会变化的 `citation_for_view` 编号。暂无编号时省略该字段，网页会提供按完整题名检索的入口。
 - 网页的引用按钮自动生成 BibTeX。若展示作者使用了 `et al.`，可在 `bib.author` 中用 `and` 分隔完整作者。`bib.journal` 或 `bib.booktitle` 可补充正式刊会全称。
-- 所有记录中指定的本地 PDF 都会检查是否存在。当前构建只将代表作引用的本地论文 PDF 复制到网站，切换代表作时会自动调整。
 
 ### 添加项目或荣誉
 
