@@ -525,6 +525,12 @@ html[lang=zh-CN] :is(.section-title) {
 .site-visitors .visitor-map .mmvst_inner {
   display: block;
 }
+/* Override the widget's inline entrance effect, leaving its rotating layers alone. */
+.site-visitors .visitor-map .mmvst_globe {
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
 .site-visitors .visitor-count {
   color: var(--global-text-color-light);
   text-align: center;

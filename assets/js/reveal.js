@@ -26,7 +26,7 @@
   document.querySelectorAll(`
     .home > section:not(.biography) > .section-title, .home .news, .cv-rows > *,
     #publications .section-heading, #publications .publication-legend, .bibliography > li,
-    #papers .list-tools, #papers .list-heading, .paper-list > li, .site-visitors, .footer-line
+    #papers .list-tools, #papers .list-heading, .paper-list > li, .visitor-count, .footer-line
   `).forEach(element => {
     observer.observe(element);
     element.classList.add("reveal-pending");
