@@ -17,6 +17,10 @@
   {% endfor %}
   <link rel="stylesheet" id="highlight_theme_light" href="{{ asset('css/jekyll-pygments-themes-github.css') }}">
   <link rel="stylesheet" id="highlight_theme_dark" href="{{ asset('css/jekyll-pygments-themes-native.css') }}" media="none">
+  {% set counter_url = 'https://hitwebcounter.com/counter/counter.php?page=21364986&style=0032&nbdigits=6&type=page&initCount=0' %}
+  {% set globe_url = 'https://mapmyvisitors.com/globe.js?d=Hd9S-0zexBCPPEBu1KrgPWc7WTvBOTc44nSdFm_qHOY&w=156' %}
+  <link rel="preload" as="image" href="{{ counter_url }}" fetchpriority="low">
+  <link rel="preload" as="script" href="{{ globe_url }}" fetchpriority="low">
   <script src="{{ asset('js/theme.js') }}"></script>
   <script>initTheme();</script>
 </head>
@@ -133,10 +137,10 @@
   {% endfor %}
   <aside class="site-visitors" aria-label="{{ tr('访客统计','Visitors') }}">
     <div class="visitor-map">
-      <script async id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=Hd9S-0zexBCPPEBu1KrgPWc7WTvBOTc44nSdFm_qHOY&amp;w=156"></script>
+      <script async id="mmvst_globe" src="{{ globe_url }}" fetchpriority="low"></script>
     </div>
     <div class="visitor-count">
-      <a href="https://www.hitwebcounter.com"><img loading="lazy" onerror="this.closest('.visitor-count').hidden=true" src="https://hitwebcounter.com/counter/counter.php?page=21364986&amp;style=0032&amp;nbdigits=6&amp;type=page&amp;initCount=0" alt="{{ tr('访问计数','Visits') }}"></a>
+      <a href="https://www.hitwebcounter.com"><img loading="eager" fetchpriority="low" onerror="this.closest('.visitor-count').hidden=true" src="{{ counter_url }}" alt="{{ tr('访问计数','Visits') }}"></a>
       {{ tr('位访客','visitors') }}<br>
       {{ tr('（自 2025 年 8 月 11 日起）','since August 11, 2025') }}
     </div>
