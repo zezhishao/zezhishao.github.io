@@ -78,7 +78,9 @@
       <p class="affiliation"><a href="{{ profile.institution_url }}">{{ profile.affiliation }}</a> <span>{{ profile.position }}</span></p>
       {% else %}
       <h1>{{ profile.name_en }} <span lang="zh-CN">{{ profile.name }}</span></h1>
-      <p class="affiliation">{{ local(profile,'position') }}, <a href="{{ profile.institution_url }}">{{ profile.get('affiliation_short_en', local(profile,'affiliation')) }}</a></p>
+      <p class="affiliation">{{ local(profile,'position') }}
+        <a href="{{ profile.institution_url }}">{{ local(profile,'affiliation') }}</a>
+      </p>
       {% endif %}
     </div>
     <div class="identity-contact">

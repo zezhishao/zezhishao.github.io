@@ -309,6 +309,9 @@ footer.sticky-bottom .footer-line > div {
   .identity .contact-line span {
     font-size: 0.86rem;
   }
+  .identity .affiliation:lang(en) {
+    font-size: min(1.17rem, 2.05vw);
+  }
 }
 
 .identity-name, .identity-contact {
@@ -327,6 +330,14 @@ footer.sticky-bottom .footer-line > div {
   margin: 0;
   font-size: 1.17rem;
   line-height: 1.5;
+}
+.affiliation:lang(en) {
+  line-height: 1.3;
+}
+.affiliation:lang(en) a {
+  display: block;
+  width: fit-content;
+  text-wrap: balance;
 }
 .affiliation a {
   color: inherit;
@@ -635,6 +646,14 @@ html[lang=zh-CN] :is(.section-title) {
   color: var(--global-text-color-light);
 }
 
+@media (min-width: 641px) {
+  html[lang=en] .identity h1 {
+    margin-bottom: 0.25rem;
+  }
+  html[lang=en] .identity .contact-line {
+    margin-top: 0.55rem;
+  }
+}
 @media (max-width: 760px) {
   .identity {
     --photo: 7rem;
